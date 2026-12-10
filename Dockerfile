@@ -4,7 +4,7 @@ ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 ENV CI=1
 ENV DATABASE_URL=
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm install --no-audit --no-fund
 COPY . .
 ENV NITRO_PRESET=node-server
 RUN node scripts/with-app-env.mjs ./node_modules/.bin/vite build
