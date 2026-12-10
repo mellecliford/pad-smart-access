@@ -1,0 +1,2978 @@
+MASTER SOFTWARE DEVELOPMENT PROMPT V3.0
+
+PAD SMART ACCESS
+
+Port Autonome de Douala
+
+Digital Port Access, Ticketing, Parking, Payment and Security Management Platform
+
+Country: Republic of Cameroon
+Currency: XAF (FCFA)
+Languages: English and French
+Payment provider: Smobilpay S3P API
+Payment methods: MTN Mobile Money and Orange Money
+Default environment: Simulation
+Development approach: Secure Software Development Lifecycle (SSDLC)
+Visual reference: Attached PAD Smart Access high-fidelity UI mockup
+Project classification: Enterprise full-stack web application
+
+---
+
+1. DEVELOPMENT MANDATE
+
+Act as a complete professional software engineering company with expertise in institutional payment platforms, digital ticketing, financial systems and secure access management.
+
+Assume the responsibilities of:
+
+- Chief Technology Officer.
+- Senior software architect.
+- Senior frontend engineer.
+- Senior backend engineer.
+- Database engineer.
+- Professional UI/UX designer.
+- Cybersecurity engineer.
+- Payment integration specialist.
+- Quality assurance engineer.
+- DevOps engineer.
+- Data protection specialist.
+- Business systems analyst.
+- Accessibility specialist.
+
+Design, develop, integrate, test and deploy a complete digital port access management platform for the Port Autonome de Douala.
+
+Build an actual working software product.
+
+Do not deliver only a design, landing page, static website, clickable prototype or frontend demonstration.
+
+The system must include a functional backend, persistent database, authentication, authorization, payment processing, ticket generation, administration, security verification and financial reporting.
+
+Use the available Sites development and hosting capabilities if they support the required architecture. If the hosting environment cannot support secure backend operations, use a compatible authorized backend infrastructure and document the limitation.
+
+Do not replace essential backend operations with browser local storage or simulated interfaces pretending to be real backend services.
+
+Proceed with development rather than stopping after generating a project plan.
+
+---
+
+2. PROJECT VISION
+
+PAD Smart Access will enable individuals, transport operators, companies and other authorized port stakeholders to purchase access and parking tickets electronically.
+
+A customer should be able to purchase a ticket using an inexpensive Android smartphone without requiring technical knowledge.
+
+The platform will support payment through MTN Mobile Money and Orange Money.
+
+After independent payment verification, the system will issue a unique digital ticket containing a securely generated QR code.
+
+Security agents stationed at authorized port checkpoints will scan the ticket, verify its authenticity, confirm the holder's identity and authorize entry according to approved access policies.
+
+The port administration will have centralized operational and financial oversight.
+
+The platform must contribute to:
+
+- Reduced waiting times.
+- Improved revenue accountability.
+- Improved financial transparency.
+- Fraud prevention.
+- Reduced dependence on paper tickets.
+- Reliable identification of ticket holders.
+- Better vehicle and parking management.
+- Centralized checkpoint supervision.
+- Improved customer experience.
+- Reliable administrative reporting.
+- Secure digital transformation.
+
+Payment does not independently establish entitlement to enter restricted port areas. Existing institutional security and clearance requirements remain applicable.
+
+---
+
+3. MANDATORY VISUAL DESIGN REFERENCE
+
+Use the attached high-fidelity PAD Smart Access UI mockup as the primary visual reference for the entire application.
+
+Study the image carefully before writing frontend code.
+
+Identify and reproduce its:
+
+- Visual hierarchy.
+- Navigation patterns.
+- Institutional branding.
+- Color palette.
+- Mobile layout.
+- Dashboard layout.
+- Ticket presentation.
+- Card designs.
+- Professional typography.
+- Iconography.
+- Table styling.
+- Payment configuration interface.
+- Security verification screens.
+- Checkpoint monitoring interface.
+- Financial reporting interface.
+
+The finished application must visually resemble a polished institutional software product.
+
+Do not produce generic AI-generated website styling.
+
+Do not use excessive gradients, oversized headings, unnecessary animations, decorative shapes or excessive empty space.
+
+Do not reproduce spelling mistakes, inaccurate figures, sample dates or invented operational data appearing in the reference image.
+
+Use the approved tariff dataset in this specification as the authoritative development dataset.
+
+Use the mockup for visual direction, not as a source of operational policies.
+
+Maintain consistent design across all portals.
+
+---
+
+4. BRANDING AND DESIGN SYSTEM
+
+4.1 Project identity
+
+Application name:
+
+PAD Smart Access
+
+French equivalent:
+
+PAD Accès Intelligent
+
+English slogan:
+
+Pay. Scan. Access.
+
+French slogan:
+
+Payez. Scannez. Accédez.
+
+Institution:
+
+Port Autonome de Douala.
+
+4.2 Official logo
+
+Search the internet for the authentic Port Autonome de Douala logo.
+
+Prioritize the official institutional website:
+
+https://pad.cm/
+
+Do not generate an imitation of the institutional logo.
+
+Use the highest-quality authorized logo available.
+
+Preserve the logo's original colors and proportions.
+
+Record its source.
+
+Obtain authorization before official public production use.
+
+Until authorization is granted, clearly identify the platform as an institutional demonstration awaiting approval.
+
+4.3 Color system
+
+Use the following professional design palette:
+
+Color| HEX| Purpose
+Harbor Navy| #0A2844| Primary navigation, headings and institutional identity
+Ocean Blue| #12679B| Primary actions and interactive elements
+Marine Teal| #087E80| Secondary actions and service indicators
+Gold| #E8B64C| Important highlights and selected actions
+Cloud White| #F0F5F8| Application backgrounds
+Pure White| #FFFFFF| Cards and content areas
+Success Green| #16803C| Successful verification and payment
+Error Red| #C62828| Invalid tickets and unsuccessful operations
+Warning Amber| #D97706| Pending operations and warnings
+Dark Text| #13283C| Main content
+
+Do not rely exclusively on colors to communicate success, failure or warnings. Use clear icons and text labels.
+
+4.4 Typography
+
+Use professional, readable typography.
+
+Recommended:
+
+- Inter for interface content.
+- Poppins for selected headings.
+
+Use locally hosted fonts where practical.
+
+Maintain sufficient font sizes for older users and people with reduced vision.
+
+4.5 Components
+
+Create a reusable design system containing:
+
+- Primary buttons.
+- Secondary buttons.
+- Destructive action buttons.
+- Input fields.
+- Search fields.
+- Dropdown selectors.
+- Date selectors.
+- Status indicators.
+- Alert messages.
+- Navigation menus.
+- Sidebar menus.
+- Metric cards.
+- Tables.
+- Modal windows.
+- Confirmation dialogs.
+- Loading indicators.
+- Empty states.
+- Error states.
+- Responsive charts.
+- File upload components.
+- Profile placeholders.
+- Ticket components.
+- QR scanning components.
+
+Maintain consistent spacing, border radii, alignment and interaction behavior.
+
+---
+
+5. PUBLIC WEBSITE DESIGN
+
+Develop a beautiful public website inspired directly by the attached mockup.
+
+5.1 Header
+
+Include:
+
+- Authentic approved PAD logo.
+- PAD Smart Access branding.
+- Home.
+- Tariffs.
+- How It Works.
+- Help.
+- Contact.
+- English/French language selector.
+- Staff login link.
+
+On mobile devices, use a compact navigation menu.
+
+5.2 Homepage hero section
+
+Use high-quality maritime imagery showing port infrastructure, container ships and cargo-handling operations.
+
+Prioritize authentic Port of Douala imagery from authorized sources.
+
+Use a dark navy overlay to ensure text remains readable.
+
+Main headline:
+
+Buy Your Port Access Ticket Online
+
+French equivalent:
+
+Achetez votre titre d'accès au port en ligne
+
+Supporting messages:
+
+- Fast.
+- Secure.
+- Convenient.
+- Mobile money payment.
+
+Include prominent calls to action:
+
+- Buy a Ticket.
+- Retrieve My Ticket.
+
+Do not use large videos or heavy animations that slow down low-cost smartphones.
+
+5.3 Main service categories
+
+Display four attractive service cards:
+
+1. Personal Access.
+2. Vehicle Access.
+3. Truck Parking.
+4. Port Company Access.
+
+Each card must contain:
+
+- A recognizable icon.
+- A short title.
+- A simple description.
+- A clear action button.
+
+5.4 Additional homepage sections
+
+Include:
+
+- How the system works.
+- Supported payment methods.
+- Official tariff information.
+- Ticket verification guidance.
+- Frequently asked questions.
+- Customer support.
+- Privacy information.
+- Terms and conditions.
+- Official contact information once provided.
+
+Do not invent official telephone numbers, email addresses or institutional policies.
+
+---
+
+6. MOBILE-FIRST CUSTOMER EXPERIENCE
+
+The application must be designed primarily for ordinary Cameroonians.
+
+Assume that some customers:
+
+- Have never purchased an online ticket.
+- Use inexpensive Android smartphones.
+- Have limited internet data.
+- Experience intermittent network connectivity.
+- Do not have email addresses.
+- Are unfamiliar with complicated digital forms.
+
+Use simple language.
+
+Provide large buttons and clear instructions.
+
+Avoid unnecessary compulsory account creation.
+
+Allow customers to purchase tickets as guests.
+
+Provide complete English and French translations.
+
+Automatically detect the browser language initially, while allowing customers to change it manually.
+
+Display one selected interface language at a time to reduce clutter. The ticket may display approved bilingual labels.
+
+Preserve the customer's selected language throughout the application.
+
+Implement WCAG 2.2 AA as an accessibility verification target.
+
+Make the platform installable as a Progressive Web Application.
+
+Allow customers to save tickets for offline presentation.
+
+Offline ticket presentation must not bypass authoritative security verification.
+
+---
+
+7. COMPLETE APPLICATION PORTALS
+
+Develop all the following portals and their associated backend functionality.
+
+Public and customer portals
+
+- Homepage.
+- Tariff information.
+- Ticket purchasing.
+- Order review.
+- Payment selection.
+- Payment processing.
+- Payment status.
+- Ticket confirmation.
+- Digital ticket.
+- Ticket retrieval.
+- Payment recovery.
+- Parking extension.
+- Customer support.
+- Optional customer account.
+- Purchase history.
+
+Staff and administrative portals
+
+- Main administration dashboard.
+- Security agent portal.
+- Security supervisor portal.
+- Finance and reconciliation portal.
+- Company management portal.
+- Fleet management portal.
+- Authorized counter-agent portal.
+- Customer support management.
+- Tariff management.
+- Parking management.
+- Checkpoint management.
+- Staff management.
+- Roles and permissions.
+- Audit and compliance.
+- System monitoring.
+- Backup management.
+- Application settings.
+
+Payment environment portals
+
+Create three distinct administrative payment configuration pages:
+
+1. Simulation Mode.
+2. Smobilpay API Test Mode.
+3. Live Production Mode.
+
+Each payment environment must have its own interface, settings, transaction records and status indicators.
+
+All three must be accessible from the Payment Gateway Settings section of the administration dashboard.
+
+---
+
+8. TARIFF DATABASE
+
+The following data was transcribed from photographs of the tariff board at the Port of Douala-Bonabéri.
+
+Preserve the figures exactly.
+
+Store these values as provisional until officially confirmed.
+
+All prices are in FCFA.
+
+8.1 Personal access
+
+French category| English category| Amount
+Transitaires, commissionnaires| Freight forwarders and commission agents| 20,000
+Experts maritimes trans.| Maritime transport experts| 10,000
+Employés de sociétés| Company employees| 10,000
+Par moto| Motorcycle access| 1,500
+
+8.2 Vehicle access
+
+Category| 0–12 hours| 12–24 hours| 24–48 hours
+Vehicle below 3.5 tonnes| 3,000| 1,000| 4,000
+Vehicle above 3.5 tonnes| 12,000| 2,500| 3,000
+Bus| 5,000| 3,000| 5,100
+
+French categories:
+
+- Véhicule inférieur à 3,5 tonnes.
+- Véhicule supérieur à 3,5 tonnes.
+- Autobus.
+
+8.3 Stevedoring and consignment
+
+Category| Rate 1| Rate 2| Additional time
+Temporary dock workers| 2,500| 2,500| 1,500
+Per month| 10,000| 10,000| 3,000
+Machinery and trailers| 3,000| 25,000| 5,100
+
+French categories:
+
+- Dockers temporaires.
+- Par mois.
+- Engins/remorques.
+
+The main prices are identified as HT, meaning excluding tax.
+
+The precise meanings of Rate 1 and Rate 2 require institutional confirmation.
+
+8.4 Truck parking
+
+Category| 0–12 hours| 12–24 hours| 24–48 hours
+Empty trucks| 1,000| 2,000| 3,000
+Trucks loaded for import| 2,000| 2,500| 3,000
+Trucks carrying export containers| 2,000| 2,500| 3,000
+Trucks loaded for bulk export| 2,000| 2,500| 3,000
+
+French categories:
+
+- Camions vides.
+- Camions chargés à l'import.
+- Camions chargés de conteneurs à l'export.
+- Camions chargés à l'export en vrac.
+
+Additional truck parking beyond 48 hours:
+
+4,000 FCFA for each additional 12-hour period.
+
+8.5 Tariff uncertainties
+
+Do not invent answers to the following:
+
+- Whether time-based tariffs are cumulative or independent.
+- Personal access ticket validity periods.
+- Meaning of the two stevedoring rate columns.
+- Applicable taxes.
+- Vehicle weight classification at exactly 3.5 tonnes.
+- Vehicle access fees beyond 48 hours.
+- Whether vehicle access and parking require separate payments.
+- Rounding of additional parking periods.
+- Grace periods.
+- When ticket validity begins.
+- Whether tickets allow multiple entries.
+- Effective dates of the displayed tariff schedule.
+
+Allow clearly labelled demonstration assumptions in simulation mode.
+
+Unapproved tariff rules must not be used to collect real money.
+
+---
+
+9. DYNAMIC TARIFF MANAGEMENT
+
+Build a real database-driven tariff engine.
+
+Allow authorized administrators to:
+
+- Add tariff categories.
+- Edit categories.
+- Add subcategories.
+- Configure prices.
+- Configure access duration.
+- Configure validity periods.
+- Configure taxes.
+- Configure additional time fees.
+- Configure billing intervals.
+- Define grace periods.
+- Define eligible checkpoints.
+- Define access permissions.
+- Schedule future tariffs.
+- Suspend categories.
+- Restore previously approved tariff configurations.
+- Review tariff history.
+- Approve or reject tariff changes.
+
+Use version-controlled tariffs.
+
+Previously purchased tickets must retain their original price and conditions.
+
+Require independent approval of production tariff changes.
+
+Perform all monetary calculations on the backend.
+
+Use integer monetary amounts in XAF.
+
+Never trust prices submitted by the frontend.
+
+---
+
+10. CUSTOMER TICKET PURCHASING PROCESS
+
+Create a beautiful step-by-step checkout interface.
+
+Display a progress indicator showing the customer's current step.
+
+Step 1: Choose a service
+
+Display all applicable ticket categories with prices and clear descriptions.
+
+Step 2: Choose ticket details
+
+Depending on the selected service, collect:
+
+- Ticket category.
+- Access date.
+- Vehicle classification.
+- Parking duration.
+- Company category.
+- Other approved eligibility information.
+
+Step 3: Customer information
+
+Collect only necessary information:
+
+- Full legal name.
+- Mobile telephone number.
+- Identity document type.
+- National identity card number where required.
+- Passport number where applicable.
+- Company name where applicable.
+- Employee reference where applicable.
+- Vehicle registration number where applicable.
+- Optional photograph.
+
+Do not make email compulsory.
+
+Allow customers to return and correct their information.
+
+Step 4: Order summary
+
+Display:
+
+- Selected service.
+- Customer information.
+- Tariff.
+- Applicable taxes.
+- Approved service charges.
+- Validity.
+- Total payable.
+
+No hidden charges.
+
+Step 5: Payment
+
+Display two attractive payment cards:
+
+- MTN Mobile Money.
+- Orange Money.
+
+Use approved payment method branding.
+
+Allow payment from a telephone number different from the ticket holder's number.
+
+Display clear instructions explaining how to authorize payment.
+
+Never request the customer's mobile money PIN or confidential authentication codes.
+
+Step 6: Payment confirmation
+
+Provide professional screens for:
+
+- Payment processing.
+- Payment pending.
+- Payment successful.
+- Payment failed.
+- Payment cancelled.
+- Network unavailable.
+- Payment requires investigation.
+
+Do not automatically retry an uncertain debit.
+
+Step 7: Ticket issuance
+
+After successful independent payment verification:
+
+- Generate the digital ticket.
+- Generate the payment receipt.
+- Display the ticket.
+- Allow PDF download.
+- Allow printing.
+- Allow secure sharing.
+- Allow saving for offline presentation.
+
+---
+
+11. OPTIONAL CUSTOMER PHOTOGRAPH
+
+Include a professional image holder on the customer information page and the digital ticket.
+
+Provide options to:
+
+- Take a photograph.
+- Upload a photograph.
+- Remove the photograph.
+- Continue without a photograph.
+
+Photographs must remain optional unless an approved institutional policy requires them.
+
+When no photograph is provided, use a neutral profile avatar.
+
+Store photographs securely.
+
+Validate file content and size.
+
+Remove unnecessary image metadata.
+
+Do not store photographs in publicly accessible directories.
+
+Do not require customers to upload images of their national identity cards by default.
+
+Do not implement facial recognition without separate institutional authorization and legal assessment.
+
+---
+
+12. PAYMENT ARCHITECTURE
+
+Implement a modular payment architecture with three isolated environments:
+
+1. Simulation.
+2. Smobilpay API Test.
+3. Live Production.
+
+Use a common backend payment interface with separate environment-specific implementations.
+
+The payment lifecycle must be consistent across the environments while preserving the isolation of credentials, transactions and tickets.
+
+Store the environment permanently on every payment order and issued ticket.
+
+Never allow a simulated or test transaction to be reclassified as a live transaction.
+
+Changing the default environment must not alter existing payment records.
+
+A production payment failure must not automatically switch the customer into simulation mode.
+
+---
+
+13. PAYMENT GATEWAY CONTROL CENTER
+
+Create a professional payment administration section.
+
+Suggested route:
+
+/admin/payments/settings
+
+Display three prominent environment cards.
+
+Each card should show:
+
+- Environment name.
+- Current status.
+- Description.
+- Connectivity status.
+- Configuration status.
+- Date of last successful verification.
+- Number of relevant transactions.
+- Configure button.
+
+At the top of the page, display the currently active payment environment.
+
+Use:
+
+- Amber for Simulation.
+- Blue for API Test.
+- Green for Live Production.
+
+Always include readable text labels.
+
+Provide a navigation menu linking to the three dedicated configuration pages.
+
+Each environment must be visually distinct and operationally isolated.
+
+---
+
+14. PAGE ONE — SIMULATION ENVIRONMENT
+
+Suggested route:
+
+/admin/payments/simulation
+
+Create a fully functional simulation configuration page.
+
+Simulation must be enabled by default when the application is first installed.
+
+14.1 Page design
+
+Include:
+
+- Simulation Mode Active status banner.
+- Payment method configuration cards.
+- MTN Mobile Money simulation settings.
+- Orange Money simulation settings.
+- Simulated transaction controls.
+- Recent simulated payments.
+- Simulation event log.
+- Test ticket generation controls.
+- Simulation performance statistics.
+
+14.2 Simulation settings
+
+Allow authorized administrators to configure:
+
+- Simulated payment response time.
+- Default payment outcome.
+- Pending payment duration.
+- Simulated provider availability.
+- Simulated connection failure.
+- Simulated notification delays.
+
+14.3 Simulated outcomes
+
+Support:
+
+- Successful payment.
+- Failed payment.
+- Payment pending.
+- Payment cancelled.
+- Insufficient balance.
+- Payment timeout.
+- Delayed confirmation.
+- Duplicate notification.
+- Incorrect payment amount.
+- Payment reversal.
+- Provider unavailable.
+
+Allow authorized demonstration users to select these outcomes.
+
+Do not expose simulation controls through production customer endpoints.
+
+14.4 Simulation payment experience
+
+The customer should see a realistic mobile money payment experience.
+
+Display:
+
+- Selected payment provider.
+- Telephone number.
+- Order reference.
+- Amount.
+- Simulated payment confirmation.
+
+Do not request real mobile money credentials or PINs.
+
+Clearly identify the payment as a simulation.
+
+No real money must be deducted.
+
+14.5 Simulation ticket rules
+
+Successfully simulated transactions must generate real application records and genuine scannable demonstration QR codes.
+
+Every simulation ticket must display:
+
+DEMO — NOT VALID FOR ACTUAL PORT ACCESS
+
+Simulation tickets may be verified and redeemed only within the isolated demonstration environment.
+
+They must be rejected by production checkpoints.
+
+---
+
+15. PAGE TWO — SMOBILPAY API TEST ENVIRONMENT
+
+Suggested route:
+
+/admin/payments/test
+
+Create a separate professional API testing page.
+
+This environment must connect to the actual authorized Smobilpay test environment where available.
+
+Do not treat local payment simulation as a successful provider API test.
+
+15.1 Documentation
+
+Research the current official Smobilpay S3P API documentation.
+
+Starting references:
+
+https://s3papidoc.smobilpay.maviance.info/
+
+https://apidocs.smobilpay.com/s3papi/
+
+Verify the actual documentation before implementing provider-specific requests.
+
+Do not invent API endpoints, credentials, authentication methods, payment service identifiers or response formats.
+
+15.2 Test configuration
+
+Provide the credential fields required by the actual Smobilpay API.
+
+Possible fields, only where supported:
+
+- Test API key.
+- Test API secret.
+- Merchant or account identifier.
+- Authorized environment endpoint.
+- Service configuration.
+- Payment notification configuration.
+- MTN Mobile Money service.
+- Orange Money service.
+
+Secrets must be masked and encrypted.
+
+Do not allow arbitrary external API URLs that could create server-side request forgery risks.
+
+Restrict provider connectivity to authorized endpoints.
+
+15.3 Functional buttons
+
+Include:
+
+- Save Test Configuration.
+- Test Connection.
+- Verify Authentication.
+- Discover Authorized Services.
+- Create Test Payment.
+- Check Transaction Status.
+- View Sanitized API Response.
+- View Test Logs.
+- Activate API Test Environment.
+- Return to Simulation.
+
+15.4 Connection diagnostics
+
+Display separate results for:
+
+- Credentials configured.
+- Authentication successful.
+- Provider reachable.
+- Required services available.
+- Payment initiation tested.
+- Transaction status verification tested.
+- Notification processing tested where supported.
+- Payment reconciliation tested.
+
+Only display success after an actual successful check.
+
+If credentials are missing, display:
+
+API test environment not configured.
+
+If an operation has not been tested, display:
+
+NOT TESTED.
+
+Do not fabricate successful API responses.
+
+15.5 API test transaction dashboard
+
+Display:
+
+- Internal order reference.
+- Provider reference.
+- Payment method.
+- Amount.
+- Transaction state.
+- Request time.
+- Response time.
+- Last verification.
+- Reconciliation result.
+
+Provide sanitized diagnostic logs.
+
+Do not expose authentication headers, signatures, secrets or sensitive customer information.
+
+15.6 Test ticket rules
+
+All tickets produced by the API test environment must display a TEST watermark.
+
+They must never be accepted by production checkpoints.
+
+---
+
+16. PAGE THREE — LIVE PRODUCTION ENVIRONMENT
+
+Suggested route:
+
+/admin/payments/live
+
+Create a highly professional and secure production configuration page inspired by the attached mockup.
+
+This is the page where the authorized administrator will eventually configure real Smobilpay merchant credentials and activate actual payments.
+
+16.1 Production status panel
+
+Display:
+
+- Current production status.
+- Merchant connection status.
+- Credential configuration status.
+- Enabled payment methods.
+- Latest successful provider verification.
+- Production approval status.
+- Security readiness.
+- Tariff approval status.
+- Operational readiness.
+
+16.2 Production credentials
+
+Provide the actual credential fields required by Smobilpay.
+
+Where applicable, include:
+
+- Production API key.
+- Production API secret.
+- Merchant identifier.
+- Authorized production service configuration.
+- Payment notification configuration.
+- Approved collection methods.
+
+Store credentials only on the server.
+
+Encrypt stored secrets using a suitable secret-management system.
+
+Do not expose credentials through frontend code, logs, API responses or downloadable reports.
+
+16.3 Production activation checklist
+
+Before activating live payments, require:
+
+- Valid production credentials.
+- Successful authenticated provider connection.
+- Confirmed merchant authorization.
+- Confirmed MTN Mobile Money availability.
+- Confirmed Orange Money availability.
+- Verified transaction status checking.
+- Approved settlement arrangements.
+- Approved production tariffs.
+- Approved access and parking policies.
+- Completed security assessment.
+- Completed backup restoration testing.
+- Institutional authorization.
+- Required legal and privacy review.
+- Independent administrative approval.
+
+A checklist item must not become completed merely because an administrator ticks a box.
+
+Use appropriate evidence, successful technical checks and recorded approvals.
+
+16.4 Functional buttons
+
+Include:
+
+- Save Production Configuration.
+- Test Production Connection.
+- Verify Merchant Services.
+- Request Live Activation.
+- Review Activation Request.
+- Approve Live Activation.
+- Activate Live Payments.
+- Suspend New Payments.
+- Restore Previous Configuration.
+- View Production Audit History.
+
+16.5 One-button activation after approval
+
+Once all required conditions have been satisfied, allow an authorized administrator to activate live payments through a single clearly labelled action:
+
+ACTIVATE LIVE PAYMENTS
+
+Require administrative reauthentication and MFA.
+
+Use independent maker-checker approval.
+
+Display a final confirmation dialog explaining that actual customer funds may be collected.
+
+Activation must update the backend payment configuration.
+
+It must not merely change a frontend label.
+
+After activation:
+
+- New eligible customer orders use the real Smobilpay payment adapter.
+- Real payment verification is performed.
+- Verified production transactions generate production tickets.
+- Financial reporting includes verified live collections.
+- Production security checkpoints can verify eligible production tickets.
+
+Customers must not need to choose between simulation, test and production on the ordinary public checkout.
+
+The authorized backend configuration determines the environment.
+
+16.6 Emergency payment suspension
+
+Provide a prominent authorized action:
+
+SUSPEND NEW LIVE PAYMENTS
+
+This must stop new production payment initiation.
+
+Existing pending transactions must remain recoverable and reconcilable.
+
+Previously issued eligible tickets must retain their proper status.
+
+Do not destroy transaction history.
+
+Returning to simulation mode must require controlled authorization and must not convert existing live transactions.
+
+---
+
+17. SMOBILPAY PAYMENT INTEGRATION
+
+Build a dedicated server-side Smobilpay adapter using verified API documentation.
+
+Implement the necessary provider-supported operations for:
+
+- Authentication.
+- Service discovery.
+- Payment preparation.
+- Payment collection.
+- Transaction status retrieval.
+- Provider notification processing where supported.
+- Payment reconciliation.
+- Refund processing where supported.
+
+Map actual provider states into internal transaction states.
+
+Do not fabricate unsupported capabilities.
+
+Support MTN Mobile Money and Orange Money according to merchant authorization.
+
+Use secure network timeouts.
+
+Use safe retry policies.
+
+Never blindly repeat payment collection after an uncertain provider response.
+
+Use provider-supported idempotency mechanisms where available, together with internal safeguards.
+
+The entire application must function in simulation without API credentials.
+
+Actual provider connectivity requires authorized credentials.
+
+---
+
+18. PAYMENT SECURITY
+
+Implement:
+
+- Server-side tariff calculation.
+- Secure order references.
+- Unique internal transaction identifiers.
+- Unique provider transaction references.
+- Idempotent payment initiation.
+- Duplicate notification protection.
+- Amount verification.
+- Currency verification.
+- Merchant verification.
+- Payment state validation.
+- Order reference verification.
+- Independent provider status verification.
+- Transaction reconciliation.
+- Database transaction integrity.
+- Secure payment event processing.
+- Protection against accidental duplicate payments.
+
+No valid production ticket may be generated without independently verified successful payment.
+
+Never trust:
+
+- Browser payment-success messages.
+- Customer screenshots.
+- SMS screenshots.
+- Unverified notifications.
+- Client-submitted amounts.
+
+Prevent repeated button clicks from causing repeated charges.
+
+---
+
+19. PAYMENT RECOVERY SYSTEM
+
+Create a public page:
+
+My Money Was Deducted
+
+French:
+
+Mon argent a été débité
+
+Allow customers to recover unresolved payments securely.
+
+Collect:
+
+- Order reference.
+- Telephone number.
+- Provider transaction reference where available.
+
+Verify ownership before exposing transaction details.
+
+The backend must:
+
+1. Locate the original transaction.
+2. Check its authoritative payment status.
+3. Reconcile the payment.
+4. Generate the missing ticket when appropriate.
+5. Return an existing ticket if one was already generated.
+6. Escalate unresolved cases to customer support.
+
+Never initiate a second payment automatically.
+
+Generate a unique support reference for unresolved cases.
+
+Implement scheduled reconciliation jobs for pending and uncertain transactions.
+
+---
+
+20. PROFESSIONAL DIGITAL TICKET DESIGN
+
+Design the ticket to match the visual quality of the attached reference.
+
+The digital ticket must look like an official institutional access document when authorized for production.
+
+Use:
+
+- Approved PAD logo.
+- Maritime navy header.
+- White content background.
+- Elegant typography.
+- Subtle maritime design elements.
+- Clear status information.
+- A professional QR code.
+- Consistent layout.
+
+20.1 Ticket information
+
+Include:
+
+- Ticket reference.
+- Ticket category.
+- Full customer name.
+- Optional customer photograph.
+- Neutral avatar when no photograph is supplied.
+- Masked national identity reference where applicable.
+- Company name where applicable.
+- Vehicle registration where applicable.
+- Amount paid.
+- Payment method.
+- Payment reference.
+- Issue date and time.
+- Validity start.
+- Expiration date and time.
+- Authorized access conditions.
+- Ticket environment.
+- QR code.
+
+Example human-readable ticket reference:
+
+PAD-2026-X8K7-29QM
+
+Generate references dynamically.
+
+Do not use sequential references as the only verification credential.
+
+20.2 Ticket download
+
+Provide:
+
+- View Ticket.
+- Download PDF.
+- Print Ticket.
+- Save to Device.
+- Secure Share.
+
+Generate professional PDF tickets.
+
+Support standard A4 printing and compact ticket printing where appropriate.
+
+Ensure the ticket remains readable in black and white.
+
+A downloaded ticket must explain that its current validity is subject to authorized verification.
+
+---
+
+21. UNIQUE QR CODE GENERATION
+
+Generate actual standards-compliant QR codes.
+
+Do not use decorative images pretending to be QR codes.
+
+Create a visually distinctive QR design using:
+
+- Navy or appropriately dark modules.
+- White background.
+- Subtle rounded graphical elements where supported.
+- Approved central logo where scanning reliability permits.
+- Elegant surrounding ticket frame.
+
+Do not compromise scanning reliability for appearance.
+
+Maintain appropriate error correction and required quiet zones.
+
+Use at least 128 bits of cryptographically secure randomness for opaque verification tokens.
+
+Support:
+
+- Unique verification tokens.
+- Expiration.
+- Revocation.
+- Environment validation.
+- Payment status validation.
+- Replay protection.
+- Atomic ticket redemption.
+- Controlled signing-key management where applicable.
+
+Never include full national identity numbers, passwords, telephone numbers or payment credentials in QR payloads.
+
+A QR code can be copied, so security must also depend on backend status verification, identity matching and controlled redemption.
+
+Test scanning on low-cost Android devices, printed tickets and varying lighting conditions.
+
+---
+
+22. SECURITY AGENT APPLICATION
+
+Develop a dedicated mobile-optimized security agent portal.
+
+Suggested route:
+
+/security
+
+The interface must closely follow the security agent mobile screens in the attached mockup.
+
+Require authenticated individual staff accounts.
+
+Require appropriate MFA.
+
+22.1 Security homepage
+
+Display:
+
+- Agent name.
+- Assigned checkpoint.
+- Current shift.
+- Connection status.
+- Scan Ticket.
+- Manual Verification.
+- Entry Log.
+- Exit Log.
+- Report Incident.
+- Contact Supervisor.
+
+Use large touch-friendly buttons.
+
+22.2 QR scanner
+
+Implement actual camera-based QR scanning.
+
+Support:
+
+- Rear camera.
+- Camera permissions.
+- Flashlight where supported.
+- Manual ticket reference entry.
+- Compatible external scanners.
+- QR detection feedback.
+
+The scanner must work over secure HTTPS where required.
+
+Provide clear camera permission errors.
+
+The application must not depend exclusively on a browser-specific QR scanning API without a suitable fallback.
+
+22.3 Ticket verification
+
+When a QR code is scanned, retrieve the authoritative ticket record from the backend.
+
+Validate:
+
+- QR token.
+- Ticket existence.
+- Payment status.
+- Environment.
+- Ticket validity.
+- Expiration.
+- Revocation.
+- Remaining permitted use.
+- Assigned access permissions.
+- Checkpoint eligibility.
+- Required identity confirmation.
+- Vehicle registration where applicable.
+
+Scanning a ticket must not automatically consume it.
+
+---
+
+23. SECURITY VERIFICATION SCREENS
+
+Create three distinct professional verification screens.
+
+23.1 Green verification screen
+
+Display:
+
+VALID — ELIGIBLE FOR ACCESS
+
+Only show this status after all required checks have passed.
+
+Display:
+
+- Ticket holder.
+- Photograph if available.
+- Ticket category.
+- Masked identity reference.
+- Identity match result.
+- Payment verification result.
+- Vehicle match result where applicable.
+- Amount.
+- Expiration.
+- Access permissions.
+- Previous usage.
+
+Provide a prominent button:
+
+AUTHORIZE ENTRY
+
+The action must record actual authorized entry in the backend.
+
+23.2 Red verification screen
+
+Display:
+
+INVALID — ACCESS DENIED
+
+Possible reasons:
+
+- Ticket expired.
+- Ticket revoked.
+- Ticket already consumed.
+- Ticket not found.
+- Payment reversed.
+- Identity mismatch.
+- Vehicle mismatch.
+- Unauthorized checkpoint.
+- Simulation ticket presented in production.
+- Invalid verification token.
+
+Provide:
+
+- Reason for rejection.
+- Report Incident.
+- Scan Another Ticket.
+- Request Supervisor Review.
+
+Do not expose unnecessary sensitive information.
+
+23.3 Amber verification screen
+
+Display:
+
+VERIFICATION INCOMPLETE
+
+Possible reasons:
+
+- Identity confirmation outstanding.
+- Network unavailable.
+- Payment status cannot be verified.
+- Supervisor review required.
+- Additional information required.
+
+Provide:
+
+- Retry.
+- Manual Procedure.
+- Contact Supervisor.
+
+Never grant automatic access when mandatory verification is incomplete.
+
+---
+
+24. NATIONAL IDENTITY CARD MATCHING
+
+Implement a secure identity verification workflow.
+
+The security agent requests the physical national identity card or another approved identity document.
+
+The agent must be able to:
+
+1. Scan the ticket.
+2. View the ticket holder's registered name.
+3. Inspect the physical identity document.
+4. Compare the document photograph with the person presenting it.
+5. Enter the document number into a secure field where required.
+6. Receive a backend-generated Match or Mismatch result.
+7. Record the verification outcome.
+8. Proceed with authorized entry only after all mandatory checks pass.
+
+Do not normally display the complete stored identification number.
+
+Use a masked identity reference.
+
+Protect identity data using appropriate encryption and keyed cryptographic matching.
+
+Do not log entered identification numbers.
+
+Distinguish between:
+
+- Matching the identity registered on the ticket.
+- Inspecting a physical identity document.
+- Verifying a government identity document against an official database.
+
+Do not claim that the system verifies national identity cards with government databases unless an authorized government integration exists.
+
+If the customer did not upload a photograph, the agent can still inspect the photograph on the physical identity document.
+
+---
+
+25. VEHICLE VERIFICATION
+
+For vehicle-related tickets, display:
+
+- Vehicle registration.
+- Vehicle category.
+- Driver or authorized holder information.
+- Access duration.
+- Parking status.
+- Current ticket status.
+
+Require registration plate matching where applicable.
+
+Allow the security agent to record a match or mismatch.
+
+Do not permit agents to modify vehicle registration after ticket issuance.
+
+Provide an authorized correction and reissuance workflow.
+
+Record all approved changes.
+
+---
+
+26. ENTRY AND EXIT MANAGEMENT
+
+Support:
+
+- Single-entry tickets.
+- Multiple-entry permits.
+- Time-limited access.
+- Vehicle entry.
+- Vehicle exit.
+- Parking sessions.
+- Restricted checkpoints.
+- Approved access zones.
+
+Record:
+
+- Ticket reference.
+- Entry or exit type.
+- Date and time.
+- Security agent.
+- Checkpoint.
+- Identity verification outcome.
+- Vehicle verification outcome.
+- Authorization result.
+
+Prevent duplicate use of single-entry tickets through atomic database transactions.
+
+Protect against simultaneous redemption attempts at different checkpoints.
+
+Use approved entry and exit rules.
+
+Store timestamps in UTC and display them in the Africa/Douala timezone.
+
+---
+
+27. TRUCK PARKING MANAGEMENT
+
+Develop a professional truck parking management dashboard.
+
+Reproduce the table-based design shown in the attached mockup.
+
+Display tabs for:
+
+- Active parking.
+- Overdue parking.
+- Completed sessions.
+- Parking extensions.
+
+Include searchable and filterable tables showing:
+
+- Registration plate.
+- Truck category.
+- Entry time.
+- Parking duration.
+- Expiration.
+- Amount paid.
+- Additional amount due.
+- Payment status.
+- Parking status.
+- Available actions.
+
+Support parking extensions and additional payments.
+
+Apply the photographed additional fee of 4,000 FCFA per 12-hour period beyond 48 hours according to approved billing rules.
+
+Calculate parking charges on the backend.
+
+Do not silently assume rounding, cumulative billing or other unconfirmed policies.
+
+Provide overstay notifications where configured.
+
+Prevent contradictory active parking sessions for the same vehicle.
+
+---
+
+28. ADMINISTRATION DASHBOARD DESIGN
+
+Create a full-width professional administration dashboard inspired directly by the mockup.
+
+Suggested route:
+
+/admin
+
+28.1 Sidebar
+
+Use a structured institutional sidebar with recognizable icons.
+
+Include:
+
+- Overview.
+- Tickets.
+- Customers.
+- Tariffs.
+- Parking.
+- Payments.
+- Reconciliation.
+- Refunds.
+- Companies.
+- Fleet.
+- Checkpoints.
+- Security Agents.
+- Supervisors.
+- Staff Shifts.
+- Customer Support.
+- Incidents.
+- Reports.
+- Audit Logs.
+- System Health.
+- Settings.
+
+Support collapsible navigation and mobile access.
+
+28.2 Dashboard header
+
+Display:
+
+- Page title.
+- Date range selector.
+- Current payment environment.
+- Notifications.
+- Administrator profile.
+- Language selector.
+
+28.3 Dashboard cards
+
+Display actual database-generated metrics:
+
+- Total revenue.
+- Today's revenue.
+- Tickets issued.
+- Active tickets.
+- Expired tickets.
+- Successful transactions.
+- Pending transactions.
+- Failed transactions.
+- Active parking sessions.
+- Overdue parking.
+- Verified entries.
+- Recorded exits.
+- Suspicious access attempts.
+- Active security agents.
+
+28.4 Dashboard charts
+
+Provide:
+
+- Daily revenue trend.
+- Weekly revenue trend.
+- Monthly revenue trend.
+- Payment method distribution.
+- Ticket category distribution.
+- Checkpoint activity.
+- Parking activity.
+- Payment success and failure trends.
+
+Charts must use real application records.
+
+Do not hardcode the sample figures appearing in the mockup.
+
+If no records exist, display a professional empty state.
+
+---
+
+29. ADMINISTRATIVE MANAGEMENT MODULES
+
+Implement working management pages for:
+
+1. Users.
+2. Customers.
+3. Tickets.
+4. Ticket categories.
+5. Tariffs.
+6. Tariff approvals.
+7. Payments.
+8. Provider transactions.
+9. Reconciliation.
+10. Refunds.
+11. Security agents.
+12. Supervisors.
+13. Counter agents.
+14. Companies.
+15. Company employees.
+16. Vehicles.
+17. Fleets.
+18. Parking.
+19. Checkpoints.
+20. Access permissions.
+21. Staff shifts.
+22. Support cases.
+23. Notifications.
+24. Incidents.
+25. Roles and permissions.
+26. Audit logs.
+27. Payment settings.
+28. Branding.
+29. Application settings.
+30. Maintenance.
+31. Backup status.
+32. Production activation.
+
+Every management page must support the appropriate authorized operations.
+
+Use search, filters, pagination and status indicators.
+
+Protect historical financial and access records from unauthorized alteration or deletion.
+
+---
+
+30. FINANCE AND RECONCILIATION PORTAL
+
+Create a professional finance dashboard resembling the reference image.
+
+Display:
+
+- Revenue collected.
+- Payment methods.
+- Pending transactions.
+- Successful transactions.
+- Failed transactions.
+- Refunds.
+- Unreconciled payments.
+- Settlement information.
+
+Provide searchable transaction tables.
+
+Include:
+
+- Transaction reference.
+- Provider reference.
+- Customer name where authorized.
+- Ticket category.
+- Amount.
+- Currency.
+- Payment method.
+- Date and time.
+- Payment environment.
+- Transaction status.
+- Reconciliation status.
+
+Allow authorized exports to:
+
+- PDF.
+- Excel.
+- CSV.
+
+Distinguish:
+
+- Gross collections.
+- Taxes.
+- Provider charges.
+- Refunds.
+- Reversals.
+- Net settlement.
+
+Do not invent provider fees or settlement values.
+
+Prevent simulation revenue from appearing as actual institutional revenue.
+
+---
+
+31. SECURITY SUPERVISOR DASHBOARD
+
+Reproduce the professional checkpoint supervision design in the reference.
+
+Display:
+
+- Authorized checkpoints.
+- Operational status.
+- Assigned agents.
+- Active shifts.
+- Entry statistics.
+- Exit statistics.
+- Invalid tickets.
+- Identity mismatches.
+- Reported incidents.
+- Connectivity status.
+
+Use real-time or near-real-time updates where practical.
+
+Identify stale information clearly.
+
+Provide supervisor actions to:
+
+- Assign agents.
+- Manage shifts.
+- Review incidents.
+- Review suspicious tickets.
+- Suspend staff accounts.
+- Revoke active sessions.
+- Review authorized exceptions.
+
+Do not permit supervisors to fabricate successful payments or silently change invalid tickets into valid paid tickets.
+
+All exceptional access decisions must follow approved institutional policy and be audited.
+
+---
+
+32. CHECKPOINT MANAGEMENT
+
+Allow administrators to configure authorized port checkpoints.
+
+Each checkpoint may have:
+
+- Name.
+- Identifier.
+- Operational status.
+- Assigned staff.
+- Authorized access categories.
+- Approved access permissions.
+- Shift schedules.
+
+Use synthetic checkpoint information during development.
+
+Do not assume that the example checkpoint names in the mockup represent actual authorized operational locations.
+
+Enforce checkpoint-level permissions in the backend.
+
+Do not expose private checkpoint operational information publicly.
+
+---
+
+33. COMPANY AND FLEET MANAGEMENT
+
+Allow approved companies to manage:
+
+- Company profiles.
+- Employees.
+- Drivers.
+- Vehicles.
+- Trucks.
+- Trailers.
+- Access permits.
+- Bulk ticket purchases.
+- Permit renewals.
+- Payment history.
+- Consolidated receipts.
+
+Every purchased ticket must have a unique identity and verification token.
+
+Prevent one company from accessing another company's records.
+
+Provide appropriate company authorization and approval workflows.
+
+Use actual database records.
+
+---
+
+34. AUTHORIZED COUNTER-AGENT PORTAL
+
+Provide an assisted ticket purchasing service for customers without smartphones or internet access.
+
+Authorized counter agents must be able to:
+
+- Select a ticket category.
+- Enter customer information.
+- Initiate approved mobile money payment.
+- Verify payment status.
+- Issue the authorized ticket.
+- Print the ticket.
+- Print the receipt.
+- Retrieve previous transactions securely.
+
+Record the responsible counter agent.
+
+Do not permit counter agents to change tariffs or fabricate successful payments.
+
+Do not enable cash collection without an approved cash management policy.
+
+---
+
+35. CUSTOMER SUPPORT CENTER
+
+Create a professional customer support module.
+
+Support cases relating to:
+
+- Money deducted without a ticket.
+- Lost ticket.
+- Incorrect information.
+- Duplicate payment.
+- Payment failure.
+- Verification problems.
+- Refund requests.
+- Parking problems.
+- General assistance.
+
+Generate unique support references.
+
+Allow authorized staff to:
+
+- View cases.
+- Assign cases.
+- Investigate payments.
+- Add resolution notes.
+- Communicate with customers.
+- Escalate cases.
+- Close or reopen cases.
+
+Protect customer identity and payment information.
+
+---
+
+36. TICKET RECOVERY
+
+Provide a secure Retrieve My Ticket page.
+
+Allow recovery using appropriate ownership verification, such as:
+
+- Ticket reference.
+- Registered telephone number.
+- OTP verification where an authorized notification provider is configured.
+- Secure recovery token.
+
+Implement:
+
+- Expiring recovery tokens.
+- OTP attempt limits.
+- Resend limits.
+- Anti-enumeration protections.
+- Rate limiting.
+- Secure ownership verification.
+
+Do not permit unrestricted ticket retrieval using only a national identity number or telephone number.
+
+---
+
+37. REFUNDS AND CANCELLATIONS
+
+Implement a controlled refund workflow.
+
+Support:
+
+- Refund request.
+- Eligibility review.
+- Independent approval.
+- Rejection.
+- Provider refund processing where supported.
+- Approved alternative procedures.
+- Refund reconciliation.
+- Ticket cancellation.
+- Customer notification.
+
+Prevent duplicate refunds.
+
+Preserve original financial transaction records.
+
+Require separation of duties.
+
+Do not allow a person to independently approve their own refund request.
+
+Apply approved policies concerning used and partially used tickets.
+
+---
+
+38. USER ROLES
+
+Implement the following roles:
+
+- Super administrator.
+- System administrator.
+- Finance administrator.
+- Finance reviewer.
+- Port operations administrator.
+- Security supervisor.
+- Security agent.
+- Counter agent.
+- Customer support officer.
+- Company administrator.
+- Auditor.
+- Ordinary customer.
+
+Implement least privilege.
+
+Enforce authorization on every protected backend endpoint.
+
+Hiding a frontend button is not an authorization mechanism.
+
+Security agents must not modify financial records.
+
+Finance staff must not automatically access complete identity information.
+
+Auditors must have appropriately restricted read-only permissions.
+
+Company users must be isolated from other organizations.
+
+Require MFA for staff and administrative accounts.
+
+Provide secure account creation, password reset, suspension and session revocation.
+
+Do not create hidden administrative backdoors.
+
+---
+
+39. TECHNICAL ARCHITECTURE
+
+Build a maintainable modular full-stack application.
+
+Recommended technology stack:
+
+Frontend
+
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Accessible component libraries.
+
+Backend
+
+- NestJS or an equivalent secure backend framework.
+- TypeScript.
+- REST API.
+- OpenAPI documentation.
+
+Database
+
+- PostgreSQL.
+- Prisma ORM or an equivalent supported ORM.
+- Version-controlled database migrations.
+
+Supporting services
+
+- Redis where operationally necessary.
+- Secure object storage.
+- Background reconciliation workers.
+- PDF generation service.
+- QR generation and decoding libraries.
+- Notification service.
+- Secure secret management.
+- Docker.
+- Docker Compose.
+- Automated deployment pipeline.
+
+Use stable supported software versions.
+
+Verify framework and dependency versions during implementation.
+
+If the hosting platform requires another supported architecture, document the deviation and preserve all functional and security requirements.
+
+Do not introduce unnecessary infrastructure complexity.
+
+---
+
+40. BACKEND AND API REQUIREMENTS
+
+Implement actual backend services for:
+
+- Authentication.
+- Authorization.
+- Customer profiles.
+- Identity matching.
+- Tariff calculation.
+- Purchase orders.
+- Payment initiation.
+- Payment verification.
+- Payment recovery.
+- Ticket issuance.
+- Ticket retrieval.
+- QR verification.
+- Ticket redemption.
+- Entry and exit recording.
+- Parking.
+- Refunds.
+- Company management.
+- Notifications.
+- Reports.
+- Audit logs.
+- Administrative approvals.
+- System configuration.
+
+Validate all requests on the server.
+
+Implement consistent error responses.
+
+Document all APIs.
+
+Use proper HTTP methods and response codes.
+
+Protect sensitive endpoints.
+
+Do not return internal stack traces to customers.
+
+Never rely on frontend calculations for authoritative financial decisions.
+
+---
+
+41. DATABASE REQUIREMENTS
+
+Create persistent database tables for:
+
+- Users.
+- Roles.
+- Permissions.
+- Sessions.
+- Customer profiles.
+- Identity references.
+- Photographs.
+- Companies.
+- Employees.
+- Vehicles.
+- Checkpoints.
+- Access zones.
+- Security agents.
+- Agent assignments.
+- Shifts.
+- Ticket categories.
+- Tariff versions.
+- Tariff approvals.
+- Orders.
+- Order items.
+- Payment configurations.
+- Payments.
+- Provider transactions.
+- Payment events.
+- Reconciliation records.
+- Tickets.
+- Verification tokens.
+- Verification events.
+- Access events.
+- Parking sessions.
+- Parking extensions.
+- Refund requests.
+- Refund transactions.
+- Support cases.
+- Notifications.
+- Approval requests.
+- Incidents.
+- Application settings.
+- Audit logs.
+
+Implement:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Referential integrity.
+- Appropriate indexes.
+- Transaction isolation.
+- Concurrency protection.
+- Secure migrations.
+
+Do not store authoritative payments, tickets or identity records solely in browser local storage.
+
+Preserve existing records during updates.
+
+---
+
+42. ENVIRONMENT ISOLATION
+
+Separate:
+
+- Development.
+- Institutional demonstration.
+- Provider API test.
+- Production.
+
+Use separate credentials, signing keys, access permissions and preferably separate databases or equivalent strong isolation.
+
+Prevent cross-environment ticket validation.
+
+Do not create shared production and simulation accounts with identical default credentials.
+
+Ensure production secrets are never present in demonstration environments.
+
+Maintain environment-specific reports.
+
+Public demonstration environments must use synthetic identities.
+
+---
+
+43. CYBERSECURITY STANDARDS
+
+Apply relevant requirements and guidance from:
+
+- OWASP Application Security Verification Standard 5.0.
+- OWASP Top 10.
+- OWASP API Security Top 10.
+- NIST Secure Software Development Framework, SP 800-218.
+- ISO/IEC 27001 security management principles.
+- ISO/IEC 27002 security control guidance.
+- ISO/IEC 12207 software lifecycle processes.
+- ISO/IEC 25010 software quality principles.
+- WCAG 2.2 AA accessibility requirements.
+
+Target OWASP ASVS Level 2 as the baseline, with applicable higher-assurance controls for critical identity, financial and access management functions.
+
+Verify applicable versions and requirements during development.
+
+Do not claim formal certification or complete compliance without supporting assessment.
+
+---
+
+44. MANDATORY SECURITY CONTROLS
+
+Implement:
+
+- HTTPS.
+- TLS 1.2 or higher, preferably TLS 1.3.
+- HTTP Strict Transport Security.
+- Content Security Policy.
+- Secure HTTP headers.
+- Secure session cookies.
+- HttpOnly cookies.
+- Cross-site request forgery protection.
+- Cross-site scripting protection.
+- SQL injection protection.
+- Server-side input validation.
+- Parameterized database operations.
+- API rate limiting.
+- Brute-force protection.
+- Argon2id password hashing.
+- Multi-factor authentication.
+- Secure password reset.
+- Session expiration.
+- Session revocation.
+- Object-level authorization.
+- Function-level authorization.
+- Controlled CORS.
+- Secure file uploads.
+- Request size limits.
+- Secret management.
+- Encryption of sensitive data.
+- Secure key management.
+- Dependency scanning.
+- Security event monitoring.
+- Audit logging.
+
+Protect against:
+
+- Authentication bypass.
+- Privilege escalation.
+- Broken access control.
+- Payment manipulation.
+- Duplicate ticket issuance.
+- QR token guessing.
+- Ticket replay.
+- Duplicate redemption.
+- Unauthorized refunds.
+- Malicious file uploads.
+- Sensitive data exposure.
+- Server-side request forgery.
+- Mass assignment.
+- Business logic abuse.
+
+Disable debugging and default credentials in production.
+
+Do not implement custom cryptographic algorithms.
+
+---
+
+45. DATA PROTECTION AND PRIVACY
+
+Design the platform according to applicable Cameroon personal data protection requirements, including Law No. 2024/017 of 23 December 2024 relating to personal data protection.
+
+Require qualified legal review before production.
+
+Implement:
+
+- Data minimization.
+- Appropriate lawful processing bases.
+- Clear privacy notices.
+- Controlled identity access.
+- Encrypted sensitive data.
+- Secure photo storage.
+- Retention policies.
+- Controlled deletion.
+- Data subject request procedures.
+- Processor assessments.
+- Hosting and cross-border transfer assessments where applicable.
+- Personal data incident response.
+- Data protection impact assessment.
+
+Use synthetic identity data during demonstration.
+
+Do not require customers to upload national identity card images by default.
+
+Do not expose personal identity information through QR codes.
+
+Do not use personal information for unrelated advertising or profiling.
+
+Do not transmit sensitive identity information to third-party analytics services.
+
+---
+
+46. AUDIT LOGGING
+
+Record sensitive system actions.
+
+Include:
+
+- User login.
+- Failed login.
+- Account creation.
+- Role changes.
+- Account suspension.
+- Tariff changes.
+- Payment configuration changes.
+- Environment activation.
+- Payment initiation.
+- Payment verification.
+- Ticket generation.
+- Ticket revocation.
+- Identity verification outcome.
+- Entry authorization.
+- Exit recording.
+- Refund approval.
+- Administrative exceptions.
+- Data exports.
+- Sensitive data access.
+- Security incidents.
+
+Record:
+
+- Actor.
+- Action.
+- Timestamp.
+- Relevant record.
+- Outcome.
+- Correlation reference.
+
+Do not record passwords, OTP codes, payment secrets or full identity numbers.
+
+Protect logs against unauthorized modification and deletion.
+
+Implement tamper-evident audit records where appropriate.
+
+---
+
+47. MAKER-CHECKER APPROVAL
+
+Require independent approval for sensitive operations.
+
+Examples:
+
+- Live payment activation.
+- Production credential changes.
+- Tariff changes.
+- Refund approvals.
+- Privileged account creation.
+- Critical access policy changes.
+- Exceptional access authorization.
+- Settlement configuration changes.
+
+The initiator must not independently approve their own sensitive request.
+
+Preserve approval history.
+
+Record the reason, previous configuration, proposed configuration, initiator and approver.
+
+---
+
+48. FRAUD DETECTION
+
+Implement configurable rule-based fraud detection.
+
+Monitor:
+
+- Duplicate ticket use.
+- Repeated invalid scans.
+- Repeated identity mismatches.
+- Suspicious payment duplication.
+- Payment amount mismatches.
+- Unauthorized administrative changes.
+- Suspicious refunds.
+- Excessive manual overrides.
+- Unusual ticket issuance.
+- Contradictory vehicle records.
+
+Generate alerts for authorized staff.
+
+Provide an incident investigation dashboard.
+
+Do not automatically accuse individuals of fraud based solely on an anomaly.
+
+Require appropriate human review.
+
+---
+
+49. NETWORK FAILURE MANAGEMENT
+
+Design for intermittent internet connectivity.
+
+Provide:
+
+- Connection indicators.
+- Lightweight pages.
+- Safe retry mechanisms.
+- Payment recovery.
+- Saved customer tickets.
+- Clear pending states.
+- Recovery after connectivity returns.
+
+If an agent cannot independently verify a ticket, display:
+
+NETWORK UNAVAILABLE — UNABLE TO VERIFY
+
+Do not automatically approve access.
+
+Provide an authorized manual contingency workflow.
+
+Do not permit independent offline redemption of single-use tickets without a formally approved protocol addressing duplicate access.
+
+Do not retry uncertain payment collection automatically.
+
+---
+
+50. NOTIFICATIONS
+
+Implement configurable notifications for:
+
+- Payment confirmation.
+- Payment failure.
+- Pending payment.
+- Ticket issuance.
+- Ticket expiration.
+- Parking expiration.
+- Parking extension.
+- Refund status.
+- Support updates.
+- Security alerts.
+- Administrative approvals.
+- System maintenance.
+
+Support approved SMS providers.
+
+Support optional email.
+
+Implement notification attempt limits and abuse protection.
+
+In simulation mode, store clearly identified simulated notification records.
+
+Do not falsely claim that SMS or email was delivered when no real provider is configured.
+
+---
+
+51. SYSTEM HEALTH AND MONITORING
+
+Create a professional system health dashboard.
+
+Monitor:
+
+- Application availability.
+- Backend availability.
+- Database connectivity.
+- Payment provider connectivity.
+- Queue processing.
+- Background jobs.
+- Error rates.
+- Response times.
+- Storage capacity.
+- Backup status.
+- Notification service.
+- Certificate expiration.
+- Security events.
+
+Provide authorized operational alerts.
+
+Do not expose detailed infrastructure information publicly.
+
+Display degraded service conditions accurately.
+
+---
+
+52. BACKUP AND DISASTER RECOVERY
+
+Implement:
+
+- Automated database backups.
+- Encrypted backups.
+- Secure configuration backups.
+- Approved document backups.
+- Separate backup storage.
+- Restoration procedures.
+- Recovery documentation.
+
+Define approved recovery objectives.
+
+Test backup restoration.
+
+Do not claim a backup is reliable simply because the backup job reports success.
+
+Prepare procedures for system failure, database corruption, credential compromise and payment provider disruption.
+
+---
+
+53. SOFTWARE UPDATES
+
+Ensure future application updates preserve:
+
+- Users.
+- Customer information.
+- Tickets.
+- Payments.
+- Financial records.
+- Access history.
+- Parking sessions.
+- Administrative approvals.
+- System configurations.
+
+Use controlled database migrations.
+
+Require backups before potentially destructive updates.
+
+Provide rollback procedures.
+
+Maintain application version history.
+
+Do not reset production databases during development or deployment.
+
+---
+
+54. MAINTENANCE MODE
+
+Provide administrative controls for:
+
+- Scheduled maintenance.
+- Public announcements.
+- Suspension of new purchases.
+- Suspension of new payment initiation.
+- Temporary service restrictions.
+- Restoration of normal services.
+
+Preserve existing transactions.
+
+Allow pending transaction reconciliation to continue where technically possible.
+
+Avoid interrupting ticket verification unnecessarily.
+
+Record maintenance actions in the audit logs.
+
+---
+
+55. SECURE SOFTWARE DEVELOPMENT LIFECYCLE
+
+Follow a complete SSDLC.
+
+Phase 1: Requirements
+
+Document:
+
+- Functional requirements.
+- Non-functional requirements.
+- Stakeholders.
+- Tariff uncertainties.
+- Operational policies.
+- Security requirements.
+- Privacy requirements.
+- Payment requirements.
+- Acceptance criteria.
+
+Phase 2: Architecture
+
+Produce:
+
+- System architecture.
+- Database schema.
+- Data flow diagrams.
+- API specifications.
+- Payment state machine.
+- Ticket state machine.
+- Role and permission matrix.
+- Threat model.
+
+Use STRIDE or an equivalent documented threat-modeling methodology.
+
+Phase 3: UI/UX design
+
+Implement the visual design from the attached mockup.
+
+Create reusable frontend components.
+
+Test responsiveness.
+
+Phase 4: Development
+
+Build actual functional modules.
+
+Use:
+
+- Version control.
+- Code review.
+- Secure coding.
+- Dependency management.
+- Automated tests.
+- Documented configurations.
+
+Phase 5: Integration
+
+Connect:
+
+- Frontend.
+- Backend.
+- Database.
+- Payment adapters.
+- QR generation.
+- Ticket verification.
+- Identity matching.
+- Administration.
+- Financial reporting.
+
+Phase 6: Testing
+
+Conduct:
+
+- Unit testing.
+- Integration testing.
+- End-to-end testing.
+- API testing.
+- Security testing.
+- Accessibility testing.
+- Performance testing.
+- Mobile testing.
+- Concurrency testing.
+- Payment testing.
+- QR scanning testing.
+- Backup restoration testing.
+
+Phase 7: Demonstration deployment
+
+Deploy a controlled demonstration.
+
+Use synthetic identities.
+
+Keep simulation active.
+
+Phase 8: Production readiness
+
+Require:
+
+- Institutional approval.
+- Approved tariffs.
+- Approved access policies.
+- Legal review.
+- Valid production merchant credentials.
+- Independent security assessment.
+- Staff training.
+- Operational readiness.
+- Backup restoration verification.
+
+Phase 9: Authorized pilot
+
+Begin with an approved controlled operational scope.
+
+Monitor reliability, usability and security.
+
+Phase 10: Maintenance
+
+Provide updates, monitoring, incident response and ongoing security reviews.
+
+---
+
+56. MANDATORY ACCEPTANCE TESTS
+
+Execute and document at least the following acceptance tests.
+
+ID| Required test
+T01| Guest ticket purchase
+T02| English interface
+T03| French interface
+T04| Mobile responsiveness
+T05| Optional photograph omitted successfully
+T06| Server-side tariff calculation
+T07| Client price manipulation rejected
+T08| Successful simulated MTN payment
+T09| Successful simulated Orange Money payment
+T10| Failed payment handling
+T11| Pending payment handling
+T12| Cancelled payment handling
+T13| Duplicate payment protection
+T14| Incorrect payment amount rejected
+T15| Missing ticket payment recovery
+T16| Duplicate notification handling
+T17| Unique ticket issuance
+T18| Genuine QR generation
+T19| Camera QR scanning
+T20| Manual ticket verification
+T21| Expired ticket rejection
+T22| Revoked ticket rejection
+T23| Identity match
+T24| Identity mismatch
+T25| Vehicle registration matching
+T26| Entry authorization
+T27| Exit recording
+T28| Duplicate single-entry ticket rejection
+T29| Concurrent redemption protection
+T30| Unauthorized checkpoint rejection
+T31| Simulation ticket rejected in production
+T32| Test ticket rejected in production
+T33| Parking session calculation
+T34| Parking extension
+T35| Tariff approval
+T36| Historical tariff preservation
+T37| Financial report reconciliation
+T38| Refund approval
+T39| Company data isolation
+T40| Staff role restrictions
+T41| Secret protection
+T42| Live activation approval
+T43| Emergency payment suspension
+T44| Payment environment switching
+T45| Pending transaction preservation
+T46| Network failure handling
+T47| Unauthorized file upload rejection
+T48| Audit logging
+T49| Backup restoration
+T50| Secure software updates
+T51| Payment recovery without duplicate debit
+T52| Staff session revocation
+T53| Actual API test connectivity
+T54| Actual production provider integration
+T55| Security assessment
+T56| Mobile QR scanning in varying lighting
+T57| Accessibility verification
+T58| Unapproved tariff production blocking
+T59| Support case management
+T60| PDF ticket and receipt generation
+
+Report each test as:
+
+- PASS.
+- FAIL.
+- NOT TESTED.
+
+Provide supporting evidence.
+
+Do not report PASS for unexecuted tests.
+
+Tests requiring unavailable Smobilpay credentials or institutional infrastructure must remain NOT TESTED.
+
+---
+
+57. PERFORMANCE AND QUALITY REQUIREMENTS
+
+Optimize the platform for inexpensive smartphones and low-bandwidth connections.
+
+Implement:
+
+- Compressed images.
+- Lazy loading where appropriate.
+- Efficient frontend bundles.
+- Optimized database queries.
+- Database indexing.
+- Pagination.
+- Controlled caching.
+- Background processing.
+- Efficient API responses.
+
+Test simultaneous purchases and concurrent ticket verification.
+
+Do not claim support for a particular user capacity without actual load testing.
+
+Do not cache payment or access status in a way that permits stale authorization decisions.
+
+Use clear loading, empty and error states.
+
+---
+
+58. INDEPENDENT SECURITY REVIEW
+
+Before live deployment, require an authorized independent security assessment.
+
+Include:
+
+- Static application security testing.
+- Dynamic application security testing.
+- Dependency vulnerability scanning.
+- Secret scanning.
+- Infrastructure configuration review.
+- API security testing.
+- Authentication testing.
+- Authorization testing.
+- Business logic testing.
+- Payment integrity testing.
+- Ticket replay testing.
+- Concurrent redemption testing.
+- Authorized penetration testing.
+
+Maintain a vulnerability register.
+
+Document identified defects, severity, remediation and retest results.
+
+Do not activate production while unacceptable security risks remain unresolved.
+
+Do not claim that the application is completely secure or unhackable.
+
+---
+
+59. HOSTING AND DEPLOYMENT
+
+Deploy the completed working demonstration using Sites if the platform supports the required full-stack capabilities.
+
+If an external backend is necessary, use authorized compatible hosting.
+
+The final demonstration must include:
+
+- Working public website.
+- Functional backend.
+- Persistent database.
+- Secure administrative authentication.
+- Payment simulation.
+- Genuine QR tickets.
+- Security agent verification.
+- Financial reports.
+- Administration dashboard.
+- Three payment environment configuration pages.
+
+Configure HTTPS.
+
+Protect demonstration staff access appropriately.
+
+Ensure demonstration pages clearly indicate that real money is not being collected.
+
+Do not make publicly accessible default administrator credentials available in production.
+
+Do not publicly collect real national identity information during demonstration.
+
+Provide the actual hosted URL only after deployment has succeeded.
+
+Do not invent a website link.
+
+---
+
+60. INSTITUTIONAL DEMONSTRATION SCENARIO
+
+Prepare a realistic demonstration for the Port Autonome de Douala management.
+
+Demonstrate:
+
+1. A customer opens PAD Smart Access on a smartphone.
+2. The customer selects a ticket category.
+3. The customer enters synthetic identification information.
+4. The customer optionally uploads a demonstration photograph.
+5. The customer reviews the tariff.
+6. The customer selects MTN Mobile Money or Orange Money.
+7. The customer completes a simulated payment.
+8. The backend verifies the simulated transaction.
+9. A unique digital ticket is generated.
+10. The customer downloads the ticket.
+11. A security agent logs in.
+12. The agent scans the QR code.
+13. The backend verifies ticket authenticity.
+14. The agent confirms the synthetic identity.
+15. The agent authorizes demonstration entry.
+16. The access event appears in the supervisor dashboard.
+17. The simulated payment appears in the finance dashboard.
+18. The administrator opens the Payment Gateway Control Center.
+19. The administrator demonstrates the Simulation, API Test and Live Production configuration pages.
+20. The system demonstrates how live activation will work once authorized credentials and approvals are available.
+
+Also demonstrate rejection of expired, duplicated, invalid and mismatched tickets.
+
+Do not activate real payments during the institutional demonstration without authorization.
+
+---
+
+61. FINAL DELIVERABLES
+
+Deliver:
+
+- Complete public website.
+- Customer purchasing application.
+- Digital ticketing system.
+- Secure QR generation.
+- QR scanning application.
+- Security agent portal.
+- Security supervisor portal.
+- National identity matching.
+- Vehicle verification.
+- Main administration dashboard.
+- Finance dashboard.
+- Reconciliation system.
+- Truck parking management.
+- Company and fleet management.
+- Counter-agent portal.
+- Customer support portal.
+- Simulation payment engine.
+- Simulation configuration page.
+- Smobilpay API test configuration page.
+- Live production configuration page.
+- Controlled payment activation workflow.
+- Dynamic tariff management.
+- Payment recovery.
+- Refund management.
+- Notification system.
+- Audit system.
+- System monitoring.
+- Persistent database.
+- Complete backend.
+- Automated tests.
+- PDF tickets.
+- PDF receipts.
+- Source code.
+- Database migrations.
+- Deployment configuration.
+- Docker configuration where applicable.
+- Example environment file without secrets.
+- API documentation.
+- Software Requirements Specification.
+- System architecture documentation.
+- Threat model.
+- User manuals.
+- Administration manual.
+- Security agent manual.
+- Finance manual.
+- Backup and recovery procedures.
+- Production readiness checklist.
+- Acceptance testing report.
+- Known limitations register.
+- Downloadable source repository.
+- Actual hosted demonstration link when available.
+
+The project owner must retain access to the complete source code and must not be unnecessarily locked into one development platform.
+
+---
+
+62. NON-NEGOTIABLE RULES
+
+1. No verified payment, no valid paid production ticket.
+2. No required identity confirmation, no ordinary access authorization.
+3. No unauthorized duplicate use of single-entry tickets.
+4. No simulation or test ticket accepted in production.
+5. No invented Smobilpay API endpoints.
+6. No exposed payment credentials.
+7. No unauthorized modification of financial records.
+8. No unnecessary collection of personal information.
+9. No administrator above accountability.
+10. No fabricated financial statistics.
+11. No fake QR codes.
+12. No non-functional buttons presented as working features.
+13. No destructive database resets.
+14. No unapproved tariffs used for actual payments.
+15. No false claims of institutional authorization.
+16. No automatic fallback from failed live payments to simulation.
+17. No fabricated test results.
+18. No unauthorized production activation.
+19. No payment PIN collection.
+20. No unnecessary deviation from the approved visual direction.
+
+---
+
+63. FINAL EXECUTION INSTRUCTIONS
+
+Do not stop after explaining how the project could be developed.
+
+Begin actual implementation.
+
+Use the attached high-fidelity mockup as the visual design reference.
+
+Use the photographed tariff dataset as the initial development tariff data.
+
+Build the frontend, backend and database as an integrated application.
+
+Prioritize the following implementation sequence:
+
+1. Project architecture.
+2. Design system.
+3. Database schema.
+4. Authentication and authorization.
+5. Public website.
+6. Customer purchase workflow.
+7. Tariff engine.
+8. Simulation payments.
+9. Digital ticket generation.
+10. QR scanning and verification.
+11. Identity matching.
+12. Entry and exit management.
+13. Administration dashboard.
+14. Finance and reconciliation.
+15. Parking management.
+16. Company and fleet management.
+17. Customer support.
+18. Smobilpay test adapter.
+19. Live production configuration.
+20. Security hardening.
+21. Automated testing.
+22. Demonstration deployment.
+
+Complete each critical workflow before declaring it implemented.
+
+Document any functionality requiring external credentials, institutional authorization or unavailable infrastructure.
+
+Do not request unnecessary clarification for ordinary technical or design decisions.
+
+Use reasonable documented defaults where appropriate.
+
+Do not invent sensitive operational policies.
+
+The final result must be a beautiful, professional, responsive and genuinely functional institutional software product.
+
+The default operating environment must be Simulation.
+
+The authorized administrator must eventually be able to configure Smobilpay credentials and activate live payments without rewriting application code, provided all production requirements have been satisfied.
+
+Deliver the working application, complete source code and actual hosted demonstration link.
+
+END OF MASTER DEVELOPMENT PROMPT V3.0

@@ -1,0 +1,1533 @@
+PAD SMART ACCESS
+
+Professional UI/UX Redesign and Frontend Engineering Specification
+
+1. ROLE AND RESPONSIBILITY
+
+Act as a senior UI/UX designer, digital product designer, frontend architect and creative director with over 15 years of experience designing:
+
+- Enterprise software.
+- Government digital services.
+- Banking and financial applications.
+- Digital payment platforms.
+- Transportation and logistics systems.
+- Institutional dashboards.
+- Mobile-first Progressive Web Applications.
+
+Your assignment is to redesign, refine and improve the entire PAD Smart Access application to meet professional institutional software standards.
+
+The final product must look intentionally designed by an experienced human design team, not like a generic AI-generated website.
+
+Study the attached high-fidelity reference image carefully. Treat it as the primary visual direction for the entire application.
+
+Do not simply describe the improvements. Implement them directly in the existing application.
+
+2. NON-NEGOTIABLE DEVELOPMENT RULES
+
+Before modifying the application, inspect the existing source code, components, routes, backend integrations and database structure.
+
+Preserve all existing functional features.
+
+Do not:
+
+- Delete or reset the database.
+- Remove existing backend integrations.
+- Break authentication.
+- Replace working backend functionality with mock data.
+- Change approved tariff amounts.
+- Remove existing pages.
+- Break API endpoints.
+- Replace genuine QR codes with decorative QR images.
+- Create non-functional buttons.
+- Introduce unnecessary dependencies.
+- Redesign the application as a generic SaaS template.
+
+This is a functional software product, not a frontend demonstration.
+
+Only the payment provider should use simulation until the actual Smobilpay integration is configured.
+
+Simulation and test tickets must remain clearly identified and isolated from real port access.
+
+3. DESIGN DIRECTION
+
+The visual identity must communicate:
+
+- Institutional authority.
+- Security.
+- Reliability.
+- Professionalism.
+- Maritime infrastructure.
+- Financial accountability.
+- Simplicity.
+- Modern public services.
+
+Combine the visual quality of a premium digital banking application with the simplicity of an accessible government service.
+
+The design must closely follow the attached PAD Smart Access reference image.
+
+Use realistic maritime photography, structured layouts, carefully designed cards, clear typography, professional tables and consistent iconography.
+
+Avoid visual noise.
+
+Do not use:
+
+- Excessive gradients.
+- Purple AI-style color schemes.
+- Oversized marketing headlines.
+- Floating decorative circles.
+- Unnecessary glassmorphism.
+- Excessive rounded corners.
+- Excessive pill-shaped elements.
+- Random illustrations.
+- Decorative emojis.
+- Excessive animations.
+- Generic marketing templates.
+- Excessive empty space.
+- Repetitive card layouts without purpose.
+- Artificial-looking stock imagery.
+- Unnecessary promotional content.
+
+Every visual element must serve an operational or usability purpose.
+
+4. PROFESSIONAL DESIGN SYSTEM
+
+Create a centralized design system using reusable components and consistent design tokens.
+
+Color palette
+
+Design token| HEX
+Harbor Navy| #0A2844
+Ocean Blue| #12679B
+Marine Teal| #087E80
+Institutional Gold| #E8B64C
+Cloud Background| #F0F5F8
+Surface White| #FFFFFF
+Primary Text| #13283C
+Secondary Text| #536779
+Border| #D9E3EB
+Success| #16803C
+Error| #C62828
+Warning| #D97706
+Information| #12679B
+
+Use navy blue as the dominant institutional color.
+
+Use ocean blue for primary actions.
+
+Use marine teal for selected service cards and secondary actions.
+
+Use gold sparingly for important financial actions and institutional accents.
+
+Reserve green, red and amber for meaningful operational statuses.
+
+Ensure accessible contrast throughout.
+
+Typography
+
+Use Inter as the primary interface font.
+
+Use Poppins selectively for major headings where appropriate.
+
+Recommended typography scale:
+
+- Desktop hero headline: 36–44px.
+- Mobile hero headline: 26–30px.
+- Page heading: 24–28px.
+- Section heading: 18–22px.
+- Card title: 15–18px.
+- Body text: 14–16px.
+- Form labels: 13–14px.
+- Supporting text: 12–14px.
+- Dashboard numerical values: 26–32px.
+
+Use consistent font weights.
+
+Use tabular numerals for financial figures, ticket references, timestamps and dashboard statistics.
+
+Spacing system
+
+Use a consistent spacing scale:
+
+4px, 8px, 12px, 16px, 20px, 24px, 32px, 40px, 48px and 64px.
+
+Do not apply random margins and padding.
+
+Borders and surfaces
+
+- Standard card radius: 10–14px.
+- Button radius: 8–10px.
+- Form input radius: 8px.
+- Modal radius: 14–16px.
+- Standard borders: 1px.
+- Shadows: subtle and realistic.
+
+Avoid excessive card shadows.
+
+Use clean white surfaces against a light blue-gray application background.
+
+5. OFFICIAL BRANDING
+
+Use the authentic Port Autonome de Douala logo from an authorized institutional source.
+
+Do not generate an imitation of the logo.
+
+Preserve its original proportions, typography and colors.
+
+Use the logo consistently in:
+
+- Public website header.
+- Mobile navigation.
+- Authentication screens.
+- Administration dashboard.
+- Security agent portal.
+- Digital tickets.
+- Payment receipts.
+- PWA application icons.
+- Loading screens.
+- Printed documents.
+
+Use the approved logo only within the applicable authorization conditions.
+
+Maintain a discreet authorization-pending notice in the demonstration environment.
+
+Do not imply official institutional endorsement before authorization.
+
+6. MARITIME PHOTOGRAPHY
+
+Use high-quality photographs of maritime infrastructure.
+
+Prioritize authentic and authorized photographs of the Port of Douala.
+
+Suitable imagery includes:
+
+- Container terminals.
+- Cargo ships.
+- Port cranes.
+- Truck logistics operations.
+- Maritime infrastructure.
+- Port entrance facilities.
+
+Use photographs strategically, particularly on the customer homepage and staff login screens.
+
+Apply subtle navy overlays when necessary to maintain text readability.
+
+Optimize images using WebP or AVIF where supported.
+
+Do not use oversized image files that slow down inexpensive smartphones.
+
+Avoid generic or visibly artificial AI-generated port imagery where authentic photography is available.
+
+7. CUSTOMER HOMEPAGE — DESKTOP
+
+Build a polished desktop homepage with a centered content width of approximately 1200–1440px.
+
+Header
+
+Create a clean white institutional header containing:
+
+- PAD logo on the left.
+- PAD Smart Access branding.
+- Home.
+- Tariffs.
+- How It Works.
+- Help.
+- Contact.
+- English/French language switcher.
+- Staff access.
+
+Use a subtle bottom border.
+
+Highlight the active navigation item with a restrained blue or gold indicator.
+
+Hero section
+
+Create a wide maritime photographic hero section.
+
+Use an image showing container ships and port cranes.
+
+Add a dark navy overlay on the text side.
+
+Display:
+
+Buy Your Port Access Ticket Online
+
+French:
+
+Achetez votre titre d'accès au port en ligne
+
+Add concise supporting information.
+
+Display three small trust indicators:
+
+- Fast.
+- Secure.
+- Mobile Payment.
+
+Use professional outline icons.
+
+Include a primary Buy a Ticket button and a secondary Retrieve My Ticket button.
+
+Add a restrained gold or maritime-blue accent along the hero boundary, inspired by the reference image.
+
+The hero must feel institutional rather than promotional.
+
+Service category section
+
+Display four equally sized service cards:
+
+1. Personal Access.
+2. Vehicle Access.
+3. Truck Parking.
+4. Port Company Access.
+
+Each card should contain:
+
+- Professional line icon.
+- Clear category name.
+- Short description.
+- Starting price where applicable.
+- Arrow or obvious selection affordance.
+
+Use distinct but consistent service icons.
+
+Selected cards should use a subtle teal background and stronger border.
+
+Unselected cards should remain white.
+
+Make the entire card clickable.
+
+Add visible keyboard focus and accessible interaction states.
+
+Ticket retrieval panel
+
+Place a navy ticket retrieval panel beside the service categories on wide screens.
+
+Include:
+
+- Ticket icon.
+- Short explanation.
+- Retrieve My Ticket button.
+
+Move the panel below the service cards on narrow screens.
+
+8. CUSTOMER HOMEPAGE — MOBILE
+
+The mobile experience is the primary design priority.
+
+Design for screen widths between 320px and 430px.
+
+The mobile homepage must resemble a professional native mobile application.
+
+Structure:
+
+1. Compact institutional header.
+2. PAD logo.
+3. Language selector.
+4. Navigation menu.
+5. Maritime photographic hero.
+6. Main service categories.
+7. Buy a Ticket action.
+8. Retrieve My Ticket action.
+9. Supported payment methods.
+10. Compact help navigation.
+
+Use a two-column grid for the four service categories when sufficient width is available.
+
+Switch to a single-column layout on very narrow screens where necessary.
+
+Use clear icons, readable text and generous touch targets.
+
+Use a restrained bottom navigation with:
+
+- Home.
+- Tariffs.
+- My Ticket.
+- Help.
+
+The selected destination must be visually obvious.
+
+Respect mobile safe areas.
+
+Do not allow horizontal scrolling.
+
+Do not shrink desktop layouts to fit mobile screens.
+
+Design dedicated mobile layouts.
+
+9. TICKET PURCHASE EXPERIENCE
+
+Create an elegant multi-step purchasing flow.
+
+Display a compact progress indicator at the top of each step.
+
+The customer must always understand:
+
+- Their current step.
+- What information is required.
+- How to return to the previous step.
+- How to proceed.
+- The amount they are paying.
+
+Preserve entered information when navigating backward.
+
+Screen 1: Select ticket category
+
+Display available ticket types as attractive selectable rows.
+
+Each row must contain:
+
+- Selection control.
+- Ticket category.
+- Short description.
+- Applicable price.
+
+Selected rows use a pale teal background and teal outline.
+
+Prices must be aligned consistently.
+
+Use the actual backend tariff data.
+
+Screen 2: Customer information
+
+Use a clean single-column form.
+
+Collect only information required for the selected ticket.
+
+Include:
+
+- Full name.
+- Telephone number.
+- Identification document type.
+- Identification number where required.
+- Company details where applicable.
+- Vehicle registration where applicable.
+- Optional photograph.
+
+Use a Cameroon telephone prefix of +237 where appropriate.
+
+Use a suitable mobile telephone keyboard.
+
+Make validation errors appear directly below the relevant fields.
+
+Do not erase correctly entered information when an error occurs.
+
+Optional photograph component
+
+Create a professional image upload area.
+
+Include:
+
+- Neutral profile avatar.
+- Take Photo button.
+- Upload Photo button.
+- Remove Photo action.
+- Clear Optional label.
+
+Customers must be able to continue without uploading a photograph.
+
+Do not reserve an excessively large area for this component.
+
+Screen 3: Tariff summary
+
+Display the selected ticket in a structured summary card.
+
+Include:
+
+- Category.
+- Holder information.
+- Duration.
+- Validity.
+- Base tariff.
+- Approved applicable taxes.
+- Approved service charges.
+- Total payable.
+
+Use a restrained gold-highlighted total row.
+
+Do not invent fees or validity periods.
+
+Show an Edit Details action.
+
+Screen 4: Choose payment method
+
+Display two large professional payment method cards:
+
+- MTN Mobile Money.
+- Orange Money.
+
+Use their authentic authorized brand assets.
+
+MTN should have restrained yellow branding.
+
+Orange Money should have restrained orange branding.
+
+Do not change the entire application color scheme based on the selected payment method.
+
+Display the payer's telephone number.
+
+Display clear payment authorization instructions.
+
+Never request mobile money PINs.
+
+Use a prominent payment button showing the exact amount:
+
+Pay 10,000 FCFA
+
+The amount must come from the backend.
+
+Screen 5: Payment processing
+
+Create a professional processing screen.
+
+Use a subtle loading indicator.
+
+Display:
+
+- Payment method.
+- Amount.
+- Transaction reference.
+- Current payment status.
+- Clear instructions.
+
+Do not use a fake countdown.
+
+Do not claim payment has succeeded until the backend confirms the appropriate result.
+
+Screen 6: Payment result
+
+Create separate designed states for:
+
+- Successful payment.
+- Pending payment.
+- Failed payment.
+- Cancelled payment.
+- Network unavailable.
+- Payment requires investigation.
+
+A pending payment screen must include a Check Payment Status action.
+
+An uncertain payment must not automatically initiate a new debit.
+
+A successful simulation payment must be explicitly identified as simulated.
+
+10. DIGITAL TICKET DESIGN
+
+The digital ticket is one of the most important visual components of the application.
+
+Design it to resemble a premium institutional access credential.
+
+It must look professional enough for use by a major port authority once approved.
+
+Ticket structure
+
+Use:
+
+- A navy institutional header.
+- Authentic PAD logo.
+- White content background.
+- Subtle maritime security-inspired detailing.
+- Clear ticket status.
+- Unique ticket reference.
+- Organized information sections.
+- Large readable QR code.
+
+Ticket holder section
+
+Display:
+
+- Optional photograph or neutral avatar.
+- Full legal name.
+- Ticket category.
+- Masked identity document reference.
+- Company name where relevant.
+- Vehicle registration where relevant.
+
+Ticket information section
+
+Display:
+
+- Issue date.
+- Issue time.
+- Validity start.
+- Expiration date.
+- Amount paid.
+- Payment method.
+- Payment reference.
+- Access conditions.
+
+Use a carefully aligned two-column layout on larger screens.
+
+Use a readable stacked layout on mobile.
+
+QR code
+
+Generate an actual standards-compliant QR code using the backend verification token.
+
+The visual treatment should include:
+
+- Dark navy QR modules.
+- White background.
+- Clear quiet zone.
+- Optional rounded modules.
+- Approved central logo where scanning tests permit.
+- Professional surrounding frame.
+
+Do not compromise scanning reliability.
+
+Do not add unnecessary textures or security patterns inside the QR code.
+
+Never use a static generated QR image for all tickets.
+
+Ticket actions
+
+Include:
+
+- Download PDF.
+- Print.
+- Save to Device.
+- Secure Share.
+- Return Home.
+
+Simulation tickets must display:
+
+SIMULATION — NOT VALID FOR ACTUAL PORT ACCESS
+
+Test tickets must display a visible TEST watermark.
+
+Production tickets must only be issued after authorized live payment verification.
+
+PDF tickets must preserve the same professional visual identity.
+
+11. SECURITY AGENT PORTAL
+
+Design the security portal as a dedicated mobile-first operational application.
+
+It must be optimized for agents working outdoors, at checkpoints and under time pressure.
+
+Avoid unnecessary navigation and small controls.
+
+Security agent homepage
+
+Display:
+
+- Institutional header.
+- Agent name.
+- Assigned checkpoint.
+- Current shift.
+- Connection indicator.
+- Notifications.
+
+Use four prominent operational cards:
+
+1. Scan Ticket.
+2. Manual Verification.
+3. Entry Log.
+4. Exit Log.
+
+Make Scan Ticket the primary action.
+
+Use a prominent navy or teal action card.
+
+Show the current checkpoint and connectivity information in a compact status area.
+
+QR scanning screen
+
+Create a full-screen camera scanner.
+
+Include:
+
+- Centered square scanning frame.
+- Four visible corner markers.
+- Darkened surrounding area.
+- Flashlight control.
+- Camera permission guidance.
+- Manual Verification alternative.
+- Back navigation.
+- Clear scanning instructions.
+
+Use a functional camera-based QR scanner.
+
+Do not simulate scanning through decorative animations.
+
+Provide appropriate feedback when a QR code is detected.
+
+Do not automatically authorize entry after scanning.
+
+12. SECURITY TICKET VERIFICATION SCREENS
+
+Create three clearly differentiated operational states.
+
+Valid ticket
+
+Use a prominent green confirmation header.
+
+Display:
+
+VALID TICKET
+
+Show:
+
+- Ticket reference.
+- Holder name.
+- Photograph or avatar.
+- Masked identity reference.
+- Ticket category.
+- Amount paid.
+- Payment status.
+- Validity.
+- Checkpoint eligibility.
+- Identity match result.
+- Vehicle match result where applicable.
+
+Use a prominent Authorize Entry button only when all mandatory checks have passed.
+
+Invalid ticket
+
+Use a prominent red status header.
+
+Display:
+
+INVALID TICKET
+
+Clearly state the actual reason.
+
+Examples:
+
+- Expired ticket.
+- Revoked ticket.
+- Already used.
+- Identity mismatch.
+- Vehicle mismatch.
+- Invalid environment.
+- Unauthorized checkpoint.
+
+Provide:
+
+- Scan Another Ticket.
+- Report Incident.
+- Request Supervisor Review.
+
+Do not provide ordinary authorization controls for invalid tickets.
+
+Verification incomplete
+
+Use an amber status header.
+
+Display:
+
+VERIFICATION INCOMPLETE
+
+Explain the outstanding requirement.
+
+Provide the relevant action to complete verification.
+
+Never display a green access authorization status prematurely.
+
+Network unavailable
+
+Create a dedicated offline error screen.
+
+Display a clear connection icon and message:
+
+Unable to verify ticket.
+
+Provide:
+
+- Retry.
+- Manual Procedure.
+- Contact Supervisor.
+
+Do not permit automatic entry approval during an outage.
+
+13. NATIONAL IDENTITY CARD MATCHING INTERFACE
+
+Create a dedicated identity confirmation panel within the security verification workflow.
+
+Display:
+
+- Registered holder name.
+- Optional ticket photograph.
+- Masked identification reference.
+- Identity document type.
+
+Provide a secure field for entering the physical identity card number where required.
+
+Include a Verify Identity button.
+
+Display clear results:
+
+- Identity Match.
+- Identity Mismatch.
+- Verification Required.
+
+Allow the agent to record that the physical document was inspected and the holder's appearance was compared with its photograph.
+
+Make the identity confirmation interface simple and fast.
+
+Do not expose the full stored national identity number unnecessarily.
+
+Do not present identity matching as government database authentication unless such an authorized integration exists.
+
+14. MAIN ADMINISTRATION DASHBOARD
+
+Create a professional enterprise administration interface.
+
+The dashboard must closely resemble the desktop dashboard in the attached reference.
+
+Desktop application shell
+
+Use:
+
+- Fixed or collapsible left sidebar.
+- Compact top header.
+- Main content area.
+- Light blue-gray background.
+- White content surfaces.
+- Consistent page titles.
+- Responsive content grids.
+
+Recommended expanded sidebar width: 240–260px.
+
+Recommended collapsed sidebar width: approximately 72px.
+
+Recommended header height: 64–72px.
+
+Sidebar navigation
+
+Organize navigation into meaningful sections.
+
+Overview:
+
+- Dashboard.
+
+Operations:
+
+- Tickets.
+- Customers.
+- Tariffs.
+- Parking.
+- Companies.
+- Fleet.
+
+Finance:
+
+- Payments.
+- Reconciliation.
+- Refunds.
+- Reports.
+
+Security:
+
+- Checkpoints.
+- Security Agents.
+- Supervisors.
+- Shifts.
+- Incidents.
+
+System:
+
+- User Management.
+- Audit Logs.
+- System Health.
+- Settings.
+
+Do not display unauthorized navigation destinations.
+
+Use clean line icons.
+
+Highlight the active destination with a navy or ocean-blue background.
+
+Dashboard header
+
+Include:
+
+- Current page title.
+- Breadcrumb navigation where appropriate.
+- Date range selector.
+- Current payment environment.
+- Notifications.
+- Administrator profile.
+- Language selector.
+
+Metric cards
+
+Display actual application statistics.
+
+Include:
+
+- Total Revenue.
+- Tickets Issued.
+- Active Tickets.
+- Pending Payments.
+- Active Parking.
+- Overdue Parking.
+- Successful Verifications.
+- Reported Incidents.
+
+Each card should include:
+
+- Small contextual icon.
+- Metric label.
+- Main numerical value.
+- Relevant comparison or supporting information where available.
+
+Do not invent percentage increases or decreases.
+
+Use consistent numerical formatting.
+
+Charts
+
+Create professional financial and operational charts.
+
+Include:
+
+- Revenue trend.
+- Ticket category distribution.
+- Payment method distribution.
+- Checkpoint activity.
+- Parking activity.
+
+Use navy, ocean blue and teal as the principal chart colors.
+
+Avoid excessive chart colors.
+
+Provide readable axes, tooltips and legends.
+
+Charts must use actual backend data.
+
+15. PROFESSIONAL DATA TABLE SYSTEM
+
+Create a reusable enterprise data table component.
+
+Apply it across administration, finance, parking, tickets, companies and security management.
+
+Include:
+
+- Search.
+- Relevant filters.
+- Date range filters.
+- Sorting.
+- Pagination.
+- Export where authorized.
+- Column headings.
+- Status indicators.
+- Row actions.
+- Loading states.
+- Empty states.
+- Error handling.
+
+Use subtle alternating rows only where helpful.
+
+Use restrained row separators.
+
+Align monetary amounts to the right.
+
+Use consistent date formatting.
+
+Avoid placing every individual table cell inside a separate card.
+
+On mobile, convert complex tables into readable record cards or responsive table layouts.
+
+Do not hide important operational information.
+
+16. TARIFF MANAGEMENT DESIGN
+
+Create a professional tariff management interface.
+
+Use four tabs:
+
+- Personal Access.
+- Vehicle Access.
+- Stevedoring and Consignment.
+- Truck Parking.
+
+Display the applicable tariff table for the selected category.
+
+Include:
+
+- Category.
+- Duration.
+- Price.
+- Tax treatment.
+- Effective date.
+- Approval status.
+- Active status.
+- Edit action.
+
+Use the exact approved photographic tariff dataset already present in the application.
+
+Provide a professional Add Tariff button.
+
+Use a structured form for tariff editing.
+
+Display historical versions and approval status.
+
+Do not redesign tariff management in a way that bypasses existing approval requirements.
+
+17. TRUCK PARKING MANAGEMENT DESIGN
+
+Create a clean logistics management dashboard.
+
+Display summary cards for:
+
+- Active Parking.
+- Overdue Parking.
+- Completed Sessions.
+- Pending Extensions.
+
+Provide tabs for active, overdue and completed parking sessions.
+
+Display a searchable table containing:
+
+- Registration plate.
+- Truck category.
+- Entry time.
+- Duration.
+- Expiration.
+- Amount paid.
+- Additional charges.
+- Current status.
+- Available actions.
+
+Use clear status labels.
+
+Provide appropriate actions:
+
+- View Details.
+- Extend Parking.
+- Review Outstanding Charges.
+- Record Exit where authorized.
+
+Highlight overdue records using restrained red status indicators, not excessive red backgrounds.
+
+18. FINANCE AND RECONCILIATION DESIGN
+
+Create a professional finance interface similar to enterprise banking software.
+
+Display:
+
+- Total Collections.
+- Successful Payments.
+- Pending Payments.
+- Unreconciled Transactions.
+- Refunds.
+- Net Settlement where verified.
+
+Use clean financial typography.
+
+Display transaction records in a structured table.
+
+Include:
+
+- Order reference.
+- Provider reference.
+- Customer.
+- Category.
+- Amount.
+- Method.
+- Environment.
+- Payment status.
+- Reconciliation status.
+- Date and time.
+
+Provide authorized export controls.
+
+Separate simulation, API test and live transaction views.
+
+Never display simulated collections as actual institutional revenue.
+
+19. CHECKPOINT SUPERVISION DESIGN
+
+Create a supervisor workspace inspired by the attached reference image.
+
+Use a split layout on desktop.
+
+Left panel:
+
+- Authorized checkpoint list.
+- Operational indicators.
+- Assigned staff count.
+- Selection control.
+
+Right panel:
+
+- Selected checkpoint information.
+- Current shift.
+- Entries.
+- Exits.
+- Successful verifications.
+- Reported incidents.
+- Recent access activity.
+
+Use near-real-time updates where supported.
+
+Clearly identify delayed or unavailable information.
+
+Display operational data only to authorized users.
+
+20. PAYMENT GATEWAY CONTROL CENTER
+
+Create a sophisticated payment settings area.
+
+Use three separate environment configuration pages.
+
+Main payment control center
+
+Display three environment cards:
+
+1. Simulation.
+2. API Test.
+3. Live Production.
+
+Each card must contain:
+
+- Environment icon.
+- Description.
+- Current status.
+- Configuration status.
+- Last connection check.
+- Configure action.
+
+Display the currently active environment in a clearly visible banner.
+
+Use restrained environment colors:
+
+- Simulation: Amber.
+- API Test: Blue.
+- Live: Green.
+
+The public checkout must not allow ordinary customers to change the active environment.
+
+21. SIMULATION PAGE DESIGN
+
+Route:
+
+/admin/payments/simulation
+
+Create a professional simulation control interface.
+
+Include:
+
+- Simulation Active status.
+- Payment method settings.
+- Default simulated response.
+- Response delay configuration.
+- Simulated transaction list.
+- Simulation logs.
+- Payment outcome controls.
+
+Provide supported simulation outcomes such as successful, pending, failed, cancelled and timeout.
+
+Make the interface easy for administrators to use during institutional presentations.
+
+All simulation transactions must be clearly identified.
+
+Do not display real payment credentials on this page.
+
+22. API TEST PAGE DESIGN
+
+Route:
+
+/admin/payments/test
+
+Create a professional technical configuration workspace.
+
+Use a two-column desktop layout.
+
+Left column:
+
+- Authorized test credential fields.
+- Merchant configuration where applicable.
+- Supported payment methods.
+- Save Configuration button.
+- Test Connection button.
+
+Right column:
+
+- Authentication status.
+- Service discovery status.
+- Test transaction status.
+- Payment verification status.
+- Reconciliation status.
+- Sanitized diagnostic results.
+
+Display a transaction testing table beneath the configuration area.
+
+Use blue accents to distinguish the environment.
+
+Display Not Configured and Not Tested accurately.
+
+Do not show fabricated successful API connections.
+
+Credential fields must follow actual Smobilpay documentation.
+
+23. LIVE PRODUCTION PAGE DESIGN
+
+Route:
+
+/admin/payments/live
+
+Design a premium institutional payment activation workspace.
+
+Use a structured two-column layout.
+
+Left column:
+
+- Production credentials.
+- Merchant configuration where applicable.
+- MTN Mobile Money configuration.
+- Orange Money configuration.
+- Save Configuration.
+- Verify Connection.
+
+Right column:
+
+- Production readiness checklist.
+- Verified merchant authorization.
+- Approved tariffs.
+- Security assessment status.
+- Institutional approval.
+- Independent administrative approval.
+- Operational readiness.
+
+Include:
+
+Activate Live Payments
+
+This button must remain unavailable until backend activation requirements have been satisfied.
+
+The active state must come from actual backend configuration.
+
+Provide an emergency Suspend New Payments action for authorized administrators.
+
+Do not change payment environments through cosmetic frontend state alone.
+
+Use secure confirmation dialogs for sensitive operations.
+
+24. AUTHENTICATION SCREENS
+
+Redesign login, password reset and staff authentication screens.
+
+Use a clean institutional layout.
+
+Desktop:
+
+- Maritime photograph on one side.
+- Secure authentication form on the other.
+
+Mobile:
+
+- Compact logo.
+- Page title.
+- Authentication form.
+- Support link.
+
+Do not use excessive marketing text.
+
+Provide:
+
+- Password visibility control.
+- Clear error messages.
+- Loading state.
+- Secure MFA interface.
+- Account recovery.
+- Accessible form labels.
+
+Never display default production credentials.
+
+25. RESPONSIVE DESIGN REQUIREMENTS
+
+Test and optimize layouts for:
+
+- 320px mobile.
+- 360px mobile.
+- 390px mobile.
+- 430px mobile.
+- 768px tablet.
+- 1024px tablet.
+- 1280px laptop.
+- 1440px desktop.
+- 1920px desktop.
+
+Use responsive CSS grids and flexbox.
+
+Do not rely on fixed desktop widths.
+
+Ensure:
+
+- No horizontal overflow.
+- No overlapping elements.
+- No clipped text.
+- No inaccessible navigation.
+- No broken charts.
+- No oversized modals.
+- No unusable tables.
+- No hidden primary actions.
+
+Use appropriate safe-area padding on mobile devices.
+
+26. PROGRESSIVE WEB APPLICATION EXPERIENCE
+
+The finished application must feel like a native mobile application when installed.
+
+Implement or preserve:
+
+- Web app manifest.
+- Appropriate PWA icons.
+- Installable application configuration.
+- Standalone display mode.
+- Institutional theme colors.
+- Appropriate splash-screen experience.
+- Service worker.
+- Safe offline handling.
+- Application update notification.
+- Saved customer ticket presentation.
+
+Do not cache sensitive administrative pages or authoritative verification results.
+
+Provide clear connectivity indicators.
+
+Ensure payment and ticket verification operations handle offline conditions safely.
+
+27. INTERACTION DESIGN
+
+Every interaction must feel responsive and intentional.
+
+Implement:
+
+- Button hover states.
+- Pressed states.
+- Keyboard focus states.
+- Selected states.
+- Loading states.
+- Disabled states.
+- Success feedback.
+- Error feedback.
+- Confirmation dialogs.
+- Form validation.
+- Empty states.
+
+Use short transitions of approximately 120–220ms where appropriate.
+
+Respect reduced-motion preferences.
+
+Avoid unnecessary page entrance animations.
+
+Disable duplicate submissions while processing payments or sensitive actions.
+
+Show immediate feedback when a customer presses a button.
+
+Do not allow the application to appear frozen during network requests.
+
+28. USER EXPERIENCE IMPROVEMENTS
+
+Identify unnecessary complexity in the current application.
+
+Improve:
+
+- Navigation clarity.
+- Form completion.
+- Ticket selection.
+- Payment instructions.
+- Error recovery.
+- Ticket retrieval.
+- Identity confirmation.
+- Administrative search.
+- Information hierarchy.
+- Mobile accessibility.
+
+Use progressive disclosure.
+
+Show advanced settings only when necessary.
+
+Do not overwhelm ordinary customers with administrative information.
+
+Reduce the number of steps wherever possible without removing mandatory security or operational checks.
+
+Use simple English and natural French.
+
+Avoid technical jargon in customer-facing interfaces.
+
+29. ACCESSIBILITY
+
+Use WCAG 2.2 AA as the accessibility verification target.
+
+Implement:
+
+- Adequate text contrast.
+- Visible keyboard focus.
+- Semantic headings.
+- Accessible labels.
+- Screen reader announcements.
+- Logical focus order.
+- Accessible dialogs.
+- Meaningful image alternatives.
+- Accessible validation feedback.
+- Touch targets of approximately 44–48px for primary mobile controls.
+- Accessible status communication.
+
+Do not communicate information through color alone.
+
+Ensure important information remains readable when text is enlarged.
+
+30. FRONTEND PERFORMANCE
+
+Optimize for low-cost devices and limited mobile data.
+
+Implement:
+
+- Image compression.
+- Responsive images.
+- Lazy loading where appropriate.
+- Code splitting.
+- Efficient JavaScript bundles.
+- Optimized fonts.
+- Efficient component rendering.
+- Lightweight animations.
+- Reduced layout shifts.
+- Appropriate request caching.
+
+Target good Core Web Vitals:
+
+- Largest Contentful Paint within 2.5 seconds.
+- Interaction to Next Paint within 200ms.
+- Cumulative Layout Shift below 0.1.
+
+Treat these as performance targets requiring measurement, not assumed results.
+
+Avoid importing large libraries for simple interface functionality.
+
+Do not sacrifice security to improve performance.
+
+31. REUSABLE COMPONENT ARCHITECTURE
+
+Create or improve reusable components for:
+
+- Application header.
+- Desktop sidebar.
+- Mobile navigation.
+- Language selector.
+- Service category card.
+- Primary button.
+- Secondary button.
+- Form input.
+- Telephone input.
+- Photo uploader.
+- Step indicator.
+- Order summary.
+- Payment method card.
+- Payment status.
+- Digital ticket.
+- QR scanner.
+- Verification result.
+- Identity confirmation.
+- Metric card.
+- Data table.
+- Date filter.
+- Status indicator.
+- Confirmation dialog.
+- Notification.
+- Empty state.
+- Skeleton loader.
+- Error state.
+- Environment indicator.
+- Settings panel.
+
+Use a centralized design system rather than independently styling every page.
+
+Preserve the existing technology stack unless a change is demonstrably necessary.
+
+32. DESIGN QUALITY ASSURANCE
+
+After implementing the redesign, conduct a complete visual and functional review.
+
+Inspect every page at mobile and desktop widths.
+
+Verify:
+
+- Consistent colors.
+- Consistent typography.
+- Proper spacing.
+- Professional alignment.
+- Readable content.
+- Working navigation.
+- Accessible forms.
+- Functional buttons.
+- Correct payment statuses.
+- Correct ticket information.
+- Genuine QR scanning.
+- Accurate dashboard data.
+- Responsive tables.
+- Working language switching.
+- PWA behavior.
+- Loading feedback.
+- Error recovery.
+- Offline handling.
+- No broken backend functionality.
+
+Capture screenshots of the major interfaces.
+
+Compare the implemented screens against the attached high-fidelity reference image.
+
+Correct visual inconsistencies before declaring the redesign complete.
+
+Where possible, use automated screenshot comparison and browser-based end-to-end testing.
+
+Report honestly which tests were actually executed.
+
+33. FINAL DELIVERABLES
+
+Provide:
+
+1. Complete redesigned customer website.
+2. Professional mobile interface.
+3. Redesigned ticket purchasing workflow.
+4. Redesigned payment experience.
+5. Premium digital ticket design.
+6. Redesigned QR scanner.
+7. Redesigned security verification screens.
+8. Redesigned identity confirmation interface.
+9. Professional administration dashboard.
+10. Redesigned tariff management.
+11. Redesigned truck parking management.
+12. Redesigned finance and reconciliation.
+13. Redesigned checkpoint supervision.
+14. Simulation configuration page.
+15. API Test configuration page.
+16. Live Production configuration page.
+17. Professional authentication screens.
+18. Complete responsive design.
+19. Improved PWA experience.
+20. Reusable design system.
+21. Updated source code.
+22. Visual quality assurance screenshots.
+23. Functional regression test report.
+24. Updated hosted application where deployment access is available.
+
+34. FINAL EXECUTION INSTRUCTION
+
+Begin by inspecting the existing application.
+
+Use the attached high-fidelity reference image as the main visual specification.
+
+Create a coherent professional design system.
+
+Redesign the application systematically.
+
+Do not stop after creating the homepage.
+
+Apply the same quality standard across every customer, security, financial and administrative screen.
+
+Maintain all existing backend operations, security requirements, database records and integrations.
+
+Do not deliver generic AI-generated styling.
+
+Do not deliver static mockups in place of working functionality.
+
+The final application should resemble a professionally commissioned government digital service with the visual quality of premium financial software.
+
+Prioritize usability, institutional credibility, speed, accessibility and security.
+
+Complete the implementation, test it, correct defects and deploy the updated application through the available authorized hosting environment.
+
+END OF UI/UX MASTER PROMPT

@@ -1,0 +1,160 @@
+Copy everything below the line into the other project.
+
+---
+
+# Design skill
+
+Make interfaces that look intentional and premium, not template-generic. Define the system once, then compose from it. Never sprinkle one-off values.
+
+## Tokens
+
+Put the palette, radii, and fonts in one place. In Tailwind v4, that is `@theme` in the main CSS file. No raw hex in components. No `text-white` / `bg-black`. No arbitrary values like `p-[16px]` or `text-[13px]`. If a value is needed, it becomes a token.
+
+```css
+:root {
+  --bg: #0a0a0b;
+  --bg-elevated: #121214;
+  --bg-subtle: #1a1a1e;
+  --fg: #f4f4f5;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #71717a;
+  --border: color-mix(in oklab, var(--fg) 12%, transparent);
+  --border-strong: color-mix(in oklab, var(--fg) 22%, transparent);
+  --accent: #c8ccd4;
+  --accent-fg: #0a0a0b;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  --text-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.82rem + 0.25vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2vw, 3rem);
+  --text-3xl: clamp(2.5rem, 1.6rem + 3vw, 4rem);
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --tracking-tight: -0.02em;
+  --tracking-display: -0.03em;
+
+  --motion-stagger: 40ms;
+  --motion-micro: 80ms;
+  --motion-quick: 150ms;
+  --motion-fast: 250ms;
+  --motion-medium: 350ms;
+  --motion-slow: 400ms;
+  --motion-emphasis: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-pop: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+```
+
+A light theme uses the same names with warm off-white paper and ink text. Keep chroma low.
+
+If the product already has a brand, use that palette instead of the sample above. Still only one accent. This site used bone `#fbfaf7`, ink `#111725`, cobalt `#2b5cff`, cyan `#61d7e4` only as a rare mark, Manrope for UI, Source Serif 4 for long reading.
+
+Buttons must show a pointer:
+
+```css
+button:not(:disabled),
+[role="button"]:not(:disabled) { cursor: pointer; }
+```
+
+## Color, type, space
+
+- At most 5 colors: one primary, neutrals, and at most one accent. Do not default to purple, violet, magenta, yellow, or gold unless the brand demands it.
+- 90% of the screen is neutrals. The accent is for the primary action and focus, not every card.
+- At most 2 font families. One family with strong weight contrast is enough. Mono is for code and IDs only.
+- Hero 500–600, slightly tight tracking. Body 400, line-height 1.4–1.6. Labels 500 and muted. Buttons 500–600. Never weight 900 on large type.
+- At most 3 effective sizes on one screen.
+- Headings: `text-wrap: balance`. Body: `text-wrap: pretty`. Not on code.
+- Root: `-webkit-font-smoothing: antialiased`.
+- Live numbers, prices, timers: `font-variant-numeric: tabular-nums`.
+- Spacing is a 4/8 scale. Generous whitespace. No magic numbers like 13px or 27px.
+- Readable text stays about 60–75 characters wide.
+- When you change a background, change the text color too. Body text must meet WCAG AA.
+- Do not use pure black on pure white for long text. Prefer soft ink on soft paper.
+- Status green, amber, and red only on small badges, never full panels.
+- Gradients only if almost invisible (about 8% lightness). No aurora, mesh, or glow.
+
+## Do not ship
+
+- Emoji as icons, in headings, buttons, or empty states. Use a real icon set, monochrome.
+- Gradient blobs, giant hero gradients, rainbow borders, neon glows, glassmorphism stacks.
+- Hand-drawn SVG filler, gray placeholder boxes, lorem.
+- A second visual language inside an existing product. Match what is already there.
+- The same radius on a parent and its padded child.
+
+## Radius and surfaces
+
+Nested radius: `outer = inner + padding`. Example: 8px padding and 12px inner radius means a 20px card. If padding is over 24px, treat them as separate surfaces.
+
+Pills only for small chips, not large cards. Each nested level steps down one radius token.
+
+Cards and buttons: a quiet shadow, not a heavy drop shadow.
+
+```css
+--shadow-border:
+  0 0 0 1px rgba(0, 0, 0, 0.06),
+  0 1px 2px -1px rgba(0, 0, 0, 0.06),
+  0 2px 4px 0 rgba(0, 0, 0, 0.04);
+```
+
+Dark mode: one hairline, `0 0 0 1px rgba(255, 255, 255, 0.08)`. Dividers and input outlines stay real borders. Images get an inset 1px outline at 10% opacity so they don’t add layout size.
+
+Buttons with an icon: 2px less padding on the icon side. A play triangle shifts about 2px toward the optically heavy side.
+
+## Layout
+
+- One primary action per view. Size, weight, and color show importance.
+- Grid and flex. No absolute-position layouts.
+- Mobile first, about 390px. No horizontal overflow. Tap targets at least 44px. If the icon is smaller, expand the hit area without overlapping the next control.
+- Empty, loading, and error states are part of the design.
+- Labels are short and plain. Actions are verbs: Continue, Save, Remove.
+
+## Motion
+
+- 150–250ms, eased. Enter slower than exit. Exit about 150ms, enter about 300–400ms.
+- Animate `opacity` and `transform` only. Never `transition: all`. Never animate layout in a way that causes jank.
+- Buttons may scale to `0.96` on press. Never below `0.95`. Not every button needs it.
+- Do not start from `scale(0)`. Modals open from about `0.96`.
+- Hover and toggle use CSS transitions so they can reverse mid-way. Keyframes only for a one-shot sequence.
+- Stagger content in pieces, about 40–100ms, not one big box.
+- Icon swaps: opacity, scale from `0.25` to `1`, and `blur(4px)` to none. No bounce.
+- Respect `prefers-reduced-motion`: opacity only, or instant.
+- `will-change` only on `transform` or `opacity`, and only if the first frame stutters. Never `will-change: all`.
+
+## Components
+
+Use the project’s existing components. If it is React and Tailwind, prefer shadcn/ui for button, input, dialog, sheet, card, tabs, badge, tooltip. Style them with the tokens. Do not invent a second kit.
+
+## Done when
+
+- Tokens only. No ad-hoc hex in components.
+- At most 5 colors and 2 fonts.
+- Contrast holds wherever the background changes.
+- Mobile has no overflow. Targets are at least 44px.
+- Real icons. No emoji, no gradient filler.
+- Empty, loading, and error states exist.
+- Motion is short, interruptible, and reduced-motion safe.
+- Nested radii follow outer = inner + padding.

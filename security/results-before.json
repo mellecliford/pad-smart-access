@@ -1,0 +1,98 @@
+[
+  {
+    "id": "A1",
+    "title": "Phone number alone discloses tickets & full national ID number",
+    "vulnerable": true,
+    "proof": "findTickets(phone) returned 1 ticket(s); idNumber=123456789012 holder=Victim Test"
+  },
+  {
+    "id": "A2",
+    "title": "Public ticket view returns full ID number (should be masked)",
+    "vulnerable": true,
+    "proof": "idNumber=123456789012 idMasked=······9012"
+  },
+  {
+    "id": "A3",
+    "title": "Rate limit keyed on raw phone string (bypass by reformatting)",
+    "vulnerable": true,
+    "proof": "30/30 lookups succeeded within one 10-min window (limit is 12)"
+  },
+  {
+    "id": "A4",
+    "title": "No per-client throttle: attacker can sweep phone numbers",
+    "vulnerable": true,
+    "proof": "40/40 different numbers answered without throttling"
+  },
+  {
+    "id": "A5",
+    "title": "Card security code is computable by anyone (FNV hash of reference)",
+    "vulnerable": true,
+    "proof": "forger computes control(PAD-2026-ABCD-EFGH)=1AIN66 offline; real card control=1A0K6K matches public algorithm in src/lib/pad/marks.ts"
+  },
+  {
+    "id": "A6",
+    "title": "Public client can choose the payment provider outcome",
+    "vulnerable": true,
+    "proof": "requested amount_mismatch -> server returned status=amount_mismatch"
+  },
+  {
+    "id": "A7",
+    "title": "Missing HTTP security headers (clickjacking, MIME sniffing, CSP)",
+    "vulnerable": true,
+    "proof": "missing: content-security-policy, x-frame-options, x-content-type-options, referrer-policy, permissions-policy"
+  },
+  {
+    "id": "A8",
+    "title": "SQL injection in public lookups",
+    "vulnerable": false,
+    "proof": "getTicket ok=false, findTickets ok=false (queries are parameterised)"
+  },
+  {
+    "id": "A9",
+    "title": "Stored XSS via holder name on the card page",
+    "vulnerable": false,
+    "proof": "payload rendered as text, script executed=false"
+  },
+  {
+    "id": "A10",
+    "title": "Upload of non-image disguised as PNG",
+    "vulnerable": false,
+    "proof": "server answer: Photograph content does not match its type."
+  },
+  {
+    "id": "B1",
+    "title": "First account to arrive can claim super-admin (no bootstrap secret)",
+    "vulnerable": true,
+    "proof": "claimSuper -> {\"ok\":true}"
+  },
+  {
+    "id": "B2",
+    "title": "Step-up MFA code can be brute-forced (no attempt limit)",
+    "vulnerable": true,
+    "proof": "25 wrong codes accepted for checking, lockout=false"
+  },
+  {
+    "id": "B3",
+    "title": "Same MFA code can be replayed",
+    "vulnerable": true,
+    "proof": "first=true second=true"
+  },
+  {
+    "id": "B4",
+    "title": "system_admin can grant super_admin (vertical privilege escalation)",
+    "vulnerable": true,
+    "proof": "assign sys={\"ok\":true}; sys->super_admin: {\"ok\":true}; arbitrary role: {\"ok\":true}"
+  },
+  {
+    "id": "B5",
+    "title": "Staff API callable without login",
+    "vulnerable": false,
+    "proof": "dashboard without session -> Unauthorized"
+  },
+  {
+    "id": "B6",
+    "title": "QR carries only the reference: a photographed/shared QR verifies as genuine",
+    "vulnerable": true,
+    "proof": "bare reference scan -> green/eligible_entry; signature check=none"
+  }
+]

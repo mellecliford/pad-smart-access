@@ -1,0 +1,160 @@
+{
+  "at": "2026-12-03T09:07:05.148Z",
+  "results": [
+    {
+      "name": "step and period go into the URL",
+      "ok": true,
+      "detail": "http://127.0.0.1:8080/buy?term=week&step=1"
+    },
+    {
+      "name": "refresh on step 2 stays on step 2",
+      "ok": true,
+      "detail": "Step 2 / 5"
+    },
+    {
+      "name": "refresh keeps service and tariff selection",
+      "ok": true,
+      "detail": "http://127.0.0.1:8080/buy?term=week&step=1&service=vehicle&item=ti_veh_heavy&band=0_12"
+    },
+    {
+      "name": "vehicle fields shown for a vehicle tariff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "draft autosaved to sessionStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full ID number never stored in the browser",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gross weight shown in tonnes and kg",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "refresh on the details step stays there",
+      "ok": true,
+      "detail": "Step 3 / 5"
+    },
+    {
+      "name": "draft restored notice shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "driver and vehicle fields restored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ID number is NOT restored (must be re-entered)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "review shows metric specs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "payment step in URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser Back goes to the previous step, not off the page",
+      "ok": true,
+      "detail": "Step 4 / 5"
+    },
+    {
+      "name": "refresh on payment step returns to details only because the ID number is not stored",
+      "ok": true,
+      "detail": "Step 3 / 5"
+    },
+    {
+      "name": "truck ticket issued with the truck card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plate is the card hero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "draft cleared after successful purchase",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "refresh after purchase starts clean (no stale draft)",
+      "ok": true,
+      "detail": "Step 1 / 5"
+    },
+    {
+      "name": "server refuses 38.5 t on the up-to-3.5 t tariff",
+      "ok": true,
+      "detail": "This tariff is for vehicles up to 3.5 t (3 500 kg). Choose the tariff for vehicles over 3.5 t."
+    },
+    {
+      "name": "server requires a plate for vehicle tickets",
+      "ok": true,
+      "detail": "Enter the vehicle registration (plate number)."
+    },
+    {
+      "name": "mobile: refresh keeps step and draft",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Clear empties the form and the stored draft",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "staff account ready",
+      "ok": true,
+      "detail": "{\"ok\":true}"
+    },
+    {
+      "name": "counter: refresh stays on the counter at the same step",
+      "ok": true,
+      "detail": "/{secret}/counter Step 2 / 5"
+    },
+    {
+      "name": "admin form: refresh keeps the page and restores the draft",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin draft cleared on submit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signed-out staff page sends to login with a same-site return path",
+      "ok": true,
+      "detail": "http://127.0.0.1:8080/{secret}/login?next=%2F{secret}%2Fcounter%3Fstep%3D2%26service%3Dvehicle"
+    },
+    {
+      "name": "login ignores off-site return paths",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "service worker never falls back to the home page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "service worker caches public pages only, by path",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

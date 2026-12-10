@@ -1,0 +1,122 @@
+[
+  {
+    "id": "A1",
+    "title": "Phone number alone discloses tickets & full national ID number",
+    "vulnerable": false,
+    "proof": "phone-only lookup blocked: \"Enter the last 4 characters of your ticket number or the last 4 digits of your ID.\"; owner with code MHUL still finds 1 ticket(s), idNumber=null"
+  },
+  {
+    "id": "A2",
+    "title": "Public ticket view returns full ID number (should be masked)",
+    "vulnerable": false,
+    "proof": "idNumber=null idMasked=······9012"
+  },
+  {
+    "id": "A3",
+    "title": "Rate limit keyed on raw phone string (bypass by reformatting)",
+    "vulnerable": false,
+    "proof": "19/30 reformatted lookups succeeded within one 10-min window (per-phone limit after fix: 20 incl. the A2 lookup, all variants share one key; before fix every variant got its own counter)"
+  },
+  {
+    "id": "A4",
+    "title": "No per-client throttle: attacker can sweep phone numbers",
+    "vulnerable": false,
+    "proof": "0/40 different numbers answered without throttling"
+  },
+  {
+    "id": "A5",
+    "title": "Card security code is computable by anyone (FNV hash of reference)",
+    "vulnerable": false,
+    "proof": "forger's offline guess=CYWGJ8; code printed on genuine card=RH67DW (keyed HMAC: forger cannot compute)"
+  },
+  {
+    "id": "A6",
+    "title": "Public client can choose the payment provider outcome",
+    "vulnerable": false,
+    "proof": "requested amount_mismatch -> server returned status=succeeded"
+  },
+  {
+    "id": "A7",
+    "title": "Missing HTTP security headers (clickjacking, MIME sniffing, CSP)",
+    "vulnerable": false,
+    "proof": "all present"
+  },
+  {
+    "id": "A8",
+    "title": "SQL injection in public lookups",
+    "vulnerable": false,
+    "proof": "getTicket ok=false, findTickets ok=false (queries are parameterised)"
+  },
+  {
+    "id": "A9",
+    "title": "Stored XSS via holder name on the card page",
+    "vulnerable": false,
+    "proof": "payload rendered as text, script executed=false"
+  },
+  {
+    "id": "A10",
+    "title": "Upload of non-image disguised as PNG",
+    "vulnerable": false,
+    "proof": "server answer: Photograph content does not match its type."
+  },
+  {
+    "id": "B1",
+    "title": "First account to arrive can claim super-admin (no bootstrap secret)",
+    "vulnerable": false,
+    "proof": "claimSuper -> {\"ok\":false,\"error\":\"The set-up code is not correct.\"}"
+  },
+  {
+    "id": "B3",
+    "title": "Same MFA code can be replayed",
+    "vulnerable": false,
+    "proof": "first=true second=false"
+  },
+  {
+    "id": "B2",
+    "title": "Step-up MFA code can be brute-forced (no attempt limit)",
+    "vulnerable": false,
+    "proof": "4 wrong codes accepted for checking, lockout=true"
+  },
+  {
+    "id": "B4",
+    "title": "system_admin can grant super_admin (vertical privilege escalation)",
+    "vulnerable": false,
+    "proof": "assign sys={\"ok\":true}; sys->super_admin: {\"ok\":false,\"error\":\"Only a super administrator can grant this role.\"}; arbitrary role: {\"thrown\":\"[\\n  {\\n    \\\"code\\\": \\\"invalid_value\\\",\\n    \\\"values\\\": [\\n      \\\"super_admin\\\",\\n      \\\"system_admin\\\",\\n      \\\"finance_admin\\\",\\n      \\\"finance_reviewer\\\",\\n      \\\"operations_admin\\\",\\n      \\\"security_supervisor\\\",\\n      \\\"security_agent\\\",\\n      \\\"counter_agent\\\",\\n      \\\"support_officer\\\",\\n      \\\"company_admin\\\",\\n      \\\"auditor\\\"\\n    ],\\n    \\\"path\\\": [\\n      \\\"role\\\"\\n    ],\\n    \\\"message\\\": \\\"Invalid option: expected one of \\\\\\\"super_admin\\\\\\\"|\\\\\\\"system_admin\\\\\\\"|\\\\\\\"finance_admin\\\\\\\"|\\\\\\\"finance_reviewer\\\\\\\"|\\\\\\\"operations_admin\\\\\\\"|\\\\\\\"security_supervisor\\\\\\\"|\\\\\\\"security_agent\\\\\\\"|\\\\\\\"counter_agent\\\\\\\"|\\\\\\\"support_officer\\\\\\\"|\\\\\\\"company_admin\\\\\\\"|\\\\\\\"auditor\\\\\\\"\\\"\\n  }\\n]\"}"
+  },
+  {
+    "id": "B5",
+    "title": "Staff API callable without login",
+    "vulnerable": false,
+    "proof": "dashboard without session -> Unauthorized"
+  },
+  {
+    "id": "B6",
+    "title": "QR is unsigned: a forged/altered QR cannot be told apart",
+    "vulnerable": false,
+    "proof": "bare ref -> green/eligible_entry sig=absent; forged-signature QR -> red/forged_signature; genuine signed QR -> green/eligible_entry sig=valid"
+  },
+  {
+    "id": "C1",
+    "title": "Non-owner staff with payment rights can replace the Smobilpay keys",
+    "vulnerable": false,
+    "proof": "finance_admin saveSmobilpayKeys -> {\"ok\":false,\"error\":\"Only the owner (super-administrator) can enter or replace Smobilpay keys.\"}"
+  },
+  {
+    "id": "C2",
+    "title": "Non-owner staff can turn live payments on",
+    "vulnerable": false,
+    "proof": "finance_admin setPaymentMode(live) -> {\"ok\":false,\"error\":\"Only the owner (super-administrator) can turn live payments on or off.\"}"
+  },
+  {
+    "id": "C3",
+    "title": "Payment settings readable or changeable without login",
+    "vulnerable": false,
+    "proof": "paymentSettings -> Unauthorized; setPaymentMode -> Unauthorized"
+  },
+  {
+    "id": "C4",
+    "title": "Payment status leaks to a wrong phone / callback reveals data",
+    "vulnerable": false,
+    "proof": "paymentStatus(wrong phone) -> No order matches that reference and telephone number.; forged callback -> HTTP 200, 0 bytes"
+  }
+]

@@ -1,0 +1,12 @@
+# PAD Smart Access — public pages only. The staff desk address is not listed.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /checkpoint
+Disallow: /counter
+Disallow: /supervisor
+Disallow: /company
+Disallow: /security
+Disallow: /api/
+Sitemap: /sitemap.xml

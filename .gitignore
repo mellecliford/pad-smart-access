@@ -1,0 +1,15 @@
+node_modules/
+.vercel/
+.tanstack/
+*.log
+.data/
+pglite-data/
+pad-data/
+.output/
+demo-site/
+demo/gen/
+.netlify/
+.dev-seed.local.json
+.env
+.env.*
+!.env.example

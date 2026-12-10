@@ -1,0 +1,9 @@
+node_modules
+.output
+.git
+screenshots-final
+attachments
+docs
+.env
+.env.*
+*.md
