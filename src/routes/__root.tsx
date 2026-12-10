@@ -1,3 +1,4 @@
+import { createServerFn } from "@tanstack/react-start";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { NotFoundPage } from "@/components/pad/not-found";
 import { AuthProvider } from "@/lib/auth/provider";
@@ -11,15 +12,19 @@ function cookieLang(cookie: string | null | undefined): Lang | undefined {
   return m?.[1] as Lang | undefined;
 }
 
+const readRequestLang = createServerFn({ method: "GET" }).handler(async () => {
+  const { getRequest } = await import("@tanstack/react-start/server");
+  const req = getRequest();
+  const saved = cookieLang(req?.headers.get("cookie"));
+  const lang = saved ?? langFromAcceptLanguage(req?.headers.get("accept-language"));
+  return { lang };
+});
+
 export const Route = createRootRoute({
   notFoundComponent: NotFoundPage,
   beforeLoad: async () => {
     if (typeof window !== "undefined") return {};
-    const { getRequest } = await import("@tanstack/react-start/server");
-    const req = getRequest();
-    const saved = cookieLang(req?.headers.get("cookie"));
-    const lang = saved ?? langFromAcceptLanguage(req?.headers.get("accept-language"));
-    return { lang };
+    return readRequestLang();
   },
   head: () => ({
     meta: [
