@@ -18,7 +18,7 @@ services:
     build:
       context: ${BUILD_CONTEXT:-https://github.com/mellecliford/pad-smart-access.git#main}
       args:
-        PAD_IMAGE_REV: "5"
+        PAD_IMAGE_REV: "6"
     environment:
       NODE_ENV: production
       PORT: "8080"

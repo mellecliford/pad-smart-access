@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { dashboard } from "@/lib/pad/api";
 import { fcfa } from "@/lib/pad/domain";
-import { tx, useLang } from "@/components/pad/lang";
+import { tx, useLang, type Lang } from "@/components/pad/lang";
 
 export const Route = createFileRoute("/admin/")({ component: Overview });
+
+const COLORS = ["#12679b", "#087e80", "#e8b64c", "#8b7cff", "#ff7900", "#0a2844"];
 
 function Overview() {
   const { lang } = useLang();
@@ -13,50 +15,88 @@ function Overview() {
   const [error, setError] = useState("");
   useEffect(() => { dashboard().then(setData).catch((e: Error) => setError(e.message)); }, []);
   if (error) return <p className="p-4 text-danger">{error}</p>;
-  if (!data) return <p className="p-4 text-muted">{tx(lang, "Loading figures…", "Chargement…")}</p>;
+  if (!data) return <p className="pad-loading">{tx(lang, "Loading the desk…", "Chargement du poste…")}</p>;
   const cards = [
-    [tx(lang, "Access sales", "Ventes d'accès"), fcfa(data.accessSales)],
+    [tx(lang, "Collected", "Encaissé"), fcfa(data.accessSales)],
     [tx(lang, "Today", "Aujourd'hui"), fcfa(data.todaySales)],
     [tx(lang, "Tickets", "Titres"), String(data.tickets)],
-    [tx(lang, "Active", "Actifs"), String(data.activeTickets)],
-    [tx(lang, "Pending payments", "Paiements en attente"), String(data.pending)],
-    [tx(lang, "Failed", "Échecs"), String(data.failed)],
-    [tx(lang, "Parking active", "Stationnements actifs"), String(data.parkingActive)],
+    [tx(lang, "Active now", "Actifs"), String(data.activeTickets)],
     [tx(lang, "Entries", "Entrées"), String(data.entries)],
+    [tx(lang, "Exits", "Sorties"), String(data.exits)],
+    [tx(lang, "Pending", "En attente"), String(data.pending)],
     [tx(lang, "Open incidents", "Incidents ouverts"), String(data.incidents)],
   ];
   return (
-    <div className="p-4">
-      <h1 className="font-display text-2xl font-bold text-navy">{tx(lang, "Administration", "Administration")}</h1>
-      <p className="text-sm text-muted">{data.note}</p>
-      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
-        {cards.map(([k, v], i) => {
-          const tone = ["bg-navy text-card", "bg-teal text-card", "bg-ocean text-card"][i] ?? "border border-line bg-card text-navy";
-          return (
-            <article key={k} className={`rounded-card p-4 ${tone}`}>
-              <p className="text-xs opacity-80">{k}</p>
-              <p className="mt-1 font-display text-2xl tabular-nums">{v}</p>
-            </article>
-          );
-        })}
-      </div>
-      <section className="mt-4 rounded-card border border-line bg-card p-4">
-        <h2 className="font-semibold text-navy">{tx(lang, "Access sales, 7 days", "Ventes d'accès, 7 jours")}</h2>
-        {data.trend.length === 0 ? (
-          <p className="mt-6 text-sm text-muted">{tx(lang, "No paid tickets yet.", "Aucun titre payé.")}</p>
-        ) : (
-          <div className="h-56">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.trend}>
-                <XAxis dataKey="day" />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="total" fill="var(--color-ocean)" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        )}
+    <div className="pad-dash">
+      <header>
+        <p>{tx(lang, "Port of Douala", "Port de Douala")}</p>
+        <h1>{tx(lang, "Operations", "Exploitation")}</h1>
+      </header>
+      <section className="pad-kpis">
+        {cards.map(([label, value]) => (
+          <article key={label}>
+            <span>{label}</span>
+            <strong>{value}</strong>
+          </article>
+        ))}
+      </section>
+      <section className="pad-charts">
+        <article>
+          <h2>{tx(lang, "Collections, 7 days", "Encaissements, 7 jours")}</h2>
+          {data.trend.length === 0 ? <Empty lang={lang} /> : (
+            <div className="pad-chart">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={data.trend}>
+                  <defs>
+                    <linearGradient id="padSales" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#12679b" stopOpacity={0.45} />
+                      <stop offset="100%" stopColor="#12679b" stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <XAxis dataKey="day" tickLine={false} axisLine={false} />
+                  <YAxis tickLine={false} axisLine={false} width={48} />
+                  <Tooltip />
+                  <Area type="monotone" dataKey="total" stroke="#0a2844" strokeWidth={2} fill="url(#padSales)" />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </article>
+        <article>
+          <h2>{tx(lang, "Payment methods", "Moyens de paiement")}</h2>
+          {data.methods.length === 0 ? <Empty lang={lang} /> : (
+            <div className="pad-chart">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie data={data.methods} dataKey="n" nameKey="method" innerRadius={48} outerRadius={72} paddingAngle={3}>
+                    {data.methods.map((row, i) => <Cell key={row.method} fill={COLORS[i % COLORS.length]} />)}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </article>
+        <article className="pad-wide">
+          <h2>{tx(lang, "Tickets by category", "Titres par catégorie")}</h2>
+          {data.categories.length === 0 ? <Empty lang={lang} /> : (
+            <div className="pad-chart">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={data.categories}>
+                  <XAxis dataKey="slug" tickLine={false} axisLine={false} />
+                  <YAxis tickLine={false} axisLine={false} width={32} allowDecimals={false} />
+                  <Tooltip />
+                  <Bar dataKey="n" radius={[8, 8, 0, 0]} fill="#087e80" />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </article>
       </section>
     </div>
   );
+}
+
+function Empty({ lang }: { lang: Lang }) {
+  return <p className="pad-empty">{tx(lang, "Nothing recorded yet.", "Rien d'enregistré pour le moment.")}</p>;
 }

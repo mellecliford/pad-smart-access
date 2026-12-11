@@ -255,3 +255,99 @@
     animation: holo-turn 6s linear infinite;
   }
 }
+
+.pad-admin {
+  min-height: 100vh;
+  display: grid;
+  background:
+    radial-gradient(900px 420px at 0% -10%, rgba(18, 103, 155, 0.18), transparent 60%),
+    radial-gradient(700px 380px at 100% 0%, rgba(8, 126, 128, 0.14), transparent 55%),
+    #eef3f7;
+  color: var(--color-ink);
+}
+@media (min-width: 960px) {
+  .pad-admin { grid-template-columns: 272px 1fr; }
+}
+.pad-side {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow: auto;
+  padding: 18px 14px;
+  color: #f4f8fb;
+  background: linear-gradient(180deg, rgba(10, 40, 68, 0.92), rgba(7, 19, 28, 0.88));
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+.pad-brand { display: flex; gap: 12px; align-items: center; padding: 6px 8px 16px; }
+.pad-brand img { width: 42px; height: 42px; object-fit: contain; background: rgba(255,255,255,0.92); border-radius: 12px; }
+.pad-brand p { margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9fd0ea; }
+.pad-brand strong, .pad-brand span { display: block; }
+.pad-brand strong { font-size: 14px; }
+.pad-brand span { font-size: 12px; color: rgba(255,255,255,0.62); text-transform: capitalize; }
+.pad-group { margin: 14px 8px 4px; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+.pad-side a {
+  display: block;
+  margin: 2px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: rgba(255,255,255,0.86);
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 160ms ease, transform 160ms ease;
+}
+.pad-side a:hover { background: rgba(255,255,255,0.08); transform: translateX(2px); }
+.pad-side a[data-status="active"] { background: rgba(255,255,255,0.16); color: white; }
+.pad-user { margin-top: 16px; padding: 8px; }
+.pad-top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 22px 28px 0;
+}
+.pad-top p { margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ocean); }
+.pad-top strong { display: block; font-family: var(--font-display); font-size: 20px; color: var(--color-navy); }
+.pad-stage { padding: 8px 18px 28px; animation: pad-rise 420ms ease; }
+.pad-stage h1 { color: var(--color-navy); }
+.pad-stage table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(10, 40, 68, 0.06);
+  backdrop-filter: blur(10px);
+}
+.pad-stage th, .pad-stage td { padding: 12px 14px; text-align: left; font-size: 13px; }
+.pad-stage th { color: var(--color-muted); font-weight: 600; background: rgba(240, 245, 248, 0.8); }
+.pad-stage tbody tr { transition: background 160ms ease; }
+.pad-stage tbody tr:hover { background: rgba(18, 103, 155, 0.06); }
+.pad-dash header { padding: 8px 8px 0; }
+.pad-dash header p { margin: 0; letter-spacing: 0.16em; text-transform: uppercase; font-size: 12px; color: var(--color-ocean); }
+.pad-dash h1 { margin: 2px 0 0; font-size: 34px; color: var(--color-navy); }
+.pad-kpis, .pad-charts { display: grid; gap: 12px; margin-top: 16px; }
+@media (min-width: 800px) {
+  .pad-kpis { grid-template-columns: repeat(4, 1fr); }
+  .pad-charts { grid-template-columns: 1.4fr 0.8fr; }
+  .pad-wide { grid-column: 1 / -1; }
+}
+.pad-kpis article, .pad-charts article {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.62);
+  border: 1px solid rgba(255,255,255,0.85);
+  box-shadow: 0 12px 32px rgba(10, 40, 68, 0.06);
+  backdrop-filter: blur(14px);
+  animation: pad-rise 520ms ease both;
+}
+.pad-kpis span { display: block; color: var(--color-muted); font-size: 12px; }
+.pad-kpis strong { display: block; margin-top: 6px; font-family: var(--font-display); font-size: 26px; color: var(--color-navy); }
+.pad-charts h2 { margin: 0 0 8px; font-size: 16px; color: var(--color-navy); }
+.pad-chart { height: 240px; }
+.pad-empty, .pad-loading { padding: 28px 8px; color: var(--color-muted); }
+@keyframes pad-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}

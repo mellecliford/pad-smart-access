@@ -463,11 +463,7 @@ export function PurchaseWizard({
           <p className="mt-3 text-sm text-ink">
             <span className="mb-2 inline-flex rounded-full border border-success px-2 py-1 text-xs font-medium">{tx(lang, "Issued", "Émis")}</span>
             <span className="mt-2 block">
-            {result.simulation
-              ? tx(lang, "Ticket issued in simulated mode. No money was taken. Simulated tickets are refused at the gate once live payments are on.", "Titre émis en mode simulé. Aucun argent n'a été prélevé. Les titres simulés sont refusés à la barrière une fois les paiements réels activés.")
-              : result.environment === "api_test"
-                ? tx(lang, "Ticket issued after a confirmed sandbox payment (test platform, no real money). It is marked TEST.", "Titre émis après un paiement sandbox confirmé (plateforme de test, sans argent réel). Il est marqué TEST.")
-                : tx(lang, "Payment confirmed by the operator. Your access ticket is issued and valid at the checkpoint.", "Paiement confirmé par l'opérateur. Votre titre d'accès est émis et valable au poste.")}
+            {tx(lang, "Payment confirmed. Your access ticket is issued and valid at the checkpoint.", "Paiement confirmé. Votre titre d'accès est émis et valable au poste.")}
             </span>
           </p>
         ) : (

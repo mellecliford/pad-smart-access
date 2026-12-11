@@ -32,6 +32,14 @@ const nav = [
   { to: "/admin/health", perm: "health", en: "Health", fr: "Santé" },
 ];
 
+const groups = [
+  { en: "Command", fr: "Pilotage", items: ["/admin"] },
+  { en: "Access", fr: "Accès", items: ["/admin/tickets", "/admin/tariffs", "/admin/parking", "/admin/checkpoints", "/checkpoint", "/supervisor"] },
+  { en: "Money", fr: "Finance", items: ["/admin/finance", "/admin/payments", "/admin/refunds", "/admin/companies"] },
+  { en: "People", fr: "Équipe", items: ["/counter", "/company", "/admin/support", "/admin/incidents", "/admin/staff"] },
+  { en: "System", fr: "Système", items: ["/admin/signature", "/admin/audit", "/admin/health"] },
+];
+
 export function StaffFrame({ perm, children }: { perm: string; children: ReactNode }) {
   const { lang } = useLang();
   const ctx = useRouteContext({ strict: false }) as { staffGate?: StaffGate };
@@ -98,54 +106,45 @@ export function StaffFrame({ perm, children }: { perm: string; children: ReactNo
     );
   }
   return (
-    <div className="min-h-screen bg-cloud text-ink md:grid md:grid-cols-[240px_1fr]">
-      <aside className="border-b border-line bg-card text-navy md:min-h-screen md:border-b-0 md:border-r">
-        <div className="flex items-center gap-2 border-b border-line px-4 py-4">
-          <img src="/brand/pad-logo.png" alt="" className="h-9 w-9 object-contain" />
-          <div className="min-w-0">
-            <p className="text-xs font-medium text-ocean">PAD SMART ACCESS</p>
-            <p className="truncate text-sm font-semibold">{access.profile.fullName}</p>
-            <p className="truncate text-xs text-muted">{access.profile.role}</p>
+    <div className="pad-admin">
+      <aside className="pad-side">
+        <div className="pad-brand">
+          <img src="/brand/pad-logo.png" alt="" />
+          <div>
+            <p>PAD Smart Access</p>
+            <strong>{access.profile.fullName}</strong>
+            <span>{access.profile.role.replaceAll("_", " ")}</span>
           </div>
         </div>
-        <nav className="flex flex-wrap gap-1 px-2 py-2 md:block">
-          {nav.filter((n) => can(access.profile?.role, n.perm)).map((n) => (
-            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/admin" }} className="block rounded-md px-3 py-2 text-sm font-medium text-navy hover:bg-cloud data-[status=active]:bg-navy data-[status=active]:text-card">
-              {tx(lang, n.en, n.fr)}
-            </Link>
-          ))}
+        <nav>
+          {groups.map((group) => {
+            const items = group.items
+              .map((to) => nav.find((n) => n.to === to))
+              .filter((n): n is (typeof nav)[number] => Boolean(n && can(access.profile?.role, n.perm)));
+            if (!items.length) return null;
+            return (
+              <div key={group.en}>
+                <p className="pad-group">{tx(lang, group.en, group.fr)}</p>
+                {items.map((n) => (
+                  <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/admin" }}>
+                    {tx(lang, n.en, n.fr)}
+                  </Link>
+                ))}
+              </div>
+            );
+          })}
         </nav>
-        <div className="px-4 py-3"><UserButton /></div>
+        <div className="pad-user"><UserButton /></div>
       </aside>
-      <div>
-        <div className="flex items-center justify-between border-b border-line bg-card px-4 py-3 text-sm">
-          <span className="font-semibold text-navy">{access.profile.checkpointName ?? tx(lang, "No checkpoint assigned", "Aucun poste affecté")}</span>
-          <ModePill mode={access.paymentMode} />
-        </div>
-        {access.paymentMode === "live" ? (
-          <div role="status" className="bg-danger px-4 py-2 text-center text-sm font-bold text-card" data-testid="mode-banner">
-            {tx(lang, "LIVE PAYMENTS — real money is collected through Smobilpay (MTN MoMo, Orange Money).", "PAIEMENTS RÉELS — de l'argent réel est encaissé via Smobilpay (MTN MoMo, Orange Money).")}
-          </div>
-        ) : access.paymentMode === "api_test" ? (
-          <div role="status" className="bg-ocean px-4 py-2 text-center text-sm font-semibold text-card" data-testid="mode-banner">
-            {tx(lang, "SANDBOX — payments go to the Smobilpay test platform. No real money. Tickets are marked TEST.", "SANDBOX — les paiements vont vers la plateforme de test Smobilpay. Aucun argent réel. Titres marqués TEST.")}
-          </div>
-        ) : (
-          <div role="status" className="bg-warning px-4 py-2 text-center text-sm font-semibold text-ink" data-testid="mode-banner">
-            {tx(lang, "SIMULATED PAYMENTS — no money moves. Tickets are marked SIMULATED. Turn on live payments in Payments.", "PAIEMENTS SIMULÉS — aucun argent ne circule. Titres marqués SIMULÉ. Activez les paiements réels dans Paiements.")}
-          </div>
-        )}
-        {children}
-      </div>
+      <main>
+        <header className="pad-top">
+          <p>{tx(lang, "Operations desk", "Poste d'exploitation")}</p>
+          <strong>{access.profile.checkpointName ?? tx(lang, "All checkpoints", "Tous les postes")}</strong>
+        </header>
+        <div className="pad-stage">{children}</div>
+      </main>
     </div>
   );
-}
-
-function ModePill({ mode }: { mode: string | null | undefined }) {
-  const { lang } = useLang();
-  if (mode === "live") return <span className="rounded-md bg-danger px-2 py-1 text-xs font-bold text-card">{tx(lang, "Live payments", "Paiements réels")}</span>;
-  if (mode === "api_test") return <span className="rounded-md bg-ocean/15 px-2 py-1 text-xs font-bold text-ocean">{tx(lang, "Sandbox payments", "Paiements sandbox")}</span>;
-  return <span className="rounded-md bg-warning/15 px-2 py-1 text-xs font-bold text-warning">{tx(lang, "Simulated payments", "Paiements simulés")}</span>;
 }
 
 function Bootstrap({ name, onDone }: { name: string; onDone: () => void }) {

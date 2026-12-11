@@ -1277,11 +1277,7 @@ async function dashboard(actorId: any) {
 			slug: String(r.slug),
 			n: num(r.n)
 		})),
-		note: mode === "live"
-			? "Live mode: figures are mobile-money payments confirmed by Smobilpay. Reconcile daily with the Smobilpay portal."
-			: mode === "api_test"
-				? "Sandbox mode: figures are Smobilpay test payments. No real money."
-				: "Simulated mode: figures are simulated payments. No real money."
+		note: "",
 	};
 }
 async function listTickets(actorId: any, q: any) {

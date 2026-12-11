@@ -153,8 +153,8 @@ check("owner switched to LIVE through the admin page (MFA + GO LIVE)", s.mode ==
 await p.goto(staff("/admin/payments"), { waitUntil: "networkidle" }); await p.waitForTimeout(800);
 await p.screenshot({ path: `${SHOTS}/payments-mode-live-active-d.png`, fullPage: true });
 await p.goto(staff("/admin"), { waitUntil: "networkidle" }); await p.waitForTimeout(800);
-const banner = await p.getByTestId("mode-banner").innerText().catch(() => "");
-check("sitewide staff banner shows LIVE", /LIVE PAYMENTS/.test(banner), banner.slice(0, 60));
+const banner = await p.getByTestId("mode-banner").count();
+check("staff desk does not show a payment-mode banner", banner === 0, String(banner));
 await p.screenshot({ path: `${SHOTS}/payments-live-banner-dashboard-d.png` });
 const cfg = await pcall("getPublicConfig");
 check("public config reports live / real money", cfg.paymentMode === "live" && cfg.realMoney === true);
