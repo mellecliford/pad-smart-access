@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useClientQuery } from "@/lib/use-client-query";
+import { DeskBars } from "@/components/pad/desk-bars";
 import { listPayments } from "@/lib/pad/api";
 import { doualaLabel, fcfa } from "@/lib/pad/domain";
 
@@ -11,6 +12,15 @@ function Finance() {
   const error = query.error instanceof Error ? query.error.message : "";
   const live = rows.filter((r) => r.environment === "live" && r.status === "succeeded").reduce((s, r) => s + r.amount, 0);
   const test = rows.filter((r) => r.environment !== "live" && r.status === "succeeded").reduce((s, r) => s + r.amount, 0);
+  const byMethod = Object.values(
+    rows.reduce<Record<string, { method: string; total: number }>>((acc, row) => {
+      if (row.status !== "succeeded") return acc;
+      const current = acc[row.method] ?? { method: row.method, total: 0 };
+      current.total += row.amount;
+      acc[row.method] = current;
+      return acc;
+    }, {}),
+  );
   return (
     <div className="p-4">
       <h1 className="font-display text-2xl font-bold text-navy">Finance and reconciliation</h1>
@@ -19,6 +29,14 @@ function Finance() {
         <article><span>Confirmed</span><strong>{fcfa(live)}</strong></article>
         <article><span>Other recorded payments</span><strong>{fcfa(test)}</strong></article>
       </div>
+      {byMethod.length > 0 ? (
+        <section className="pad-charts">
+          <article className="pad-wide">
+            <h2>Confirmed by method</h2>
+            <DeskBars data={byMethod} xKey="method" yKey="total" />
+          </article>
+        </section>
+      ) : null}
       {error ? <p className="text-danger">{error}</p> : null}
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-left text-sm">

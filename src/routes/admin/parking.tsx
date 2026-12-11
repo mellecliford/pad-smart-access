@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useClientQuery } from "@/lib/use-client-query";
 import { useState } from "react";
+import { DeskBars } from "@/components/pad/desk-bars";
 import { listParking } from "@/lib/pad/api";
 import { doualaLabel, fcfa } from "@/lib/pad/domain";
 
@@ -33,6 +34,22 @@ function Parking() {
           </article>
         ))}
       </div>
+      <section className="pad-charts">
+        <article className="pad-wide">
+          <h2>Sessions by status</h2>
+          <DeskBars
+            data={[
+              { status: "Active", n: counts.active },
+              { status: "Overdue", n: counts.overdue },
+              { status: "Scheduled", n: counts.scheduled },
+              { status: "Completed", n: counts.completed },
+            ]}
+            xKey="status"
+            yKey="n"
+            color="#12679b"
+          />
+        </article>
+      </section>
       <div className="mt-3 flex gap-2 text-sm">
         {["all", "active", "scheduled", "overdue", "completed"].map((t) => (
           <button key={t} type="button" className={`rounded-md px-3 py-2 ${tab === t ? "bg-navy text-card" : "bg-card"}`} onClick={() => setTab(t)}>{t}</button>

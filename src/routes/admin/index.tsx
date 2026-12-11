@@ -3,7 +3,7 @@ import { useClientQuery } from "@/lib/use-client-query";
 import { Area, AreaChart, Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { dashboard } from "@/lib/pad/api";
 import { doualaLabel, fcfa } from "@/lib/pad/domain";
-import { tx, useLang, type Lang } from "@/components/pad/lang";
+import { DeskBars } from "@/components/pad/desk-bars";
 
 export const Route = createFileRoute("/admin/")({ component: Overview });
 
@@ -71,6 +71,19 @@ function Overview() {
               </ResponsiveContainer>
             </div>
           )}
+        </article>
+        <article>
+          <h2>{tx(lang, "Gate, so far", "Barrière, jusqu'ici")}</h2>
+          <DeskBars
+            color="#0a2844"
+            xKey="name"
+            yKey="n"
+            data={[
+              { name: tx(lang, "Entries", "Entrées"), n: data.entries },
+              { name: tx(lang, "Exits", "Sorties"), n: data.exits },
+              { name: tx(lang, "Denied", "Refusées"), n: data.denied },
+            ]}
+          />
         </article>
         <article className="pad-wide">
           <h2>{tx(lang, "Tickets by category", "Titres par catégorie")}</h2>

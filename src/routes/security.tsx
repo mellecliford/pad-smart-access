@@ -5,7 +5,8 @@ import { QrCode, Keyboard, LogIn, LogOut, Nfc, Phone } from "lucide-react";
 import { StaffFrame } from "@/components/pad/staff";
 import { tx, useLang } from "@/components/pad/lang";
 import { authorizeAccess, entryLog, reportIncident, staffPhoto, staffSearchByPhone, verifyTicket } from "@/lib/pad/api";
-import { cardKind, doualaLabel, fcfa, formatLength, formatMass, vehicleTypeLabel } from "@/lib/pad/domain";
+import { useQueryClient } from "@tanstack/react-query";
+import { DeskBars } from "@/components/pad/desk-bars";
 import { readNfcTag } from "@/lib/pad/nfc";
 
 // Loaded only when an agent opens the camera, so public pages stay light on 2G/3G.
@@ -50,6 +51,7 @@ export function Security() {
 
 function Desk() {
   const { lang } = useLang();
+  const queryClient = useQueryClient();
   const [mode, setMode] = useState<"home" | "scan" | "manual" | "phone" | "result" | "log">("home");
   const [manual, setManual] = useState("");
   const [result, setResult] = useState<Verified | null>(null);
@@ -85,6 +87,7 @@ function Desk() {
     });
     const word = deny ? (lang === "fr" ? "ENTRÉE REFUSÉE" : "ENTRY DENIED") : (labels.authorized?.[lang === "fr" ? 1 : 0] ?? "ENTRY RECORDED");
     setNote(res.ok ? (deny ? word : (lang === "fr" ? "ENTRÉE ENREGISTRÉE" : "ENTRY RECORDED")) : res.code);
+    if (res.ok) void queryClient.invalidateQueries({ queryKey: ["admin"] });
     if (!res.ok || deny) {
       setResult({ ...result, screen: deny ? "red" : res.screen, code: res.code });
     }
@@ -257,6 +260,14 @@ function Desk() {
         <div className="pad-log">
           <h2>{logKind === "exit" ? tx(lang, "Exit log", "Journal des sorties") : tx(lang, "Entry log", "Journal des entrées")}</h2>
           <p>{log.length === 0 ? tx(lang, "No movements recorded yet.", "Aucun mouvement enregistré.") : tx(lang, `${log.length} latest movements`, `${log.length} derniers mouvements`)}</p>
+          {log.length > 0 ? (
+            <DeskBars
+              color="#0a2844"
+              xKey="hour"
+              yKey="n"
+              data={hourCounts(log.map((row) => row.at))}
+            />
+          ) : null}
           <ol>
             {log.map((row, i) => (
               <li key={`${row.reference}-${row.at}-${i}`} className={row.result === "authorized" ? "is-ok" : "is-bad"}>
@@ -275,6 +286,15 @@ function Desk() {
       ) : null}
     </div>
   );
+}
+
+function hourCounts(stamps: string[]) {
+  const counts = new Map<string, number>();
+  for (const stamp of stamps) {
+    const hour = `${String(new Date(stamp).getHours()).padStart(2, "0")}:00`;
+    counts.set(hour, (counts.get(hour) ?? 0) + 1);
+  }
+  return [...counts.entries()].map(([hour, n]) => ({ hour, n }));
 }
 
 function Big({ icon: Icon, label, onClick, tone = "surface" }: { icon: typeof QrCode; label: string; onClick: () => void; tone?: "primary" | "surface" }) {
