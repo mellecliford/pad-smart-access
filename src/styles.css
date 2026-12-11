@@ -568,3 +568,48 @@
 @media (prefers-reduced-motion: reduce) {
   .pad-bio i { animation: none; }
 }
+
+/* Projection. Light sits on the stroke. One sheen, then it stops. */
+.pad-hero > div strong {
+  text-shadow: 0 0 22px rgba(126, 224, 255, 0.55);
+}
+.pad-hero,
+.pad-charts article {
+  box-shadow: 0 0 0 1px rgba(126, 224, 255, 0.12), 0 0 32px rgba(126, 224, 255, 0.06);
+}
+.pad-side a[data-status="active"] {
+  text-shadow: 0 0 12px rgba(126, 224, 255, 0.65);
+}
+.pad-tile.is-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: #7ee0ff;
+  background-image:
+    linear-gradient(#062028, #062028) left top / 14px 1px no-repeat,
+    linear-gradient(#062028, #062028) left top / 1px 14px no-repeat,
+    linear-gradient(#062028, #062028) right top / 14px 1px no-repeat,
+    linear-gradient(#062028, #062028) right top / 1px 14px no-repeat,
+    linear-gradient(#062028, #062028) left bottom / 14px 1px no-repeat,
+    linear-gradient(#062028, #062028) left bottom / 1px 14px no-repeat,
+    linear-gradient(#062028, #062028) right bottom / 14px 1px no-repeat,
+    linear-gradient(#062028, #062028) right bottom / 1px 14px no-repeat;
+  box-shadow: 0 0 28px rgba(126, 224, 255, 0.35);
+}
+.pad-tile.is-primary::after,
+.pad-flash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.42) 50%, transparent 62%);
+  transform: translateX(-130%);
+  animation: pad-emit 800ms ease 180ms 1 both;
+  pointer-events: none;
+}
+.pad-flash { position: relative; overflow: hidden; }
+@keyframes pad-emit {
+  to { transform: translateX(130%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pad-tile.is-primary::after,
+  .pad-flash::after { animation: none; opacity: 0; }
+}
