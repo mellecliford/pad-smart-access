@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useClientQuery } from "@/lib/use-client-query";
-import { Area, AreaChart, Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, Bar, BarChart, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { dashboard } from "@/lib/pad/api";
 import { doualaLabel, fcfa } from "@/lib/pad/domain";
 import { DeskBars } from "@/components/pad/desk-bars";
@@ -21,7 +21,7 @@ function Overview() {
   return (
     <div className="pad-dash">
       <header className={alert ? "pad-bio is-alert" : "pad-bio"}>
-        <p><i />{tx(lang, "PAD  /  ACCESS  /  ", "PAD  /  ACCÈS  /  ")}{alert ? tx(lang, "ALERT", "ALERTE") : "NOMINAL"}</p>
+        <p><i />{alert ? tx(lang, "Needs attention", "À surveiller") : tx(lang, "Operating normally", "Exploitation normale")}</p>
         <h1>{tx(lang, "Operations", "Exploitation")}</h1>
       </header>
       <section className="pad-hero">
@@ -29,9 +29,8 @@ function Overview() {
           <span>{tx(lang, "Collected", "Encaissé")}</span>
           <strong>{fcfa(data.accessSales)}</strong>
           <p>{tx(lang, "Today", "Aujourd'hui")} · {fcfa(data.todaySales)} · {data.activeTickets} {tx(lang, "active tickets", "titres actifs")}</p>
-          <FoilChip />
         </div>
-        <ul>
+        <ul className="pad-cluster">
           <li className="pad-board is-ocean"><span>{tx(lang, "Entries", "Entrées")}</span><strong>{data.entries}</strong></li>
           <li className="pad-board is-teal"><span>{tx(lang, "Exits", "Sorties")}</span><strong>{data.exits}</strong></li>
           <li className={data.denied > 0 ? "pad-board is-alert" : "pad-board"}><span>{tx(lang, "Denied", "Refusées")}</span><strong>{data.denied}</strong></li>
@@ -41,7 +40,6 @@ function Overview() {
       <section className="pad-charts">
         <article className="pad-board is-navy is-money">
           <h2>{tx(lang, "Collections, 7 days", "Encaissements, 7 jours")}</h2>
-          <FoilChip />
           {data.trend.length === 0 ? <Empty lang={lang} /> : (
             <div className="pad-chart">
               <ResponsiveContainer width="100%" height="100%">
@@ -71,6 +69,7 @@ function Overview() {
                     {data.methods.map((row, i) => <Cell key={row.method} fill={COLORS[i % COLORS.length]} />)}
                   </Pie>
                   <Tooltip />
+                  <Legend />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -135,16 +134,6 @@ function Overview() {
           )}
         </article>
       </section>
-    </div>
-  );
-}
-
-function FoilChip() {
-  return (
-    <div className="pad-foil" aria-hidden>
-      <div className="holo-rim" />
-      <div className="holo-sheet" />
-      <div className="holo-kine" />
     </div>
   );
 }

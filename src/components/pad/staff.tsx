@@ -1,5 +1,10 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
+import {
+  Activity, AlertTriangle, Building2, CreditCard, Eye, LayoutDashboard, LifeBuoy,
+  MapPin, PanelLeft, PenLine, Receipt, ScrollText, Store, Ticket, Truck, Undo2, Users, Wallet,
+  type LucideIcon,
+} from "lucide-react";
 import { QueryDevtools } from "@/components/pad/query-devtools";
 import { tx, useLang } from "@/components/pad/lang";
 import { can } from "@/lib/pad/domain";
@@ -11,26 +16,26 @@ import type { StaffGate } from "@/lib/pad/staff-session";
 
 type Access = Awaited<ReturnType<typeof myAccess>>;
 
-const nav = [
-  { to: "/admin", perm: "dashboard", en: "Overview", fr: "Tableau de bord" },
-  { to: "/admin/tickets", perm: "tickets", en: "Tickets", fr: "Titres" },
-  { to: "/admin/tariffs", perm: "tariffs", en: "Tariffs", fr: "Tarifs" },
-  { to: "/admin/parking", perm: "parking", en: "Parking", fr: "Stationnement" },
-  { to: "/admin/finance", perm: "finance", en: "Finance", fr: "Finance" },
-  { to: "/admin/payments", perm: "payments", en: "Payments", fr: "Paiements" },
-  { to: "/admin/refunds", perm: "refunds", en: "Refunds", fr: "Remboursements" },
-  { to: "/admin/companies", perm: "companies", en: "Companies", fr: "Sociétés" },
-  { to: "/admin/checkpoints", perm: "checkpoints", en: "Checkpoints", fr: "Postes" },
-  { to: "/checkpoint", perm: "security", en: "Checkpoint", fr: "Poste" },
-  { to: "/supervisor", perm: "supervisor", en: "Supervision", fr: "Supervision" },
-  { to: "/counter", perm: "counter", en: "Counter", fr: "Guichet" },
-  { to: "/company", perm: "company", en: "Company", fr: "Société" },
-  { to: "/admin/support", perm: "support", en: "Support", fr: "Assistance" },
-  { to: "/admin/incidents", perm: "incidents", en: "Incidents", fr: "Incidents" },
-  { to: "/admin/staff", perm: "staff", en: "Staff", fr: "Personnel" },
-  { to: "/admin/signature", perm: "settings", en: "Card signature", fr: "Signature carte" },
-  { to: "/admin/audit", perm: "audit", en: "Audit", fr: "Audit" },
-  { to: "/admin/health", perm: "health", en: "Health", fr: "Santé" },
+const nav: { to: string; perm: string; en: string; fr: string; icon: LucideIcon }[] = [
+  { to: "/admin", perm: "dashboard", en: "Overview", fr: "Tableau de bord", icon: LayoutDashboard },
+  { to: "/admin/tickets", perm: "tickets", en: "Tickets", fr: "Titres", icon: Ticket },
+  { to: "/admin/tariffs", perm: "tariffs", en: "Tariffs", fr: "Tarifs", icon: Receipt },
+  { to: "/admin/parking", perm: "parking", en: "Parking", fr: "Stationnement", icon: Truck },
+  { to: "/admin/finance", perm: "finance", en: "Finance", fr: "Finance", icon: Wallet },
+  { to: "/admin/payments", perm: "payments", en: "Payments", fr: "Paiements", icon: CreditCard },
+  { to: "/admin/refunds", perm: "refunds", en: "Refunds", fr: "Remboursements", icon: Undo2 },
+  { to: "/admin/companies", perm: "companies", en: "Companies", fr: "Sociétés", icon: Building2 },
+  { to: "/admin/checkpoints", perm: "checkpoints", en: "Checkpoints", fr: "Postes", icon: MapPin },
+  { to: "/checkpoint", perm: "security", en: "Checkpoint", fr: "Poste", icon: MapPin },
+  { to: "/supervisor", perm: "supervisor", en: "Supervision", fr: "Supervision", icon: Eye },
+  { to: "/counter", perm: "counter", en: "Counter", fr: "Guichet", icon: Store },
+  { to: "/company", perm: "company", en: "Company", fr: "Société", icon: Building2 },
+  { to: "/admin/support", perm: "support", en: "Support", fr: "Assistance", icon: LifeBuoy },
+  { to: "/admin/incidents", perm: "incidents", en: "Incidents", fr: "Incidents", icon: AlertTriangle },
+  { to: "/admin/staff", perm: "staff", en: "Staff", fr: "Personnel", icon: Users },
+  { to: "/admin/signature", perm: "settings", en: "Card signature", fr: "Signature carte", icon: PenLine },
+  { to: "/admin/audit", perm: "audit", en: "Audit", fr: "Audit", icon: ScrollText },
+  { to: "/admin/health", perm: "health", en: "Health", fr: "Santé", icon: Activity },
 ];
 
 const groups = [
@@ -50,6 +55,7 @@ export function StaffFrame({ perm, children }: { perm: string; children: ReactNo
   const [access, setAccess] = useState<Access | null>(ssrGate?.access ?? null);
   const [error, setError] = useState("");
   const [timedOut, setTimedOut] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const reload = () => {
     myAccess().then(setAccess).catch((e: Error) => setError(e.message));
   };
@@ -107,7 +113,7 @@ export function StaffFrame({ perm, children }: { perm: string; children: ReactNo
     );
   }
   return (
-    <div className="pad-admin">
+    <div className={collapsed ? "pad-admin is-collapsed" : "pad-admin"}>
       <aside className="pad-side">
         <div className="pad-brand">
           <img src="/brand/pad-logo.png" alt="" />
@@ -116,6 +122,9 @@ export function StaffFrame({ perm, children }: { perm: string; children: ReactNo
             <strong>{access.profile.fullName}</strong>
             <span>{access.profile.role.replaceAll("_", " ")}</span>
           </div>
+          <button type="button" className="pad-collapse" aria-expanded={!collapsed} aria-label={tx(lang, "Collapse menu", "Réduire le menu")} onClick={() => setCollapsed((v) => !v)}>
+            <PanelLeft size={16} strokeWidth={1.75} />
+          </button>
         </div>
         <nav>
           {groups.map((group) => {
@@ -126,11 +135,15 @@ export function StaffFrame({ perm, children }: { perm: string; children: ReactNo
             return (
               <div key={group.en}>
                 <p className="pad-group">{tx(lang, group.en, group.fr)}</p>
-                {items.map((n) => (
-                  <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/admin" }}>
-                    {tx(lang, n.en, n.fr)}
-                  </Link>
-                ))}
+                {items.map((n) => {
+                  const Icon = n.icon;
+                  return (
+                    <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/admin" }}>
+                      <Icon size={16} strokeWidth={1.75} />
+                      <span>{tx(lang, n.en, n.fr)}</span>
+                    </Link>
+                  );
+                })}
               </div>
             );
           })}

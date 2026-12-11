@@ -814,3 +814,143 @@
 .pad-foil .holo-kine { opacity: 0.8; mix-blend-mode: overlay; }
 .pad-dash .is-money .pad-foil { top: 12px; width: 36px; height: 36px; }
 .pad-dash .pad-board.is-gold { padding-right: 84px; }
+
+/* Enterprise desk. One radius, one shadow, quiet glass. Decoration yields. */
+.pad-admin {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: var(--color-ink);
+  background:
+    radial-gradient(900px 420px at 0% 0%, rgba(18, 103, 155, 0.08), transparent 60%),
+    #f3f6f8;
+}
+.pad-admin h1, .pad-admin h2, .pad-admin strong { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-weight: 600; }
+.pad-side {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--color-ink);
+  border-right: 1px solid rgba(10, 40, 68, 0.08);
+  box-shadow: none;
+  backdrop-filter: blur(16px);
+}
+.pad-brand p { color: var(--color-ocean); }
+.pad-brand strong { color: var(--color-navy); font-size: 14px; }
+.pad-brand span { color: var(--color-muted); }
+.pad-brand { align-items: flex-start; }
+.pad-collapse {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(10, 40, 68, 0.1);
+  border-radius: 8px;
+  background: white;
+  color: var(--color-navy);
+}
+.pad-group { color: var(--color-muted); }
+.pad-side a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  color: var(--color-ink);
+  border-left: 0;
+}
+.pad-side a:hover { background: rgba(18, 103, 155, 0.06); color: var(--color-navy); transform: none; }
+.pad-side a[data-status="active"] {
+  color: var(--color-navy);
+  background: rgba(18, 103, 155, 0.1);
+  box-shadow: inset 2px 0 0 var(--color-ocean);
+  text-shadow: none;
+}
+.pad-user, .pad-user span, .pad-user button { color: var(--color-muted); }
+.pad-top, .pad-top strong { background: transparent; border: 0; box-shadow: none; color: var(--color-navy); backdrop-filter: none; }
+.pad-top p { color: var(--color-muted); }
+.pad-stage h1, .pad-dash h1, .pad-stage .text-navy { color: var(--color-navy); }
+.pad-bio p { color: var(--color-muted); letter-spacing: 0.04em; text-transform: none; font-size: 13px; }
+.pad-bio.is-alert p { color: var(--color-danger); }
+.pad-bio i { background: var(--color-success); box-shadow: none; }
+.pad-dash .pad-hero,
+.pad-hero,
+.pad-charts article,
+.pad-kpis article,
+.pad-tile,
+.pad-log li,
+.pad-stage form,
+.pad-dash .pad-board,
+.pad-dash .pad-board.is-gold,
+.pad-hero li.pad-board,
+.pad-hero li.pad-board.is-ocean,
+.pad-hero li.pad-board.is-teal,
+.pad-hero li.pad-board.is-alert,
+.pad-dash .pad-charts article.pad-board,
+.pad-dash .pad-charts article.is-navy,
+.pad-dash .pad-charts article.is-round,
+.pad-dash .pad-charts article.is-teal,
+.pad-dash .pad-charts article.is-money,
+.pad-dash .pad-charts article.is-ledger {
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 1px 2px rgba(10, 40, 68, 0.04), 0 12px 28px rgba(10, 40, 68, 0.05) !important;
+  backdrop-filter: blur(14px) saturate(1.2);
+  color: var(--color-navy);
+}
+.pad-dash .pad-hero {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 0;
+}
+.pad-dash .pad-board.is-gold strong,
+.pad-hero > div strong,
+.pad-hero li strong,
+.pad-hero li.pad-board.is-ocean strong,
+.pad-hero li.pad-board.is-teal strong { color: var(--color-navy) !important; text-shadow: none; }
+.pad-hero li.is-alert strong, .pad-hero li.pad-board.is-alert strong { color: var(--color-danger) !important; }
+.pad-cluster {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.pad-dash .pad-board::before,
+.pad-cluster::before,
+.pad-tile.is-primary::before,
+.pad-dash .pad-board.is-gold::after,
+.pad-kpis article::before { content: none !important; display: none !important; }
+.pad-tile.is-primary, .pad-actions .pad-tile.is-primary {
+  background: var(--color-navy) !important;
+  color: white !important;
+  border-color: transparent !important;
+}
+.pad-stage .overflow-x-auto, .pad-stage table {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.pad-stage thead th { background: transparent; color: var(--color-muted); }
+.pad-stage tbody tr:hover { background: rgba(18, 103, 155, 0.04); }
+.pad-pill.is-ok { background: #e7f6ef; color: #0f6b45; }
+.pad-pill.is-bad { background: #fde8e8; color: #9f1239; }
+.pad-charts h2 { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--color-navy); }
+@media (min-width: 960px) {
+  .pad-admin.is-collapsed { grid-template-columns: 76px 1fr; }
+  .pad-admin.is-collapsed .pad-side a span,
+  .pad-admin.is-collapsed .pad-group,
+  .pad-admin.is-collapsed .pad-brand div,
+  .pad-admin.is-collapsed .pad-user,
+  .pad-admin.is-collapsed .pad-brand p { display: none; }
+  .pad-admin.is-collapsed .pad-side a { justify-content: center; }
+  .pad-admin.is-collapsed .pad-brand { justify-content: center; }
+}
+@media (max-width: 959px) {
+  .pad-collapse { display: none; }
+}
