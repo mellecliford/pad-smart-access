@@ -1278,6 +1278,19 @@ async function dashboard(actorId: any) {
 			n: num(r.n)
 		})),
 		note: "",
+		movements: (await sql`
+      select a.created_at, a.kind, a.result, t.reference, t.holder_name, coalesce(c.name_en, '') as gate
+      from access_events a
+      join tickets t on t.id = a.ticket_id
+      left join checkpoints c on c.id = a.checkpoint_id
+      order by a.created_at desc limit 8`).map((r) => ({
+			at: iso(r.created_at),
+			kind: String(r.kind),
+			result: String(r.result),
+			reference: String(r.reference),
+			holder: String(r.holder_name),
+			gate: String(r.gate)
+		})),
 	};
 }
 async function listTickets(actorId: any, q: any) {
@@ -1703,18 +1716,44 @@ async function listIncidents(actorId: any) {
 		createdAt: iso(r.created_at)
 	}));
 }
-async function entryLog(actorId: any) {
-	await requireStaff(actorId, "security");
-	return (await (await getSql())`
-    select a.kind, a.result, a.created_at, t.reference, t.holder_name
-    from access_events a join tickets t on t.id = a.ticket_id
-    where a.agent_id = ${actorId}
-    order by a.created_at desc limit 40`).map((r) => ({
+async function entryLog(actorId: any, kind: any = null) {
+	const access = await requireStaff(actorId, "security");
+	const role = String(access.profile?.role ?? "");
+	const wide = role === "super_admin" || role === "system_admin" || role === "security_supervisor";
+	const only = kind === "entry" || kind === "exit" ? String(kind) : "";
+	const sql = await getSql();
+	const rows = only
+		? await sql`
+      select a.kind, a.result, a.identity_result, a.vehicle_result, a.created_at,
+             t.reference, t.holder_name, t.vehicle_plate,
+             coalesce(c.name_en, '') as gate, coalesce(s.full_name, '') as agent
+      from access_events a
+      join tickets t on t.id = a.ticket_id
+      left join checkpoints c on c.id = a.checkpoint_id
+      left join staff_profiles s on s.user_id = a.agent_id
+      where a.kind = ${only} and (${wide} or a.agent_id = ${actorId})
+      order by a.created_at desc limit 80`
+		: await sql`
+      select a.kind, a.result, a.identity_result, a.vehicle_result, a.created_at,
+             t.reference, t.holder_name, t.vehicle_plate,
+             coalesce(c.name_en, '') as gate, coalesce(s.full_name, '') as agent
+      from access_events a
+      join tickets t on t.id = a.ticket_id
+      left join checkpoints c on c.id = a.checkpoint_id
+      left join staff_profiles s on s.user_id = a.agent_id
+      where ${wide} or a.agent_id = ${actorId}
+      order by a.created_at desc limit 80`;
+	return rows.map((r) => ({
 		kind: String(r.kind),
 		result: String(r.result),
+		identity: r.identity_result == null ? "" : String(r.identity_result),
+		vehicle: r.vehicle_result == null ? "" : String(r.vehicle_result),
 		at: iso(r.created_at),
 		reference: String(r.reference),
-		holder: String(r.holder_name)
+		holder: String(r.holder_name),
+		plate: r.vehicle_plate == null ? "" : String(r.vehicle_plate),
+		gate: String(r.gate),
+		agent: String(r.agent)
 	}));
 }
 async function supervision(actorId: any) {
@@ -1722,11 +1761,13 @@ async function supervision(actorId: any) {
 	const sql = await getSql();
 	const checkpoints = await sql`select * from checkpoints order by sort, code`;
 	const recent = await sql`
-    select a.created_at, a.result, a.kind, t.reference, t.holder_name, c.code
+    select a.created_at, a.result, a.kind, t.reference, t.holder_name, t.vehicle_plate,
+           coalesce(c.name_en, '') as gate, coalesce(s.full_name, '') as agent
     from access_events a
     join tickets t on t.id = a.ticket_id
     left join checkpoints c on c.id = a.checkpoint_id
-    order by a.created_at desc limit 12`;
+    left join staff_profiles s on s.user_id = a.agent_id
+    order by a.created_at desc limit 40`;
 	const agents = await sql`select full_name, checkpoint_id, active, role from staff_profiles where role in ('security_agent','security_supervisor')`;
 	return {
 		checkpoints: checkpoints.map((c) => ({
@@ -1744,7 +1785,9 @@ async function supervision(actorId: any) {
 			kind: String(r.kind),
 			reference: String(r.reference),
 			holder: String(r.holder_name),
-			checkpoint: r.code == null ? "" : String(r.code)
+			plate: r.vehicle_plate == null ? "" : String(r.vehicle_plate),
+			checkpoint: String(r.gate),
+			agent: String(r.agent)
 		})),
 		agents: agents.map((a) => ({
 			name: String(a.full_name),

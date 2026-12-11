@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Area, AreaChart, Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { dashboard } from "@/lib/pad/api";
-import { fcfa } from "@/lib/pad/domain";
+import { doualaLabel, fcfa } from "@/lib/pad/domain";
 import { tx, useLang, type Lang } from "@/components/pad/lang";
 
 export const Route = createFileRoute("/admin/")({ component: Overview });
@@ -89,6 +89,37 @@ function Overview() {
                   <Bar dataKey="n" radius={[8, 8, 0, 0]} fill="#087e80" />
                 </BarChart>
               </ResponsiveContainer>
+            </div>
+          )}
+        </article>
+      </section>
+      <section className="pad-charts">
+        <article className="pad-wide">
+          <h2>{tx(lang, "Latest movements", "Derniers mouvements")}</h2>
+          {data.movements.length === 0 ? <Empty lang={lang} /> : (
+            <div className="overflow-x-auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>{tx(lang, "When", "Quand")}</th>
+                    <th>{tx(lang, "Person", "Personne")}</th>
+                    <th>{tx(lang, "Kind", "Type")}</th>
+                    <th>{tx(lang, "Result", "Résultat")}</th>
+                    <th>{tx(lang, "Gate", "Poste")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.movements.map((row, i) => (
+                    <tr key={`${row.reference}-${row.at}-${i}`}>
+                      <td>{doualaLabel(row.at)}</td>
+                      <td>{row.holder}<br /><span className="font-mono text-xs">{row.reference}</span></td>
+                      <td>{row.kind === "exit" ? tx(lang, "Exit", "Sortie") : tx(lang, "Entry", "Entrée")}</td>
+                      <td>{row.result === "authorized" ? tx(lang, "Authorised", "Autorisé") : row.result}</td>
+                      <td>{row.gate || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
         </article>

@@ -59,7 +59,13 @@ function Desk() {
   const [inspected, setInspected] = useState(false);
   const [offline, setOffline] = useState(false);
   const [note, setNote] = useState("");
+  const [logKind, setLogKind] = useState<"entry" | "exit">("entry");
   const [log, setLog] = useState<Awaited<ReturnType<typeof entryLog>>>([]);
+  async function openLog(kind: "entry" | "exit") {
+    setLogKind(kind);
+    setLog(await entryLog({ data: { kind } }));
+    setMode("log");
+  }
   const [phoneQuery, setPhoneQuery] = useState("");
   const [phoneHits, setPhoneHits] = useState<Awaited<ReturnType<typeof staffSearchByPhone>> | null>(null);
   const [phoneBusy, setPhoneBusy] = useState(false);
@@ -104,8 +110,8 @@ function Desk() {
             }} />
             <Big icon={Keyboard} label={tx(lang, "Manual check", "Vérification manuelle")} onClick={() => setMode("manual")} />
             <Big icon={Phone} label={tx(lang, "Search by phone", "Recherche par téléphone")} onClick={() => setMode("phone")} />
-            <Big icon={LogIn} label={tx(lang, "Entry log", "Entrées")} onClick={async () => { setLog(await entryLog()); setMode("log"); }} />
-            <Big icon={LogOut} label={tx(lang, "Exit log", "Sorties")} onClick={async () => { setLog(await entryLog()); setMode("log"); }} />
+            <Big icon={LogIn} label={tx(lang, "Entry log", "Journal des entrées")} onClick={() => openLog("entry")} />
+            <Big icon={LogOut} label={tx(lang, "Exit log", "Journal des sorties")} onClick={() => openLog("exit")} />
           </div>
           <label className="mt-4 flex items-center gap-2 text-sm">
             <input type="checkbox" checked={offline} onChange={(e) => setOffline(e.target.checked)} />
@@ -247,14 +253,22 @@ function Desk() {
         </div>
       ) : null}
       {mode === "log" ? (
-        <div>
-          <ul className="space-y-2 text-sm">
+        <div className="pad-log">
+          <h2>{logKind === "exit" ? tx(lang, "Exit log", "Journal des sorties") : tx(lang, "Entry log", "Journal des entrées")}</h2>
+          <p>{log.length === 0 ? tx(lang, "No movements recorded yet.", "Aucun mouvement enregistré.") : tx(lang, `${log.length} latest movements`, `${log.length} derniers mouvements`)}</p>
+          <ol>
             {log.map((row, i) => (
-              <li key={`${row.reference}-${i}`} className="rounded-md bg-card p-3">
-                <span className="font-semibold">{row.kind}</span> · {row.result}<br />{row.reference} · {row.holder}<br />{doualaLabel(row.at)}
+              <li key={`${row.reference}-${row.at}-${i}`} className={row.result === "authorized" ? "is-ok" : "is-bad"}>
+                <div>
+                  <time>{doualaLabel(row.at)}</time>
+                  <span>{row.result === "authorized" ? tx(lang, "Authorised", "Autorisé") : row.result}</span>
+                </div>
+                <strong>{row.holder}</strong>
+                <p className="font-mono">{row.reference}{row.plate ? ` · ${row.plate}` : ""}</p>
+                <p>{[row.gate, row.agent].filter(Boolean).join(" · ") || tx(lang, "Gate not recorded", "Poste non enregistré")}</p>
               </li>
             ))}
-          </ul>
+          </ol>
           <button type="button" className="mt-3 w-full rounded-md border border-line py-3" onClick={() => setMode("home")}>{tx(lang, "Back", "Retour")}</button>
         </div>
       ) : null}

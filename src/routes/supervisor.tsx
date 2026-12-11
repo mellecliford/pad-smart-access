@@ -30,12 +30,34 @@ function Page() {
           </ul>
         </section>
         <section>
-          <h2 className="font-display text-xl text-navy">{tx(lang, "Recent access", "Accès récents")}</h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            {data?.recent.length ? data.recent.map((r, i) => (
-              <li key={i} className="rounded-card border border-line bg-card p-3">{doualaLabel(r.at)} · {r.reference} · {r.holder} · {r.result}</li>
-            )) : <li className="text-muted">{tx(lang, "No access events yet.", "Aucun événement pour le moment.")}</li>}
-          </ul>
+          <h2 className="font-display text-xl text-navy">{tx(lang, "Movement log", "Journal des mouvements")}</h2>
+          <div className="mt-3 overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>{tx(lang, "When", "Quand")}</th>
+                  <th>{tx(lang, "Person", "Personne")}</th>
+                  <th>{tx(lang, "Kind", "Type")}</th>
+                  <th>{tx(lang, "Result", "Résultat")}</th>
+                  <th>{tx(lang, "Gate", "Poste")}</th>
+                  <th>{tx(lang, "Agent", "Agent")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data?.recent.map((r, i) => (
+                  <tr key={`${r.reference}-${r.at}-${i}`}>
+                    <td>{doualaLabel(r.at)}</td>
+                    <td>{r.holder}<br /><span className="font-mono text-xs">{r.reference}{r.plate ? ` · ${r.plate}` : ""}</span></td>
+                    <td>{r.kind === "exit" ? tx(lang, "Exit", "Sortie") : tx(lang, "Entry", "Entrée")}</td>
+                    <td>{r.result === "authorized" ? tx(lang, "Authorised", "Autorisé") : r.result}</td>
+                    <td>{r.checkpoint || "—"}</td>
+                    <td>{r.agent || "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {data && data.recent.length === 0 ? <p className="p-4 text-sm text-muted">{tx(lang, "No movements yet.", "Aucun mouvement.")}</p> : null}
+          </div>
         </section>
       </div>
     </StaffFrame>

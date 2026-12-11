@@ -249,7 +249,11 @@ export const reportIncident = createServerFn({ method: "POST" })
 
 export const entryLog = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
-  .handler(async ({ context }) => (await store()).entryLog(context.userId));
+  .validator((raw: unknown) => {
+    const kind = raw && typeof raw === "object" && raw !== null && "kind" in raw ? (raw as { kind?: unknown }).kind : undefined;
+    return { kind: kind === "entry" || kind === "exit" ? kind : null };
+  })
+  .handler(async ({ data, context }) => (await store()).entryLog(context.userId, data.kind));
 
 export const supervision = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
