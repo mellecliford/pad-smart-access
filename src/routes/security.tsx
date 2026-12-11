@@ -94,7 +94,7 @@ function Desk() {
   const title = result ? (labels[result.code]?.[lang === "fr" ? 1 : 0] ?? result.code) : "";
 
   return (
-    <div className="mx-auto max-w-md p-4">
+    <div className="pad-gate">
       {mode === "home" ? (
         <>
           <h1 className="font-display text-2xl font-bold text-navy">{tx(lang, "Security agent", "Agent de sécurité")}</h1>
@@ -235,12 +235,14 @@ function Desk() {
               {result.ticket.vehiclePlate ? (
                 <input className="w-full rounded-md border border-line px-3 py-3" placeholder={tx(lang, "Plate, only if it does not match", "Plaque, seulement si elle ne correspond pas")} value={plate} onChange={(e) => setPlate(e.target.value)} />
               ) : null}
-              <button type="button" className="w-full rounded-md bg-success py-3 font-semibold text-card" onClick={() => decide(result.code === "eligible_exit" ? "exit" : "entry", false)}>
-                {result.code === "eligible_exit" ? tx(lang, "Authorise exit", "Autoriser la sortie") : tx(lang, "Authorise entry", "Autoriser l'entrée")}
-              </button>
-              <button type="button" className="w-full rounded-md bg-danger py-3 font-semibold text-card" onClick={() => decide(result.code === "eligible_exit" ? "exit" : "entry", true)}>
-                {result.code === "eligible_exit" ? tx(lang, "Deny exit", "Refuser la sortie") : tx(lang, "Deny entry", "Refuser l'entrée")}
-              </button>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <button type="button" className="rounded-md bg-success py-3 font-semibold text-card" onClick={() => decide(result.code === "eligible_exit" ? "exit" : "entry", false)}>
+                  {result.code === "eligible_exit" ? tx(lang, "Authorise exit", "Autoriser la sortie") : tx(lang, "Authorise entry", "Autoriser l'entrée")}
+                </button>
+                <button type="button" className="rounded-md bg-danger py-3 font-semibold text-card" onClick={() => decide(result.code === "eligible_exit" ? "exit" : "entry", true)}>
+                  {result.code === "eligible_exit" ? tx(lang, "Deny exit", "Refuser la sortie") : tx(lang, "Deny entry", "Refuser l'entrée")}
+                </button>
+              </div>
             </div>
           ) : (
             <button type="button" className="w-full rounded-md border border-line py-3" onClick={() => reportIncident({ data: { summary: result.code, ticketRef: result.ticket?.reference } })}>
@@ -277,11 +279,7 @@ function Desk() {
 
 function Big({ icon: Icon, label, onClick, tone = "surface" }: { icon: typeof QrCode; label: string; onClick: () => void; tone?: "primary" | "surface" }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`flex min-h-28 flex-col items-start justify-between rounded-card p-4 text-left font-semibold ${tone === "primary" ? "bg-teal text-card" : "border border-line bg-card text-navy"}`}
-    >
+    <button type="button" onClick={onClick} className={tone === "primary" ? "pad-tile is-primary" : "pad-tile"}>
       <Icon />
       {label}
     </button>

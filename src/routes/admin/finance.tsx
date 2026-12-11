@@ -14,10 +14,10 @@ function Finance() {
   return (
     <div className="p-4">
       <h1 className="font-display text-2xl font-bold text-navy">Finance and reconciliation</h1>
-      <p className="text-sm text-muted">Only payments made in Live mode are real mobile-money collections through Smobilpay. Simulated and Sandbox payments are listed for traceability and are excluded from settlement.</p>
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        <article className="rounded-card border border-line bg-card p-4 shadow-quiet"><p className="text-xs text-muted">Live collections (confirmed)</p><p className="text-xl font-medium tabular-nums text-navy">{fcfa(live)}</p></article>
-        <article className="rounded-card border border-line bg-card p-4 shadow-quiet"><p className="text-xs text-muted">Simulated / sandbox (not money)</p><p className="text-xl font-medium tabular-nums text-muted">{fcfa(test)}</p></article>
+      <p className="text-sm text-muted">Confirmed collections, and the payments still waiting to be matched.</p>
+      <div className="pad-kpis">
+        <article><span>Confirmed</span><strong>{fcfa(live)}</strong></article>
+        <article><span>Other recorded payments</span><strong>{fcfa(test)}</strong></article>
       </div>
       {error ? <p className="text-danger">{error}</p> : null}
       <div className="mt-4 overflow-x-auto">

@@ -52,7 +52,7 @@ function StaffPage() {
         <input className="rounded-md border border-line px-3 py-3" placeholder="Full name" value={fullName} onChange={(e) => setName(e.target.value)} />
         <input className="rounded-md border border-line px-3 py-3" type="password" autoComplete="new-password" placeholder="Password for a new account (leave blank if they already have one)" value={password} onChange={(e) => setPassword(e.target.value)} />
         <select className="rounded-md border border-line px-3 py-3" value={role} onChange={(e) => setRole(e.target.value)}>
-          {ROLES.map((r) => <option key={r}>{r}</option>)}
+          {ROLES.map((r) => <option key={r} value={r}>{r.replaceAll("_", " ")}</option>)}
         </select>
         <select className="rounded-md border border-line px-3 py-3" value={checkpointId} onChange={(e) => setCheckpoint(e.target.value)}>
           {checkpoints.map((c) => <option key={c.id} value={c.id}>{c.nameEn}</option>)}
@@ -61,19 +61,29 @@ function StaffPage() {
         <button className="rounded-md bg-navy py-3 font-semibold text-card" type="submit">Add staff</button>
       </form>
       <input className="mt-3 rounded-md border border-line px-3 py-3" placeholder="MFA to revoke sessions" value={code} onChange={(e) => setCode(e.target.value)} />
-      <ul className="mt-3 space-y-2 text-sm">
-        {rows.map((r) => (
-          <li key={r.userId} className="rounded-md bg-card p-3">
-            {r.fullName} · {r.email} · {r.role} · {r.active ? "active" : "inactive"}
-            <button type="button" className="ml-2 text-danger" onClick={async () => {
-              const up = await stepUp({ data: { code } });
-              if (!up.ok) { setError(up.error); return; }
-              await revokeSessions({ data: { userId: r.userId } });
-              setError("Sessions revoked");
-            }}>Revoke sessions</button>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-4 overflow-x-auto">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.userId}>
+                <td>{r.fullName}</td>
+                <td>{r.email}</td>
+                <td className="capitalize">{r.role.replaceAll("_", " ")}</td>
+                <td>{r.active ? "Active" : "Inactive"}{r.mfaConfirmed ? "" : " · MFA pending"}</td>
+                <td>
+                  <button type="button" className="text-danger" onClick={async () => {
+                    const up = await stepUp({ data: { code } });
+                    if (!up.ok) { setError(up.error); return; }
+                    await revokeSessions({ data: { userId: r.userId } });
+                    setError("Sessions revoked");
+                  }}>Revoke sessions</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

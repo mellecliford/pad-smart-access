@@ -11,8 +11,8 @@ type Settings = Awaited<ReturnType<typeof paymentSettings>>;
 const MODE_INFO: Record<Mode, { en: string; fr: string; tone: string; descEn: string; descFr: string }> = {
   simulation: {
     en: "Simulated", fr: "Simulé", tone: "border-warning bg-warning/10 text-warning",
-    descEn: "No provider call. For development and training. Tickets are watermarked SIMULATED.",
-    descFr: "Aucun appel au fournisseur. Pour le développement et la formation. Titres marqués SIMULÉ.",
+    descEn: "Training desk. No provider is called.",
+    descFr: "Poste d'entraînement. Aucun fournisseur n'est appelé.",
   },
   api_test: {
     en: "Sandbox", fr: "Sandbox", tone: "border-ocean bg-ocean/10 text-ocean",
@@ -51,7 +51,7 @@ function Payments() {
         </div>
         <div className="flex gap-2">
           <Link to="/admin/payments/settings" className="rounded-md bg-navy px-3 py-2 text-sm font-semibold text-card">{tx(lang, "Smobilpay API keys", "Clés API Smobilpay")}</Link>
-          <Link to="/admin/payments/simulation" className="rounded-md border border-navy px-3 py-2 text-sm font-semibold text-navy">{tx(lang, "Simulated provider", "Fournisseur simulé")}</Link>
+          <Link to="/admin/payments/simulation" className="rounded-md border border-navy px-3 py-2 text-sm font-semibold text-navy">{tx(lang, "Training outcomes", "Résultats d'entraînement")}</Link>
         </div>
       </div>
       <div className="mt-4 grid gap-3 md:grid-cols-3" data-testid="mode-cards">
