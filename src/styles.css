@@ -792,3 +792,25 @@
   .pad-tile.is-primary::before,
   .pad-dash .pad-board.is-gold::after { animation: none; }
 }
+
+/* Foil stamp: metal, grating, then the hot-stamped rim. */
+.pad-foil {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+.pad-foil .holo-rim,
+.pad-foil .holo-sheet,
+.pad-foil .holo-kine { position: absolute; inset: 0; }
+.pad-foil .holo-sheet,
+.pad-foil .holo-kine { inset: 5px; border-radius: 50%; }
+.pad-foil .holo-kine { opacity: 0.8; mix-blend-mode: overlay; }
+.pad-dash .is-money .pad-foil { top: 12px; width: 36px; height: 36px; }
+.pad-dash .pad-board.is-gold { padding-right: 84px; }

@@ -29,6 +29,7 @@ function Overview() {
           <span>{tx(lang, "Collected", "Encaissé")}</span>
           <strong>{fcfa(data.accessSales)}</strong>
           <p>{tx(lang, "Today", "Aujourd'hui")} · {fcfa(data.todaySales)} · {data.activeTickets} {tx(lang, "active tickets", "titres actifs")}</p>
+          <FoilChip />
         </div>
         <ul>
           <li className="pad-board is-ocean"><span>{tx(lang, "Entries", "Entrées")}</span><strong>{data.entries}</strong></li>
@@ -40,6 +41,7 @@ function Overview() {
       <section className="pad-charts">
         <article className="pad-board is-navy is-money">
           <h2>{tx(lang, "Collections, 7 days", "Encaissements, 7 jours")}</h2>
+          <FoilChip />
           {data.trend.length === 0 ? <Empty lang={lang} /> : (
             <div className="pad-chart">
               <ResponsiveContainer width="100%" height="100%">
@@ -133,6 +135,16 @@ function Overview() {
           )}
         </article>
       </section>
+    </div>
+  );
+}
+
+function FoilChip() {
+  return (
+    <div className="pad-foil" aria-hidden>
+      <div className="holo-rim" />
+      <div className="holo-sheet" />
+      <div className="holo-kine" />
     </div>
   );
 }
