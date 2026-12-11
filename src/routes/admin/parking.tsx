@@ -46,7 +46,6 @@ function Parking() {
             ]}
             xKey="status"
             yKey="n"
-            color="#12679b"
           />
         </article>
       </section>

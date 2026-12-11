@@ -262,7 +262,6 @@ function Desk() {
           <p>{log.length === 0 ? tx(lang, "No movements recorded yet.", "Aucun mouvement enregistré.") : tx(lang, `${log.length} latest movements`, `${log.length} derniers mouvements`)}</p>
           {log.length > 0 ? (
             <DeskBars
-              color="#0a2844"
               xKey="hour"
               yKey="n"
               data={hourCounts(log.map((row) => row.at))}
