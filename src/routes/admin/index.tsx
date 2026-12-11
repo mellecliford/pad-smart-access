@@ -25,6 +25,7 @@ function Overview() {
     [tx(lang, "Exits", "Sorties"), String(data.exits)],
     [tx(lang, "Pending", "En attente"), String(data.pending)],
     [tx(lang, "Open incidents", "Incidents ouverts"), String(data.incidents)],
+    [tx(lang, "Denied", "Refusées"), String(data.denied)],
   ];
   return (
     <div className="pad-dash">

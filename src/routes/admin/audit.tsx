@@ -11,9 +11,22 @@ function Audit() {
   return (
     <div className="p-4">
       <h1 className="font-display text-2xl font-bold text-navy">Audit log</h1>
-      <ul className="mt-3 space-y-2 text-sm">
-        {rows.map((r) => <li key={r.id} className="rounded-md bg-card p-3">{doualaLabel(r.at)} · {r.action} · {r.outcome} · {r.recordRef}</li>)}
-      </ul>
+      <div className="mt-3 overflow-x-auto">
+        <table>
+          <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Result</th><th>Record</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.id}>
+                <td>{doualaLabel(r.at)}</td>
+                <td>{r.actorName || "—"}</td>
+                <td>{r.action}</td>
+                <td>{r.outcome}</td>
+                <td className="font-mono text-xs">{r.recordRef}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

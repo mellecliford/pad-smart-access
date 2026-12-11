@@ -1226,25 +1226,46 @@ async function revokeUserSessions(actorId: any, targetUserId: any) {
 async function dashboard(actorId: any) {
 	await requireStaff(actorId, "dashboard");
 	const sql = await getSql();
-	const sum = async (where: any) => {
-		return num((await sql.query(`select coalesce(sum(total),0)::int as n from orders where status = 'paid' and ${where}`))[0]?.n);
-	};
-	const count = async (sqlText: any) => num((await sql.query(sqlText))[0]?.n);
 	const mode = await activeMode(sql);
-	// Figures follow the active payment mode: live money only when Live is on.
 	const envList = mode === "live" ? ["live"] : mode === "api_test" ? ["api_test"] : ["simulation", "operational"];
 	const envSql = `environment in (${envList.map((e) => `'${e}'`).join(",")})`;
-	const sales = await sum(envSql);
-	const today = await sum(`${envSql} and (created_at at time zone 'Africa/Douala')::date = (now() at time zone 'Africa/Douala')::date`);
-	const live = await sum(`environment = 'live'`);
-	const trend = await sql.query(`
-    select to_char(created_at at time zone 'Africa/Douala', 'DD Mon') as day, coalesce(sum(total),0)::int as total
-    from orders where status = 'paid' and ${envSql} and created_at > now() - interval '7 days'
-    group by 1, created_at::date order by created_at::date`);
-	const methods = await sql`
-    select method, count(*)::int as n from payments where status = 'succeeded' group by method`;
-	const categories = await sql`
-    select category_slug as slug, count(*)::int as n from tickets where environment in ('operational','simulation') group by category_slug`;
+	const [stats, trend, methods, categories, movements] = await Promise.all([
+		sql.query(`select
+      (select coalesce(sum(total),0)::int from orders where status = 'paid' and ${envSql}) as sales,
+      (select coalesce(sum(total),0)::int from orders where status = 'paid' and ${envSql}
+        and (created_at at time zone 'Africa/Douala')::date = (now() at time zone 'Africa/Douala')::date) as today,
+      (select coalesce(sum(total),0)::int from orders where status = 'paid' and environment = 'live') as live,
+      (select count(*)::int from tickets) as tickets,
+      (select count(*)::int from tickets where status = 'issued' and expires_at > now()) as active_tickets,
+      (select count(*)::int from tickets where expires_at <= now()) as expired,
+      (select count(*)::int from payments where status = 'succeeded') as paid,
+      (select count(*)::int from payments where status = 'pending') as pending,
+      (select count(*)::int from payments where status in ('failed','timeout','cancelled','amount_mismatch')) as failed,
+      (select count(*)::int from parking_sessions where status in ('active','scheduled')) as parking_active,
+      (select count(*)::int from parking_sessions where status in ('active','scheduled') and expires_at < now()) as parking_overdue,
+      (select count(*)::int from access_events where kind = 'entry' and result = 'authorized') as entries,
+      (select count(*)::int from access_events where kind = 'exit' and result = 'authorized') as exits,
+      (select count(*)::int from access_events where kind in ('entry','exit') and result = 'denied') as denied,
+      (select count(*)::int from incidents where status = 'open') as incidents,
+      (select count(*)::int from staff_profiles where role = 'security_agent' and active = true) as agents`),
+		sql.query(`
+      select to_char(created_at at time zone 'Africa/Douala', 'DD Mon') as day, coalesce(sum(total),0)::int as total
+      from orders where status = 'paid' and ${envSql} and created_at > now() - interval '7 days'
+      group by 1, created_at::date order by created_at::date`),
+		sql`select method, count(*)::int as n from payments where status = 'succeeded' group by method`,
+		sql.query(`select category_slug as slug, count(*)::int as n from tickets where ${envSql} group by category_slug`),
+		sql`
+      select a.created_at, a.kind, a.result, t.reference, t.holder_name, coalesce(c.name_en, '') as gate
+      from access_events a
+      join tickets t on t.id = a.ticket_id
+      left join checkpoints c on c.id = a.checkpoint_id
+      where a.kind in ('entry','exit')
+      order by a.created_at desc limit 8`,
+	]);
+	const row = stats[0] ?? {};
+	const sales = num(row.sales);
+	const today = num(row.today);
+	const live = num(row.live);
 	return {
 		paymentMode: mode,
 		liveRevenue: live,
@@ -1253,18 +1274,19 @@ async function dashboard(actorId: any) {
 		todaySimulated: today,
 		accessSales: sales,
 		todaySales: today,
-		tickets: await count(`select count(*)::int as n from tickets`),
-		activeTickets: await count(`select count(*)::int as n from tickets where status = 'issued' and expires_at > now()`),
-		expired: await count(`select count(*)::int as n from tickets where expires_at <= now()`),
-		paid: await count(`select count(*)::int as n from payments where status = 'succeeded'`),
-		pending: await count(`select count(*)::int as n from payments where status = 'pending'`),
-		failed: await count(`select count(*)::int as n from payments where status in ('failed','timeout','cancelled','amount_mismatch')`),
-		parkingActive: await count(`select count(*)::int as n from parking_sessions where status in ('active','scheduled')`),
-		parkingOverdue: await count(`select count(*)::int as n from parking_sessions where status in ('active','scheduled') and expires_at < now()`),
-		entries: await count(`select count(*)::int as n from access_events where kind = 'entry' and result = 'authorized'`),
-		exits: await count(`select count(*)::int as n from access_events where kind = 'exit' and result = 'authorized'`),
-		incidents: await count(`select count(*)::int as n from incidents where status = 'open'`),
-		agents: await count(`select count(*)::int as n from staff_profiles where role = 'security_agent' and active = true`),
+		tickets: num(row.tickets),
+		activeTickets: num(row.active_tickets),
+		expired: num(row.expired),
+		paid: num(row.paid),
+		pending: num(row.pending),
+		failed: num(row.failed),
+		parkingActive: num(row.parking_active),
+		parkingOverdue: num(row.parking_overdue),
+		entries: num(row.entries),
+		exits: num(row.exits),
+		denied: num(row.denied),
+		incidents: num(row.incidents),
+		agents: num(row.agents),
 		trend: trend.map((r) => ({
 			day: String(r.day),
 			total: num(r.total)
@@ -1278,12 +1300,7 @@ async function dashboard(actorId: any) {
 			n: num(r.n)
 		})),
 		note: "",
-		movements: (await sql`
-      select a.created_at, a.kind, a.result, t.reference, t.holder_name, coalesce(c.name_en, '') as gate
-      from access_events a
-      join tickets t on t.id = a.ticket_id
-      left join checkpoints c on c.id = a.checkpoint_id
-      order by a.created_at desc limit 8`).map((r) => ({
+		movements: movements.map((r) => ({
 			at: iso(r.created_at),
 			kind: String(r.kind),
 			result: String(r.result),
@@ -1297,9 +1314,16 @@ async function listTickets(actorId: any, q: any) {
 	await requireStaff(actorId, "tickets");
 	const sql = await getSql();
 	const like = `%${q.trim().replace(/[\\%_]/g, (c: string) => `\\${c}`)}%`;
-	return (await sql`select reference, holder_name, item_name_en, amount, environment, status, expires_at, vehicle_plate, created_at
-    from tickets where reference ilike ${like} or holder_name ilike ${like} or coalesce(vehicle_plate,'') ilike ${like}
-    order by created_at desc limit 50`).map((r) => ({
+	return (await sql`select t.reference, t.holder_name, t.item_name_en, t.amount, t.environment, t.status, t.expires_at, t.vehicle_plate, t.created_at, t.open_entry,
+      e.kind as last_kind, e.result as last_result
+    from tickets t
+    left join lateral (
+      select kind, result from access_events
+      where ticket_id = t.id and kind in ('entry','exit')
+      order by created_at desc limit 1
+    ) e on true
+    where t.reference ilike ${like} or t.holder_name ilike ${like} or coalesce(t.vehicle_plate,'') ilike ${like}
+    order by t.created_at desc limit 50`).map((r) => ({
 		reference: String(r.reference),
 		holder: String(r.holder_name),
 		item: String(r.item_name_en),
@@ -1308,7 +1332,10 @@ async function listTickets(actorId: any, q: any) {
 		status: String(r.status),
 		expiresAt: iso(r.expires_at),
 		plate: r.vehicle_plate == null ? null : String(r.vehicle_plate),
-		createdAt: iso(r.created_at)
+		createdAt: iso(r.created_at),
+		openEntry: Boolean(r.open_entry),
+		lastKind: r.last_kind == null ? null : String(r.last_kind),
+		lastResult: r.last_result == null ? null : String(r.last_result)
 	}));
 }
 async function listPayments(actorId: any) {
@@ -1890,9 +1917,15 @@ async function listRefunds(actorId: any) {
 }
 async function listAudit(actorId: any) {
 	await requireStaff(actorId, "audit");
-	return (await (await getSql())`select id, actor, action, record_ref, outcome, created_at from audit_logs order by id desc limit 80`).map((r) => ({
+	return (await (await getSql())`select a.id, a.actor, a.action, a.record_ref, a.outcome, a.created_at,
+      coalesce(s.full_name, u.email, '') as actor_name
+    from audit_logs a
+    left join staff_profiles s on s.user_id = a.actor
+    left join "user" u on u.id = a.actor
+    order by a.id desc limit 80`).map((r) => ({
 		id: num(r.id),
 		actor: r.actor == null ? null : String(r.actor),
+		actorName: String(r.actor_name ?? ""),
 		action: String(r.action),
 		recordRef: r.record_ref == null ? null : String(r.record_ref),
 		outcome: String(r.outcome),
@@ -1908,7 +1941,7 @@ async function health(actorId: any) {
 		paymentMode: await activeMode(sql),
 		paymentProvider: await (async () => {
 			const m = await activeMode(sql);
-			if (m === "simulation") return "Simulated provider (no money moves)";
+			if (m === "simulation") return "Smobilpay not connected";
 			const row = (await sql`select last_test_ok, last_test_at from payment_secrets where environment = ${m}`)[0];
 			return `Smobilpay ${m === "live" ? "live" : "sandbox"} · last connection test: ${row?.last_test_at ? `${row.last_test_ok ? "passed" : "FAILED"} ${iso(row.last_test_at)}` : "never"}`;
 		})(),

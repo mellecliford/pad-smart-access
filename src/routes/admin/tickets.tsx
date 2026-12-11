@@ -18,12 +18,13 @@ function Tickets() {
       {error ? <p className="text-danger">{error}</p> : null}
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="text-muted"><tr><th>Reference</th><th>Holder</th><th>Item</th><th>Amount</th><th>Env</th><th>Status</th><th>Expires</th></tr></thead>
+          <thead className="text-muted"><tr><th>Reference</th><th>Holder</th><th>Item</th><th>Amount</th><th>Status</th><th>Last gate</th><th>Expires</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.reference} className="border-t border-line">
-                <td className="py-2">{r.reference}</td><td>{r.holder}</td><td>{r.item}</td>
-                <td className="tabular-nums">{fcfa(r.amount)}</td><td>{r.environment}</td><td>{r.status}</td><td>{doualaLabel(r.expiresAt)}</td>
+                <td className="py-2 font-mono text-xs">{r.reference}</td><td>{r.holder}</td><td>{r.item}</td>
+                <td className="tabular-nums">{fcfa(r.amount)}</td><td>{r.status}{r.openEntry ? " · inside" : ""}</td>
+                <td>{r.lastKind ? `${r.lastKind} · ${r.lastResult}` : "—"}</td><td>{doualaLabel(r.expiresAt)}</td>
               </tr>
             ))}
           </tbody>
