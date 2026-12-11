@@ -38,7 +38,7 @@ function Overview() {
         </ul>
       </section>
       <section className="pad-charts">
-        <article className="pad-board is-navy">
+        <article className="pad-board is-navy is-money">
           <h2>{tx(lang, "Collections, 7 days", "Encaissements, 7 jours")}</h2>
           {data.trend.length === 0 ? <Empty lang={lang} /> : (
             <div className="pad-chart">

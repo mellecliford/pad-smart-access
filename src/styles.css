@@ -731,3 +731,23 @@
   background: linear-gradient(180deg, rgba(232, 244, 250, 0.9), rgba(255,255,255,0.55));
   border-color: rgba(18, 103, 155, 0.18);
 }
+
+/* Grouping. The four counts are one region. Money shares a colour with its chart. */
+.pad-dash .pad-hero { gap: 28px; }
+.pad-cluster {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.pad-dash .pad-charts article.is-money {
+  border-top-color: #e8b64c;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 230, 0.92), rgba(255, 255, 255, 0.7));
+}
