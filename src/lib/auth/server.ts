@@ -116,15 +116,33 @@ const baseURL = explicitBaseURL ?? {
 
 // Origins Better Auth accepts on credentialed POSTs (sign-up/sign-in, etc.).
 // Missing entries here surface as FORBIDDEN "Invalid origin".
-const trustedOrigins: string[] = explicitBaseURL
-  ? [explicitBaseURL, ...LOCAL_DEV_ORIGINS]
-  : [
-      // Host wildcards (matched against Origin's host)
-      ...previewAllowedHosts,
-      // Full-origin wildcards (matched against Origin)
-      ...previewAllowedHosts.flatMap((host) => [`https://${host}`, `http://${host}`]),
-      ...LOCAL_DEV_ORIGINS,
-    ];
+// Behind Apache the page may be https while a direct port link is http, so
+// trust both schemes of the public URL plus the VPS port.
+function originVariants(value: string | undefined): string[] {
+  if (!value) return [];
+  try {
+    const host = new URL(value).host;
+    return [`https://${host}`, `http://${host}`];
+  } catch {
+    return [value];
+  }
+}
+const trustedOrigins: string[] = [
+  ...new Set([
+    ...originVariants(explicitBaseURL),
+    ...originVariants(env("PAD_PUBLIC_URL")),
+    "https://pad.eveopsgroup.cloud",
+    "http://pad.eveopsgroup.cloud",
+    "http://72.60.227.251:8091",
+    ...LOCAL_DEV_ORIGINS,
+    ...(explicitBaseURL
+      ? []
+      : [
+          ...previewAllowedHosts,
+          ...previewAllowedHosts.flatMap((host) => [`https://${host}`, `http://${host}`]),
+        ]),
+  ]),
+];
 
 const databaseUrl = env("DATABASE_URL");
 
