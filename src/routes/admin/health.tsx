@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useClientQuery } from "@/lib/use-client-query";
 import { systemHealth } from "@/lib/pad/api";
 
 export const Route = createFileRoute("/admin/health")({ component: Health });
 
 function Health() {
-  const [data, setData] = useState<Awaited<ReturnType<typeof systemHealth>> | null>(null);
-  const [error, setError] = useState("");
-  useEffect(() => { systemHealth().then(setData).catch((e: Error) => setError(e.message)); }, []);
+  const query = useClientQuery(["admin", "health"], () => systemHealth());
+  const data = query.data ?? null;
+  const error = query.error instanceof Error ? query.error.message : "";
   return (
     <div className="p-4">
       <h1 className="font-display text-2xl font-bold text-navy">System health</h1>

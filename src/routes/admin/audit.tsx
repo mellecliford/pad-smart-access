@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useClientQuery } from "@/lib/use-client-query";
 import { listAudit } from "@/lib/pad/api";
 import { doualaLabel } from "@/lib/pad/domain";
 
 export const Route = createFileRoute("/admin/audit")({ component: Audit });
 
 function Audit() {
-  const [rows, setRows] = useState<Awaited<ReturnType<typeof listAudit>>>([]);
-  useEffect(() => { listAudit().then(setRows).catch(() => undefined); }, []);
+  const query = useClientQuery(["admin", "audit"], () => listAudit());
+  const rows = query.data ?? [];
   return (
     <div className="p-4">
       <h1 className="font-display text-2xl font-bold text-navy">Audit log</h1>

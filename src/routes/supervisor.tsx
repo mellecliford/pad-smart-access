@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { staffPageBeforeLoad } from "@/lib/pad/staff-gate";
-import { useEffect, useState } from "react";
+import { useClientQuery } from "@/lib/use-client-query";
 import { StaffFrame } from "@/components/pad/staff";
 import { supervision } from "@/lib/pad/api";
 import { doualaLabel } from "@/lib/pad/domain";
@@ -12,8 +12,8 @@ export const Route = createFileRoute("/supervisor")({
 
 function Page() {
   const { lang } = useLang();
-  const [data, setData] = useState<Awaited<ReturnType<typeof supervision>> | null>(null);
-  useEffect(() => { supervision().then(setData).catch(() => undefined); }, []);
+  const query = useClientQuery(["supervisor"], () => supervision());
+  const data = query.data ?? null;
   return (
     <StaffFrame perm="supervisor">
       <div className="grid gap-4 p-4 lg:grid-cols-[280px_1fr]">

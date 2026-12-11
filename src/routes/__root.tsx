@@ -1,4 +1,6 @@
+import { QueryClientProvider } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
+import { getQueryClient } from "@/lib/query-client";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { NotFoundPage } from "@/components/pad/not-found";
 import { AuthProvider } from "@/lib/auth/provider";
@@ -55,9 +57,11 @@ function RootDoc() {
         <PreviewHostBridge />
         <PwaCache />
         <AuthProvider>
-          <LangRoot>
-            <Outlet />
-          </LangRoot>
+          <QueryClientProvider client={getQueryClient()}>
+            <LangRoot>
+              <Outlet />
+            </LangRoot>
+          </QueryClientProvider>
         </AuthProvider>
         <Scripts />
       </body>

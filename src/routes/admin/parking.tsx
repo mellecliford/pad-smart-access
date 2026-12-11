@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useClientQuery } from "@/lib/use-client-query";
+import { useState } from "react";
 import { listParking } from "@/lib/pad/api";
 import { doualaLabel, fcfa } from "@/lib/pad/domain";
 
 export const Route = createFileRoute("/admin/parking")({ component: Parking });
 
 function Parking() {
-  const [rows, setRows] = useState<Awaited<ReturnType<typeof listParking>>>([]);
+  const query = useClientQuery(["admin", "parking"], () => listParking());
+  const rows = query.data ?? [];
   const [tab, setTab] = useState("all");
-  useEffect(() => { listParking().then(setRows).catch(() => undefined); }, []);
   const shown = rows.filter((r) => tab === "all" || r.status === tab);
   const counts = {
     active: rows.filter((r) => r.status === "active").length,

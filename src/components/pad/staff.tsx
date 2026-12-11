@@ -1,6 +1,6 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { tx, useLang } from "@/components/pad/lang";
+import { QueryDevtools } from "@/components/pad/query-devtools";
 import { can } from "@/lib/pad/domain";
 import { claimSuper, confirmMfa, enrollMfa, getPublicConfig, myAccess } from "@/lib/pad/api";
 import { RedirectToSignIn, UserButton } from "@/lib/auth/gates";
@@ -142,6 +142,7 @@ export function StaffFrame({ perm, children }: { perm: string; children: ReactNo
           <strong>{access.profile.checkpointName ?? tx(lang, "All checkpoints", "Tous les postes")}</strong>
         </header>
         <div className="pad-stage">{children}</div>
+        <QueryDevtools />
       </main>
     </div>
   );

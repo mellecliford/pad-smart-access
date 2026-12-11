@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useClientQuery } from "@/lib/use-client-query";
 import { Area, AreaChart, Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { dashboard } from "@/lib/pad/api";
 import { doualaLabel, fcfa } from "@/lib/pad/domain";
@@ -11,9 +11,9 @@ const COLORS = ["#12679b", "#087e80", "#e8b64c", "#8b7cff", "#ff7900", "#0a2844"
 
 function Overview() {
   const { lang } = useLang();
-  const [data, setData] = useState<Awaited<ReturnType<typeof dashboard>> | null>(null);
-  const [error, setError] = useState("");
-  useEffect(() => { dashboard().then(setData).catch((e: Error) => setError(e.message)); }, []);
+  const query = useClientQuery(["admin", "dashboard"], () => dashboard());
+  const data = query.data ?? null;
+  const error = query.error instanceof Error ? query.error.message : "";
   if (error) return <p className="p-4 text-danger">{error}</p>;
   if (!data) return <p className="pad-loading">{tx(lang, "Loading the desk…", "Chargement du poste…")}</p>;
   const cards = [

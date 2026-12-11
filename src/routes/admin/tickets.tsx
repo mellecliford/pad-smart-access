@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useClientQuery } from "@/lib/use-client-query";
+import { useState } from "react";
 import { listTickets } from "@/lib/pad/api";
 import { doualaLabel, fcfa } from "@/lib/pad/domain";
 
@@ -7,14 +8,13 @@ export const Route = createFileRoute("/admin/tickets")({ component: Tickets });
 
 function Tickets() {
   const [q, setQ] = useState("");
-  const [rows, setRows] = useState<Awaited<ReturnType<typeof listTickets>>>([]);
-  const [error, setError] = useState("");
-  const load = (query: string) => listTickets({ data: { q: query } }).then(setRows).catch((e: Error) => setError(e.message));
-  useEffect(() => { load(""); }, []);
+  const query = useClientQuery(["admin", "tickets", q], () => listTickets({ data: { q } }));
+  const rows = query.data ?? [];
+  const error = query.error instanceof Error ? query.error.message : "";
   return (
     <div className="p-4">
       <h1 className="font-display text-2xl font-bold text-navy">Tickets</h1>
-      <input className="mt-3 w-full max-w-md rounded-md border border-line px-3 py-3" value={q} placeholder="Search" onChange={(e) => { setQ(e.target.value); load(e.target.value); }} />
+      <input className="mt-3 w-full max-w-md rounded-md border border-line px-3 py-3" value={q} placeholder="Search" onChange={(e) => setQ(e.target.value)} />
       {error ? <p className="text-danger">{error}</p> : null}
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-left text-sm">

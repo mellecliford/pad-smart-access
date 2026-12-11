@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useClientQuery } from "@/lib/use-client-query";
 import { listPayments } from "@/lib/pad/api";
 import { doualaLabel, fcfa } from "@/lib/pad/domain";
 
 export const Route = createFileRoute("/admin/finance")({ component: Finance });
 
 function Finance() {
-  const [rows, setRows] = useState<Awaited<ReturnType<typeof listPayments>>>([]);
-  const [error, setError] = useState("");
-  useEffect(() => { listPayments().then(setRows).catch((e: Error) => setError(e.message)); }, []);
+  const query = useClientQuery(["admin", "finance"], () => listPayments());
+  const rows = query.data ?? [];
+  const error = query.error instanceof Error ? query.error.message : "";
   const live = rows.filter((r) => r.environment === "live" && r.status === "succeeded").reduce((s, r) => s + r.amount, 0);
   const test = rows.filter((r) => r.environment !== "live" && r.status === "succeeded").reduce((s, r) => s + r.amount, 0);
   return (
