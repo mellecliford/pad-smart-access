@@ -16,30 +16,24 @@ function Overview() {
   const error = query.error instanceof Error ? query.error.message : "";
   if (error) return <p className="p-4 text-danger">{error}</p>;
   if (!data) return <p className="pad-loading">{tx(lang, "Loading the desk…", "Chargement du poste…")}</p>;
-  const cards = [
-    [tx(lang, "Collected", "Encaissé"), fcfa(data.accessSales)],
-    [tx(lang, "Today", "Aujourd'hui"), fcfa(data.todaySales)],
-    [tx(lang, "Tickets", "Titres"), String(data.tickets)],
-    [tx(lang, "Active now", "Actifs"), String(data.activeTickets)],
-    [tx(lang, "Entries", "Entrées"), String(data.entries)],
-    [tx(lang, "Exits", "Sorties"), String(data.exits)],
-    [tx(lang, "Pending", "En attente"), String(data.pending)],
-    [tx(lang, "Open incidents", "Incidents ouverts"), String(data.incidents)],
-    [tx(lang, "Denied", "Refusées"), String(data.denied)],
-  ];
   return (
     <div className="pad-dash">
       <header>
         <p>{tx(lang, "Port of Douala", "Port de Douala")}</p>
         <h1>{tx(lang, "Operations", "Exploitation")}</h1>
       </header>
-      <section className="pad-kpis">
-        {cards.map(([label, value]) => (
-          <article key={label}>
-            <span>{label}</span>
-            <strong>{value}</strong>
-          </article>
-        ))}
+      <section className="pad-hero">
+        <div>
+          <span>{tx(lang, "Collected", "Encaissé")}</span>
+          <strong>{fcfa(data.accessSales)}</strong>
+          <p>{tx(lang, "Today", "Aujourd'hui")} · {fcfa(data.todaySales)} · {data.activeTickets} {tx(lang, "active tickets", "titres actifs")}</p>
+        </div>
+        <ul>
+          <li><span>{tx(lang, "Entries", "Entrées")}</span><strong>{data.entries}</strong></li>
+          <li><span>{tx(lang, "Exits", "Sorties")}</span><strong>{data.exits}</strong></li>
+          <li className={data.denied > 0 ? "is-alert" : ""}><span>{tx(lang, "Denied", "Refusées")}</span><strong>{data.denied}</strong></li>
+          <li className={data.incidents > 0 ? "is-alert" : ""}><span>{tx(lang, "Open incidents", "Incidents ouverts")}</span><strong>{data.incidents}</strong></li>
+        </ul>
       </section>
       <section className="pad-charts">
         <article>
@@ -115,7 +109,7 @@ function Overview() {
                       <td>{doualaLabel(row.at)}</td>
                       <td>{row.holder}<br /><span className="font-mono text-xs">{row.reference}</span></td>
                       <td>{row.kind === "exit" ? tx(lang, "Exit", "Sortie") : tx(lang, "Entry", "Entrée")}</td>
-                      <td>{row.result === "authorized" ? tx(lang, "Authorised", "Autorisé") : row.result}</td>
+                      <td><span className={row.result === "authorized" ? "pad-pill is-ok" : "pad-pill is-bad"}>{row.result === "authorized" ? tx(lang, "Authorised", "Autorisé") : row.result}</span></td>
                       <td>{row.gate || "—"}</td>
                     </tr>
                   ))}

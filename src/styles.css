@@ -489,3 +489,48 @@
   background: rgba(255,255,255,0.55) !important;
   backdrop-filter: blur(14px);
 }
+
+.pad-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  align-items: end;
+  margin-top: 8px;
+  padding: 22px 24px;
+  border-radius: 24px;
+  background:
+    linear-gradient(165deg, rgba(255,255,255,0.92), rgba(255,255,255,0.62)),
+    radial-gradient(420px 180px at 0% 0%, rgba(18,103,155,0.16), transparent 70%);
+  border: 1px solid rgba(255,255,255,0.95);
+  box-shadow: 0 18px 44px rgba(10,40,68,0.08), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+.pad-hero > div span, .pad-hero li span {
+  display: block;
+  color: var(--color-muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pad-hero > div strong {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: var(--color-navy);
+}
+.pad-hero > div p { margin: 10px 0 0; color: var(--color-muted); font-size: 14px; }
+.pad-hero ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pad-hero li { padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid rgba(10,40,68,0.06); }
+.pad-hero li strong { display: block; margin-top: 4px; font-family: var(--font-display); font-size: 1.55rem; letter-spacing: -0.04em; color: var(--color-navy); }
+.pad-hero li.is-alert strong { color: var(--color-danger); }
+.pad-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 650; }
+.pad-pill.is-ok { background: #e7f6ef; color: #0f6b45; }
+.pad-pill.is-bad { background: #fde8e8; color: #9f1239; }
+.pad-charts article { background: #fff; }
+.pad-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.pad-actions .pad-tile.is-primary { grid-column: 1 / -1; min-height: 148px; font-size: 1.35rem; }
+@media (max-width: 800px) {
+  .pad-hero { grid-template-columns: 1fr; }
+}

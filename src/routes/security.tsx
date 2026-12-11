@@ -99,7 +99,7 @@ function Desk() {
         <>
           <h1 className="font-display text-2xl font-bold text-navy">{tx(lang, "Security agent", "Agent de sécurité")}</h1>
           <p className="text-sm text-muted">{tx(lang, "Scan first. Authorize entry only after the checks pass.", "Scannez d'abord. Autorisez l'entrée seulement après les contrôles.")}</p>
-          <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="pad-actions">
             <Big icon={QrCode} tone="primary" label={tx(lang, "Scan ticket", "Scanner un titre")} onClick={() => setMode("scan")} />
             <Big icon={Nfc} label={tx(lang, "Read NFC", "Lire NFC")} onClick={() => {
               setNote(tx(lang, "Hold the sticker to this phone.", "Posez l'autocollant sur ce téléphone."));
