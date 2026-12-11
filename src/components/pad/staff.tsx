@@ -136,7 +136,7 @@ export function StaffFrame({ perm, children }: { perm: string; children: ReactNo
         </nav>
         <div className="pad-user"><UserButton /></div>
       </aside>
-      <main>
+      <main className="pad-main">
         <header className="pad-top">
           <p>{tx(lang, "Operations desk", "Poste d'exploitation")}</p>
           <strong>{access.profile.checkpointName ?? tx(lang, "All checkpoints", "Tous les postes")}</strong>
