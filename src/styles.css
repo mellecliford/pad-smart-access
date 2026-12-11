@@ -584,3 +584,31 @@
     transition: none !important;
   }
 }
+
+/* Glass recipe from css.glass (miketromba, the most-starred glassmorphism tool on GitHub)
+   and themesberg/glass-ui: translucent fill, 1px light border, coloured shadow, backdrop blur.
+   Fill is raised above the generator default so figures stay readable. */
+.pad-hero,
+.pad-charts article,
+.pad-kpis article,
+.pad-tile,
+.pad-top,
+.pad-stage form,
+.pad-log li {
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+}
+.pad-hero li,
+.pad-stage .overflow-x-auto,
+.pad-stage table {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+}
+.pad-tile.is-primary {
+  background: linear-gradient(160deg, rgba(14, 116, 144, 0.88), rgba(10, 40, 68, 0.9));
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 32px rgba(10, 40, 68, 0.28);
+}

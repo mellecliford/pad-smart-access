@@ -22,7 +22,7 @@ COPY --from=build /app/scripts/migration-plan.mjs ./scripts/migration-plan.mjs
 COPY --from=build /app/package.json ./package.json
 COPY --from=build /app/node_modules ./node_modules
 COPY scripts/docker-entrypoint.sh ./scripts/docker-entrypoint.sh
-ARG PAD_IMAGE_REV=16
+ARG PAD_IMAGE_REV=17
 RUN echo "image rev ${PAD_IMAGE_REV}" && chmod +x ./scripts/docker-entrypoint.sh
 EXPOSE 8080
 CMD ["./scripts/docker-entrypoint.sh"]
