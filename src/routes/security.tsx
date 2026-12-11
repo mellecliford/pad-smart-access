@@ -36,7 +36,7 @@ const labels: Record<string, [string, string]> = {
   payment_unverified: ["VERIFICATION INCOMPLETE", "VÉRIFICATION INCOMPLÈTE"],
   identity_outstanding: ["VERIFICATION INCOMPLETE", "VÉRIFICATION INCOMPLÈTE"],
   inspection_outstanding: ["VERIFICATION INCOMPLETE", "VÉRIFICATION INCOMPLÈTE"],
-  authorized: ["ENTRY RECORDED", "ENTRÉE ENREGISTRÉE"],
+  denied: ["ENTRY DENIED", "ENTRÉE REFUSÉE"],
   forged_signature: ["FALSE CARD — FORGED QR", "CARTE FAUSSE — QR FALSIFIÉ"],
 };
 
@@ -54,9 +54,7 @@ function Desk() {
   const [manual, setManual] = useState("");
   const [result, setResult] = useState<Verified | null>(null);
   const [photo, setPhoto] = useState<string | null>(null);
-  const [idNumber, setIdNumber] = useState("");
   const [plate, setPlate] = useState("");
-  const [inspected, setInspected] = useState(false);
   const [offline, setOffline] = useState(false);
   const [note, setNote] = useState("");
   const [logKind, setLogKind] = useState<"entry" | "exit">("entry");
@@ -80,14 +78,15 @@ function Desk() {
     } else setPhoto(null);
   }
 
-  async function decide(kind: "entry" | "exit") {
+  async function decide(kind: "entry" | "exit", deny = false) {
     if (!result?.ticket) return;
     const res = await authorizeAccess({
-      data: { ticketId: result.ticket.id, idNumber: idNumber || undefined, plate: plate || undefined, inspected, kind },
+      data: { ticketId: result.ticket.id, plate: plate || undefined, kind, deny },
     });
-    setNote(res.ok ? labels.authorized[lang === "fr" ? 1 : 0] : res.code);
-    if (!res.ok) {
-      setResult({ ...result, screen: res.screen, code: res.code });
+    const word = deny ? (lang === "fr" ? "ENTRÉE REFUSÉE" : "ENTRY DENIED") : (labels.authorized?.[lang === "fr" ? 1 : 0] ?? "ENTRY RECORDED");
+    setNote(res.ok ? (deny ? word : (lang === "fr" ? "ENTRÉE ENREGISTRÉE" : "ENTRY RECORDED")) : res.code);
+    if (!res.ok || deny) {
+      setResult({ ...result, screen: deny ? "red" : res.screen, code: res.code });
     }
   }
 
@@ -230,17 +229,17 @@ function Desk() {
               })()}
             </div>
           ) : null}
-          {result.screen !== "red" ? (
+          {result.ticket ? (
             <div className="space-y-2 rounded-card border border-line bg-card p-4">
-              <p className="text-sm">{tx(lang, "Compare this number with the identity card.", "Comparez ce numéro avec la carte d'identité.")}</p>
-              <input className="w-full rounded-md border border-line px-3 py-3" placeholder={tx(lang, "Document number", "Numéro du document")} value={idNumber} onChange={(e) => setIdNumber(e.target.value)} />
-              <input className="w-full rounded-md border border-line px-3 py-3" placeholder={tx(lang, "Observed plate", "Plaque observée")} value={plate} onChange={(e) => setPlate(e.target.value)} />
-              <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={inspected} onChange={(e) => setInspected(e.target.checked)} />
-                {tx(lang, "Physical document inspected", "Pièce physique contrôlée")}
-              </label>
-              <button type="button" className="w-full rounded-md bg-success py-3 font-semibold text-card" onClick={() => decide(result.code === "eligible_exit" ? "exit" : "entry")}>
-                {result.code === "eligible_exit" ? tx(lang, "Record exit", "Enregistrer la sortie") : tx(lang, "Authorize entry", "Autoriser l'entrée")}
+              <p className="text-sm">{tx(lang, "Compare the card with the person. You do not need to retype the document number.", "Comparez la carte avec la personne. Il n'est pas nécessaire de ressaisir le numéro de la pièce.")}</p>
+              {result.ticket.vehiclePlate ? (
+                <input className="w-full rounded-md border border-line px-3 py-3" placeholder={tx(lang, "Plate, only if it does not match", "Plaque, seulement si elle ne correspond pas")} value={plate} onChange={(e) => setPlate(e.target.value)} />
+              ) : null}
+              <button type="button" className="w-full rounded-md bg-success py-3 font-semibold text-card" onClick={() => decide(result.code === "eligible_exit" ? "exit" : "entry", false)}>
+                {result.code === "eligible_exit" ? tx(lang, "Authorise exit", "Autoriser la sortie") : tx(lang, "Authorise entry", "Autoriser l'entrée")}
+              </button>
+              <button type="button" className="w-full rounded-md bg-danger py-3 font-semibold text-card" onClick={() => decide(result.code === "eligible_exit" ? "exit" : "entry", true)}>
+                {result.code === "eligible_exit" ? tx(lang, "Deny exit", "Refuser la sortie") : tx(lang, "Deny entry", "Refuser l'entrée")}
               </button>
             </div>
           ) : (

@@ -1590,6 +1590,12 @@ async function authorize(actorId: any, input: any) {
 		screen: "red" as const,
 		code: "not_found"
 	};
+	if (input.deny) {
+		await sql`insert into access_events (ticket_id, kind, agent_id, checkpoint_id, result)
+      values (${String(ticket.id)}, ${input.kind}, ${actorId}, ${access.profile?.checkpointId ?? null}, 'denied')`;
+		await audit(sql, actorId, input.kind === "exit" ? "access.exit_denied" : "access.entry_denied", String(ticket.reference), "denied", {});
+		return { ok: true as const, screen: "red" as const, code: "denied" };
+	}
 	const verified = await verifyTicket(actorId, String(ticket.reference), true);
 	if (verified.screen === "red") return {
 		ok: false as const,
@@ -1597,19 +1603,22 @@ async function authorize(actorId: any, input: any) {
 		screen: "red" as const,
 		code: verified.code
 	};
-	if (verified.screen === "amber" && verified.code !== "eligible_entry" && verified.code !== "eligible_exit") {
-		if (verified.code !== "identity_outstanding") {}
-	}
-	const idCheck = evaluateIdentity({
-		hasIdentity: Boolean(ticket.id_hmac),
-		idProvided: Boolean(input.idNumber && input.idNumber.trim()),
-		matches: Boolean(input.idNumber && ticket.id_hmac && idHmac(await pepper(sql), input.idNumber) === String(ticket.id_hmac)),
-		inspected: input.inspected
-	});
-	const plateCheck = evaluatePlate({
-		expected: ticket.vehicle_plate == null ? null : String(ticket.vehicle_plate),
-		observed: input.plate ?? null
-	});
+	const typedId = String(input.idNumber ?? "").trim();
+	const idCheck = typedId
+		? evaluateIdentity({
+			hasIdentity: Boolean(ticket.id_hmac),
+			idProvided: true,
+			matches: Boolean(ticket.id_hmac && idHmac(await pepper(sql), typedId) === String(ticket.id_hmac)),
+			inspected: true
+		})
+		: { ok: true as const, screen: "green" as const, code: "identity_not_required" };
+	const typedPlate = String(input.plate ?? "").trim();
+	const plateCheck = typedPlate
+		? evaluatePlate({
+			expected: ticket.vehicle_plate == null ? null : String(ticket.vehicle_plate),
+			observed: typedPlate
+		})
+		: { ok: true as const, screen: "green" as const, code: "vehicle_not_required" };
 	if (!idCheck.ok || !plateCheck.ok) {
 		const code = !idCheck.ok ? idCheck.code : plateCheck.code;
 		const screen = !idCheck.ok ? idCheck.screen : plateCheck.screen;

@@ -231,7 +231,8 @@ export const authorizeAccess = createServerFn({ method: "POST" })
       ticketId: z.string(),
       idNumber: z.string().max(40).optional(),
       plate: z.string().max(16).optional(),
-      inspected: z.boolean(),
+      inspected: z.boolean().optional(),
+      deny: z.boolean().optional(),
       kind: z.enum(["entry", "exit"]),
     }).parse(raw),
   )
