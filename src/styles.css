@@ -315,7 +315,7 @@
   border: 1px solid transparent;
   transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
-.pad-side a:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.08); }
+.pad-side a:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.08); transform: translateX(3px); }
 .pad-side a[data-status="active"] {
   color: white;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
@@ -533,4 +533,54 @@
 .pad-actions .pad-tile.is-primary { grid-column: 1 / -1; min-height: 148px; font-size: 1.35rem; }
 @media (max-width: 800px) {
   .pad-hero { grid-template-columns: 1fr; }
+}
+
+.pad-hero { animation: pad-rise 520ms cubic-bezier(.2,.7,.2,1) both; }
+.pad-hero > div strong { animation: pad-settle 640ms cubic-bezier(.2,.8,.2,1) both; }
+.pad-hero li { animation: pad-rise 460ms ease both; }
+.pad-hero li:nth-child(1) { animation-delay: 70ms; }
+.pad-hero li:nth-child(2) { animation-delay: 120ms; }
+.pad-hero li:nth-child(3) { animation-delay: 170ms; }
+.pad-hero li:nth-child(4) { animation-delay: 220ms; }
+.pad-charts article:nth-child(1) { animation-delay: 80ms; }
+.pad-charts article:nth-child(2) { animation-delay: 140ms; }
+.pad-charts article:nth-child(3) { animation-delay: 200ms; }
+.pad-charts article:nth-child(4) { animation-delay: 260ms; }
+.pad-chart .recharts-wrapper { animation: pad-settle 700ms ease both; }
+.pad-log li { animation: pad-rise 400ms ease both; }
+.pad-log li:nth-child(1) { animation-delay: 30ms; }
+.pad-log li:nth-child(2) { animation-delay: 60ms; }
+.pad-log li:nth-child(3) { animation-delay: 90ms; }
+.pad-log li:nth-child(4) { animation-delay: 120ms; }
+.pad-log li:nth-child(5) { animation-delay: 150ms; }
+.pad-log li:nth-child(6) { animation-delay: 180ms; }
+.pad-log li:nth-child(7) { animation-delay: 210ms; }
+.pad-log li:nth-child(8) { animation-delay: 240ms; }
+.pad-actions .pad-tile { animation: pad-rise 420ms ease both; }
+.pad-actions .pad-tile:nth-child(2) { animation-delay: 50ms; }
+.pad-actions .pad-tile:nth-child(3) { animation-delay: 90ms; }
+.pad-actions .pad-tile:nth-child(4) { animation-delay: 130ms; }
+.pad-actions .pad-tile:nth-child(5) { animation-delay: 170ms; }
+.pad-actions .pad-tile:nth-child(6) { animation-delay: 210ms; }
+.pad-pill { animation: pad-pop 260ms cubic-bezier(.2,.8,.2,1) both; }
+.pad-flash { animation: pad-flash 420ms ease both; }
+.pad-stage tbody tr { animation: pad-rise 360ms ease both; }
+@keyframes pad-settle {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pad-pop {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pad-flash {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pad-admin *, .pad-admin *::before, .pad-admin *::after,
+  .pad-gate *, .pad-gate *::before, .pad-gate *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

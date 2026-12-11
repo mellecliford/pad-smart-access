@@ -173,7 +173,7 @@ function Desk() {
       ) : null}
       {mode === "result" && result ? (
         <div className="space-y-3">
-          <div className={`${tone} rounded-card px-4 py-4`}>
+          <div className={`pad-flash ${tone} rounded-card px-4 py-4`}>
             <p className="font-display text-xl">{title}</p>
             <p className="text-sm">{result.code}</p>
           </div>
