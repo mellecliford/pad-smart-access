@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 mkdir -p /data
+if ! node --input-type=module -e "import 'pg'" >/dev/null 2>&1; then
+  echo "[entrypoint] installing pg"
+  npm install --no-audit --no-fund --omit=dev pg@8.16.3
+fi
 SECRETS=/data/secrets.env
 if [ ! -s "$SECRETS" ]; then
   umask 077
