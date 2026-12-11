@@ -4,6 +4,7 @@ import { Area, AreaChart, Bar, BarChart, Cell, Pie, PieChart, ResponsiveContaine
 import { dashboard } from "@/lib/pad/api";
 import { doualaLabel, fcfa } from "@/lib/pad/domain";
 import { DeskBars } from "@/components/pad/desk-bars";
+import { tx, useLang, type Lang } from "@/components/pad/lang";
 
 export const Route = createFileRoute("/admin/")({ component: Overview });
 

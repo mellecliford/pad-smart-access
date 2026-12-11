@@ -1,6 +1,7 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { QueryDevtools } from "@/components/pad/query-devtools";
+import { tx, useLang } from "@/components/pad/lang";
 import { can } from "@/lib/pad/domain";
 import { claimSuper, confirmMfa, enrollMfa, getPublicConfig, myAccess } from "@/lib/pad/api";
 import { RedirectToSignIn, UserButton } from "@/lib/auth/gates";
