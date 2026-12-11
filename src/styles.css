@@ -751,3 +751,44 @@
   background:
     linear-gradient(180deg, rgba(255, 248, 230, 0.92), rgba(255, 255, 255, 0.7));
 }
+
+/* Holographic rim. The foil stays on the edge, the figures stay solid. */
+.pad-dash .pad-board,
+.pad-cluster,
+.pad-tile.is-primary { position: relative; }
+.pad-dash .pad-board::before,
+.pad-cluster::before,
+.pad-tile.is-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--holo-turn), #8fdfff, #d7c8ff, #ffe7a3, #ffb3d9, #9ef6e8, #8fdfff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: holo-turn 9s linear infinite;
+  pointer-events: none;
+}
+.pad-dash .pad-board.is-gold::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 0;
+  height: 3px;
+  border-radius: 99px;
+  background-image: linear-gradient(115deg, #8fdfff, #d7c8ff, #ffe7a3, #ffb3d9, #9ef6e8, #8fdfff);
+  background-size: 240% 100%;
+  animation: holo-shift 7s linear infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pad-dash .pad-board::before,
+  .pad-cluster::before,
+  .pad-tile.is-primary::before,
+  .pad-dash .pad-board.is-gold::after { animation: none; }
+}
