@@ -508,3 +508,63 @@
     transition: none !important;
   }
 }
+
+/* Ship readout. Corner ticks, one living status, mono labels. */
+.pad-bio {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 4px;
+}
+.pad-bio p {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #9be7c4;
+}
+.pad-bio.is-alert p { color: #ff8d8d; }
+.pad-bio i {
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+  animation: pad-live 2.4s ease-in-out infinite;
+}
+.pad-bio h1 { margin: 0; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+@keyframes pad-live { 50% { opacity: 0.35; } }
+.pad-hero,
+.pad-charts article,
+.pad-tile.is-primary {
+  padding: 18px 16px 14px;
+  background:
+    linear-gradient(#7ee0ff, #7ee0ff) left top / 14px 1px no-repeat,
+    linear-gradient(#7ee0ff, #7ee0ff) left top / 1px 14px no-repeat,
+    linear-gradient(#7ee0ff, #7ee0ff) right top / 14px 1px no-repeat,
+    linear-gradient(#7ee0ff, #7ee0ff) right top / 1px 14px no-repeat,
+    linear-gradient(#7ee0ff, #7ee0ff) left bottom / 14px 1px no-repeat,
+    linear-gradient(#7ee0ff, #7ee0ff) left bottom / 1px 14px no-repeat,
+    linear-gradient(#7ee0ff, #7ee0ff) right bottom / 14px 1px no-repeat,
+    linear-gradient(#7ee0ff, #7ee0ff) right bottom / 1px 14px no-repeat;
+}
+.pad-hero span,
+.pad-charts h2,
+.pad-top p,
+.pad-group,
+.pad-log li > div,
+.pad-stage thead th {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+.pad-hero > div strong,
+.pad-hero li strong,
+.pad-kpis strong {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pad-bio i { animation: none; }
+}

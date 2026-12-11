@@ -17,10 +17,11 @@ function Overview() {
   const error = query.error instanceof Error ? query.error.message : "";
   if (error) return <p className="p-4 text-danger">{error}</p>;
   if (!data) return <p className="pad-loading">{tx(lang, "Loading the desk…", "Chargement du poste…")}</p>;
+  const alert = data.incidents > 0 || data.denied > 0;
   return (
     <div className="pad-dash">
-      <header>
-        <p>{tx(lang, "Port of Douala", "Port de Douala")}</p>
+      <header className={alert ? "pad-bio is-alert" : "pad-bio"}>
+        <p><i />{tx(lang, "PAD  /  ACCESS  /  ", "PAD  /  ACCÈS  /  ")}{alert ? tx(lang, "ALERT", "ALERTE") : "NOMINAL"}</p>
         <h1>{tx(lang, "Operations", "Exploitation")}</h1>
       </header>
       <section className="pad-hero">
