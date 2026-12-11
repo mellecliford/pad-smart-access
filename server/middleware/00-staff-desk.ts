@@ -29,12 +29,11 @@ export default async function staffDeskMiddleware(
   const decision = decideStaffDesk(raw, asHeaders(event));
   if (decision.action === "next") return next();
   if (decision.action === "notfound") {
-    if (event.node?.req) event.node.req.url = "/__pad_not_found";
-    if (typeof event.path === "string") event.path = "/__pad_not_found";
-    return next();
+    return new Response("Not Found", {
+      status: 404,
+      headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex, nofollow" },
+    });
   }
-  if (event.node?.req) event.node.req.url = decision.url;
-  if (typeof event.path === "string") event.path = decision.url.split("?")[0];
   if (event.node?.req?.headers) event.node.req.headers["x-pad-staff-desk"] = decision.prefix;
   const result = await runWithStaffPrefix(decision.prefix, () => next());
   if (result instanceof Response) {

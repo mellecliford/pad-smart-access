@@ -1,5 +1,4 @@
 import type { LocationRewrite } from "@tanstack/react-router";
-import { prefixRewrite } from "../preview-path-prefix.ts";
 
 /** First path segment of every staff URL, after the secret prefix. Safe to ship in the client bundle. */
 export const STAFF_ROOTS = [
@@ -45,9 +44,22 @@ export function currentStaffPrefix(): string | undefined {
   return staffPrefixFromAls();
 }
 
-export function staffDeskRewrite(): LocationRewrite | undefined {
-  const prefix = currentStaffPrefix();
-  return prefix ? prefixRewrite(prefix) : undefined;
+export function staffDeskRewrite(): LocationRewrite {
+  return {
+    input: ({ url }) => {
+      const prefix = currentStaffPrefix();
+      if (!prefix) return url;
+      if (url.pathname === prefix) url.pathname = "/";
+      else if (url.pathname.startsWith(`${prefix}/`)) url.pathname = url.pathname.slice(prefix.length);
+      return url;
+    },
+    output: ({ url }) => {
+      const prefix = currentStaffPrefix();
+      if (!prefix || url.pathname === prefix || url.pathname.startsWith(`${prefix}/`)) return url;
+      url.pathname = `${prefix}${url.pathname}`;
+      return url;
+    },
+  };
 }
 
 function asUrl(value: string | URL, base: URL): URL {
