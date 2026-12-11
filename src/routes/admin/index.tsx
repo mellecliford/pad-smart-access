@@ -25,20 +25,20 @@ function Overview() {
         <h1>{tx(lang, "Operations", "Exploitation")}</h1>
       </header>
       <section className="pad-hero">
-        <div>
+        <div className="pad-board is-gold">
           <span>{tx(lang, "Collected", "Encaissé")}</span>
           <strong>{fcfa(data.accessSales)}</strong>
           <p>{tx(lang, "Today", "Aujourd'hui")} · {fcfa(data.todaySales)} · {data.activeTickets} {tx(lang, "active tickets", "titres actifs")}</p>
         </div>
         <ul>
-          <li><span>{tx(lang, "Entries", "Entrées")}</span><strong>{data.entries}</strong></li>
-          <li><span>{tx(lang, "Exits", "Sorties")}</span><strong>{data.exits}</strong></li>
-          <li className={data.denied > 0 ? "is-alert" : ""}><span>{tx(lang, "Denied", "Refusées")}</span><strong>{data.denied}</strong></li>
-          <li className={data.incidents > 0 ? "is-alert" : ""}><span>{tx(lang, "Open incidents", "Incidents ouverts")}</span><strong>{data.incidents}</strong></li>
+          <li className="pad-board is-ocean"><span>{tx(lang, "Entries", "Entrées")}</span><strong>{data.entries}</strong></li>
+          <li className="pad-board is-teal"><span>{tx(lang, "Exits", "Sorties")}</span><strong>{data.exits}</strong></li>
+          <li className={data.denied > 0 ? "pad-board is-alert" : "pad-board"}><span>{tx(lang, "Denied", "Refusées")}</span><strong>{data.denied}</strong></li>
+          <li className={data.incidents > 0 ? "pad-board is-alert" : "pad-board"}><span>{tx(lang, "Open incidents", "Incidents ouverts")}</span><strong>{data.incidents}</strong></li>
         </ul>
       </section>
       <section className="pad-charts">
-        <article>
+        <article className="pad-board is-navy">
           <h2>{tx(lang, "Collections, 7 days", "Encaissements, 7 jours")}</h2>
           {data.trend.length === 0 ? <Empty lang={lang} /> : (
             <div className="pad-chart">
@@ -59,7 +59,7 @@ function Overview() {
             </div>
           )}
         </article>
-        <article>
+        <article className="pad-board is-round">
           <h2>{tx(lang, "Payment methods", "Moyens de paiement")}</h2>
           {data.methods.length === 0 ? <Empty lang={lang} /> : (
             <div className="pad-chart">
@@ -74,7 +74,7 @@ function Overview() {
             </div>
           )}
         </article>
-        <article>
+        <article className="pad-board is-teal">
           <h2>{tx(lang, "Gate, so far", "Barrière, jusqu'ici")}</h2>
           <DeskBars
             xKey="name"
@@ -86,7 +86,7 @@ function Overview() {
             ]}
           />
         </article>
-        <article className="pad-wide">
+        <article className="pad-board pad-wide is-ledger">
           <h2>{tx(lang, "Tickets by category", "Titres par catégorie")}</h2>
           {data.categories.length === 0 ? <Empty lang={lang} /> : (
             <div className="pad-chart">
@@ -103,7 +103,7 @@ function Overview() {
         </article>
       </section>
       <section className="pad-charts">
-        <article className="pad-wide">
+        <article className="pad-board pad-wide is-ledger">
           <h2>{tx(lang, "Latest movements", "Derniers mouvements")}</h2>
           {data.movements.length === 0 ? <Empty lang={lang} /> : (
             <div className="overflow-x-auto">
