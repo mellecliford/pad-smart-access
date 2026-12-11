@@ -8,7 +8,7 @@ import { tx, useLang, type Lang } from "@/components/pad/lang";
 
 export const Route = createFileRoute("/admin/")({ component: Overview });
 
-const COLORS = ["#7ee0ff", "#c5ced6", "#f2f6f8", "#5c6b7a", "#9aa7b4", "#d7f6ff"];
+const COLORS = ["#12679b", "#087e80", "#e8b64c", "#8b7cff", "#ff7900", "#0a2844"];
 
 function Overview() {
   const { lang } = useLang();
@@ -46,14 +46,14 @@ function Overview() {
                 <AreaChart data={data.trend}>
                   <defs>
                     <linearGradient id="padSales" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#7ee0ff" stopOpacity={0.35} />
-                      <stop offset="100%" stopColor="#7ee0ff" stopOpacity={0} />
+                      <stop offset="0%" stopColor="#12679b" stopOpacity={0.45} />
+                      <stop offset="100%" stopColor="#12679b" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <XAxis dataKey="day" tickLine={false} axisLine={false} />
                   <YAxis tickLine={false} axisLine={false} width={48} />
                   <Tooltip />
-                  <Area type="monotone" dataKey="total" stroke="#d7f6ff" strokeWidth={1.5} fill="url(#padSales)" />
+                  <Area type="monotone" dataKey="total" stroke="#0a2844" strokeWidth={2} fill="url(#padSales)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -95,7 +95,7 @@ function Overview() {
                   <XAxis dataKey="slug" tickLine={false} axisLine={false} />
                   <YAxis tickLine={false} axisLine={false} width={32} allowDecimals={false} />
                   <Tooltip />
-                  <Bar dataKey="n" radius={[2, 2, 0, 0]} fill="#7ee0ff" />
+                  <Bar dataKey="n" radius={[8, 8, 0, 0]} fill="#087e80" />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -4,7 +4,7 @@ export function DeskBars({
   data,
   xKey,
   yKey,
-  color = "#7ee0ff",
+  color = "#087e80",
 }: {
   data: Record<string, string | number>[];
   xKey: string;
@@ -19,7 +19,7 @@ export function DeskBars({
           <XAxis dataKey={xKey} tickLine={false} axisLine={false} />
           <YAxis tickLine={false} axisLine={false} width={40} allowDecimals={false} />
           <Tooltip />
-          <Bar dataKey={yKey} radius={[2, 2, 0, 0]} fill={color} />
+          <Bar dataKey={yKey} radius={[8, 8, 0, 0]} fill={color} />
         </BarChart>
       </ResponsiveContainer>
     </div>
