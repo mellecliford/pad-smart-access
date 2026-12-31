@@ -3,6 +3,7 @@ import { HelpCircle, Home, Menu, Receipt, Ticket, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { tx, useLang } from "@/components/pad/lang";
 import { UserButton } from "@/lib/auth/gates";
+import { doualaToday } from "@/lib/pad/access-date";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 
 const links = [
@@ -120,7 +121,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
         </div>
         <div className="mx-auto mt-8 flex max-w-7xl flex-col gap-2 border-t border-card/15 pt-4 text-xs text-card/65 sm:flex-row sm:items-center sm:justify-between">
           <p>{tx(lang, "Port Autonome de Douala · Douala Port Security (DPS). Built by eveOps Group.", "Port Autonome de Douala · Douala Port Security (DPS). Réalisé par eveOps Group.")}</p>
-          <p>© 2026 PAD Smart Access</p>
+          <p>© {doualaToday().slice(0, 4)} PAD Smart Access</p>
         </div>
       </footer>
       <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-line bg-card px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">
